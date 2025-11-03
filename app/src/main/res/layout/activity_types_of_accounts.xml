@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="#FFF2F2"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".TypesOfAccountsActivity"
+    android:layout_margin="20dp"
+    android:orientation="vertical">
+
+    <!-- 🔹 Toolbar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical">
+
+        <ImageView
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/baseline_arrow_back_24"
+            app:tint="@color/deepblue" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:text="Danh sách tài khoản"
+            android:textColor="@color/deepblue"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 🔹 Tabs -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="20dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background= "@drawable/tab_bg_inactive"
+        >
+
+        <!-- Mỗi tab là 1 TextView -->
+        <TextView
+            android:id="@+id/tvChecking"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Thanh toán"
+            android:textColor="@android:color/white"
+            android:padding="8dp"
+            android:background="@drawable/tab_bg_active"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSaving"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Tiết kiệm"
+            android:textColor="@color/deepblue"
+            android:textStyle="bold"
+            android:padding="8dp"
+            android:background="@drawable/tab_bg_inactive"
+            android:layout_marginStart="8dp" />
+
+        <TextView
+            android:id="@+id/tvMortgage"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:text="Vay"
+            android:textColor="@color/deepblue"
+            android:padding="8dp"
+            android:background="@drawable/tab_bg_inactive"
+            android:layout_marginStart="8dp" />
+
+    </LinearLayout>
+
+
+<!--        &lt;!&ndash; 🔹 Thẻ Vay thấu chi &ndash;&gt;-->
+<!--        <androidx.cardview.widget.CardView-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="16dp"-->
+<!--            app:cardCornerRadius="16dp"-->
+<!--            app:cardBackgroundColor="@color/coral">-->
+
+<!--            <LinearLayout-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:orientation="horizontal"-->
+<!--                android:padding="12dp">-->
+
+<!--                <ImageView-->
+<!--                    android:layout_width="100dp"-->
+<!--                    android:layout_height="100dp"-->
+<!--                    android:scaleType="centerCrop"-->
+<!--                    android:src="@drawable/mortgage" />-->
+
+<!--                <LinearLayout-->
+<!--                    android:layout_width="0dp"-->
+<!--                    android:layout_height="wrap_content"-->
+<!--                    android:layout_weight="1"-->
+<!--                    android:orientation="vertical"-->
+<!--                    android:layout_marginStart="12dp">-->
+
+<!--                    <TextView-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="Vay thấu chi"-->
+<!--                        android:textColor="@android:color/white"-->
+<!--                        android:textSize="16sp"-->
+<!--                        android:textStyle="bold" />-->
+
+<!--                    <TextView-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="Đáp ứng nhu cầu vay vốn phục vụ đời sống, thủ tục đơn giản, thao tác nhanh chóng"-->
+<!--                        android:textColor="#B0C4C4"-->
+<!--                        android:layout_marginTop="4dp"-->
+<!--                        android:textSize="13sp" />-->
+
+<!--                    <Button-->
+<!--                        android:layout_width="wrap_content"-->
+<!--                        android:layout_height="wrap_content"-->
+<!--                        android:text="Mở ngay"-->
+<!--                        android:backgroundTint="@color/deepblue"-->
+<!--                        android:textColor="@color/white"-->
+<!--                        android:textSize="13sp"-->
+<!--                        android:layout_marginTop="8dp"-->
+<!--                        android:paddingHorizontal="16dp" />-->
+<!--                </LinearLayout>-->
+<!--            </LinearLayout>-->
+<!--        </androidx.cardview.widget.CardView>-->
+    <!-- Vùng hiển thị nội dung -->
+    <FrameLayout
+        android:id="@+id/accountFrame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+</LinearLayout>
