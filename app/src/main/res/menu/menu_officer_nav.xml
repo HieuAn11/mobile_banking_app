@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/nav_dashboard"
+        android:icon="@drawable/menu"
+        android:title="Dashboard" />
+
+    <item
+        android:id="@+id/nav_request"
+        android:icon="@drawable/editing"
+        android:title="Requests" />
+
+    <item
+        android:id="@+id/nav_create"
+        android:icon="@drawable/adduser"
+        android:title="Create" />
+
+    <item
+        android:id="@+id/nav_rate"
+        android:icon="@drawable/profit"
+        android:title="Profit rate" />
+
+</menu>
