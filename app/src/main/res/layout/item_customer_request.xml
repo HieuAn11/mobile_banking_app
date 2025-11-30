@@ -2,50 +2,65 @@
 <androidx.cardview.widget.CardView
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_margin="8dp"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_margin="8dp"
     app:cardElevation="4dp"
-    android:background="#FFF2F2"
-    >
+    app:cardUseCompatPadding="true"
+    android:background="#FFF2F2">
 
     <androidx.constraintlayout.widget.ConstraintLayout
-        android:padding="16dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        >
+        android:padding="16dp">
+
+        <!-- ID khách hàng -->
+        <TextView
+            android:id="@+id/tvCustomerId"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="ID: 123"
+            android:textSize="14sp"
+            android:textColor="#555555"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnEdit"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintHorizontal_bias="0" />
 
         <!-- Customer Name -->
         <TextView
             android:id="@+id/txtCustomerName"
-            android:text="Lê Minh"
-            android:textStyle="bold"
-            android:textSize="18sp"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:text="Lê Minh"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginTop="4dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/btnEdit"
-            app:layout_constraintTop_toTopOf="parent"/>
+            app:layout_constraintTop_toBottomOf="@id/tvCustomerId"
+            app:layout_constraintEnd_toStartOf="@id/btnEdit" />
 
         <!-- Request Title -->
         <TextView
             android:id="@+id/txtRequestTitle"
-            android:text="Thay đổi địa chỉ"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:text="Thay đổi địa chỉ"
+            android:textSize="15sp"
+            android:textColor="#444"
             android:layout_marginTop="4dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/btnEdit"
-            app:layout_constraintTop_toBottomOf="@id/txtCustomerName"/>
+            app:layout_constraintTop_toBottomOf="@id/txtCustomerName"
+            app:layout_constraintEnd_toStartOf="@id/btnEdit" />
 
         <!-- Edit Button -->
         <ImageView
             android:id="@+id/btnEdit"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:src="@drawable/editing"
-            android:contentDescription="Edit"
             app:tint="@color/deepblue"
+            android:contentDescription="Edit"
             android:clickable="true"
             android:focusable="true"
             android:background="?attr/selectableItemBackgroundBorderless"

@@ -9,10 +9,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
-import com.example.a52300005_52300286.fragment.bankofficers.CreateCustomerFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.ListCustomerFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;
-import com.example.a52300005_52300286.fragment.bankofficers.ModifyCustomerFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class BankOfficersActivity extends AppCompatActivity {
@@ -41,10 +40,8 @@ public class BankOfficersActivity extends AppCompatActivity {
                 fragment = new DashboardFragment();
             } else if (id == R.id.nav_rate) {
                 fragment = new ManageRateFragment();
-            } else if (id == R.id.nav_request) {
-                fragment = new ModifyCustomerFragment();
             } else if (id == R.id.nav_create) {
-                fragment = new CreateCustomerFragment();
+                fragment = new ListCustomerFragment();
             }
 
             return loadFragment(fragment);

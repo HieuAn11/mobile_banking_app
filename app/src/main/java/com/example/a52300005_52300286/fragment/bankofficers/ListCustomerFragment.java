@@ -8,11 +8,11 @@ import android.view.ViewGroup;
 import com.example.a52300005_52300286.R;
 
 
-public class ModifyCustomerFragment extends Fragment {
+public class ListCustomerFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_officer_modify_customer, container, false);
+        return inflater.inflate(R.layout.fragment_officer_list_customer, container, false);
     }
 }

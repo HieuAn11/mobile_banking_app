@@ -29,9 +29,9 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                Intent intent = new Intent(LoginActivity.this, TypesOfAccountsActivity.class);
+                Intent intent = new Intent(LoginActivity.this, BankOfficersActivity.class);
                 startActivity(intent);
-                finish();  // 🔹 đóng LoginActivity
+                finish();
             }
         });
 

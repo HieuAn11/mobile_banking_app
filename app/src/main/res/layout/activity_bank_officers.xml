@@ -7,16 +7,6 @@
     android:background="#FFF2F2"
     android:id="@+id/main">
 
-    <!-- AppBar -->
-    <com.google.android.material.appbar.MaterialToolbar
-        android:id="@+id/toolbarOfficer"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/deepblue"
-        app:title="Bank Officer"
-        app:titleTextColor="#FFF2F2"
-        app:layout_scrollFlags="scroll|enterAlways"/>
-
     <!-- Main content -->
     <FrameLayout
         android:id="@+id/officer_fragment_container"
@@ -29,11 +19,11 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/officerBottomNav"
         android:layout_width="match_parent"
-        android:layout_height="70dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:background="@color/deepblue"
         app:labelVisibilityMode="labeled"
-        app:itemIconTint="#FFF2F2"
-        app:itemTextColor="#FFF2F2"
+        app:itemIconTint="@color/nav_icon_color"
+        app:itemTextColor="@color/nav_text_color"
         app:menu="@menu/menu_officer_nav"/>
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
