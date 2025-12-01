@@ -19,7 +19,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
-        <!-- Customer Name (Read only) -->
+        <!-- Customer Name -->
         <TextView
             android:text="Customer Name"
             android:layout_marginTop="8dp"
@@ -27,7 +27,6 @@
             android:layout_height="wrap_content"/>
         <EditText
             android:id="@+id/editCustomerName"
-            android:enabled="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
@@ -53,7 +52,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 
-        <!-- Old Value -->
+        <!-- Address -->
         <TextView
             android:text="Address"
             android:layout_marginTop="12dp"
@@ -64,15 +63,15 @@
             android:enabled="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
-
-        <!-- New Value -->
+        <!-- Email -->
         <TextView
-            android:text="New Value"
+            android:text="Email"
             android:layout_marginTop="12dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
         <EditText
-            android:id="@+id/editNewValue"
+            android:id="@+id/editCustomerEmail"
+            android:enabled="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
 

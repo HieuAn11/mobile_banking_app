@@ -10,7 +10,6 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#FFF7F7"
         >
 
         <TextView
@@ -19,7 +18,8 @@
             android:textStyle="bold"
             android:layout_marginBottom="20dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content"
+            android:textColor="@color/deepblue"/>
 
         <!-- Regular Saving -->
         <TextView
@@ -80,6 +80,7 @@
                 android:id="@+id/editPremiumNew"
                 android:hint="New rate (%)"
                 android:inputType="numberDecimal"
+                android:enabled="false"
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"/>
@@ -113,6 +114,7 @@
             <EditText
                 android:id="@+id/editVIPNew"
                 android:hint="New rate (%)"
+                android:enabled="false"
                 android:inputType="numberDecimal"
                 android:layout_width="0dp"
                 android:layout_weight="1"
@@ -129,7 +131,7 @@
         <Button
             android:id="@+id/btnSaveRates"
             android:text="Save Rates"
-            android:backgroundTint="@color/coral"
+            android:backgroundTint="@color/deepblue"
             android:textColor="@android:color/white"
             android:layout_marginTop="24dp"
             android:layout_width="match_parent"
