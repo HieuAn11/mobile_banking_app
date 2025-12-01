@@ -10,8 +10,22 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.fragment.app.Fragment;
+
+import com.example.a52300005_52300286.fragment.bankofficers.CreateCustomerFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.ModifyCustomerFragment;
+import com.example.a52300005_52300286.fragment.customers.AccountListFragment;
+import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragment;
+import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;
+import com.example.a52300005_52300286.fragment.customers.LocationFragment;
+import com.example.a52300005_52300286.fragment.customers.TransactionHistoryFragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
+
+    //variable declaration
 
 
     @Override
@@ -19,11 +33,42 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
+        //opening the relatable tabs for bottom nav
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
+        // Default Dashboard
+        loadFragment(new CustomerDashboardFragment());
+
+        bottomNavigationView.setOnItemSelectedListener(item -> {
+            Fragment fragment = null;
+
+            int id = item.getItemId();
+
+            if (id == R.id.nav_home) {
+                fragment = new CustomerDashboardFragment();
+            } else if (id == R.id.nav_accounts) {
+                fragment = new AccountListFragment();
+            } else if (id == R.id.nav_history) {
+                fragment = new TransactionHistoryFragment();
+            } else if (id == R.id.nav_location) {
+                fragment = new LocationFragment();
+            }else if (id == R.id.nav_profile) {
+                fragment = new CustomerProfileFragment();
+            }
+
+            return loadFragment(fragment);
+        });
     }
+
+    private boolean loadFragment(Fragment fragment) {
+        if (fragment != null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.fragment_customer_container, fragment)
+                    .commit();
+            return true;
+        }
+        return false;
+    }
+
 }
