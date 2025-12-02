@@ -2,17 +2,78 @@ package com.example.a52300005_52300286.fragment.bankofficers;
 
 import androidx.fragment.app.Fragment;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
+
 import com.example.a52300005_52300286.R;
 
 
 public class ManageRateFragment extends Fragment {
+    private TextView txtRegularCurrent, txtRegularDelta;
+    private EditText editRegularNew;
+    private Button btnSaveRates;
+
+    private double currentRate = 3.5; // hiện tại 3.5%
+    private double newRate = 0;
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_officer_manage_rate, container, false);
+        View view = inflater.inflate(R.layout.fragment_officer_manage_rate, container, false);
+        // Bind views
+        txtRegularCurrent = view.findViewById(R.id.txtRegularCurrent);
+        editRegularNew = view.findViewById(R.id.editRegularNew);
+        txtRegularDelta = view.findViewById(R.id.txtRegularDelta);
+        btnSaveRates = view.findViewById(R.id.btnSaveRates);
+
+        // Set current rate text
+        txtRegularCurrent.setText("Current: " + currentRate + "%");  // TextWatcher tính delta khi nhập
+        editRegularNew.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) { }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String input = s.toString().trim();
+                if(!input.isEmpty()) {
+                    try {
+                        newRate = Double.parseDouble(input);
+                        double delta = newRate - currentRate;
+                        txtRegularDelta.setText(String.format("Change: %.2f%%", delta));
+                    } catch (NumberFormatException e) {
+                        txtRegularDelta.setText("Change: 0%");
+                    }
+                } else {
+                    txtRegularDelta.setText("Change: 0%");
+                }
+            }
+        });
+
+        // Handle save button
+        btnSaveRates.setOnClickListener(v -> {
+            if(newRate <= 0) {
+                Toast.makeText(getContext(), "Enter valid new rate", Toast.LENGTH_SHORT).show();
+            } else {
+                // Lưu rate mới (demo chỉ show Toast)
+                currentRate = newRate;
+                txtRegularCurrent.setText("Current: " + currentRate + "%");
+                editRegularNew.setText("");
+                txtRegularDelta.setText("Change: 0%");
+                Toast.makeText(getContext(), "Regular saving rate updated", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        return view;
     }
 }
