@@ -1,0 +1,295 @@
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFF2F2">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/back"
+                android:layout_alignParentStart="true"/>
+
+            <ImageView
+                android:id="@+id/btnCall"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:src="@drawable/phone_call"
+                android:layout_alignParentEnd="true"/>
+        </RelativeLayout>
+
+        <!-- Profile photo -->
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal">
+
+            <ImageView
+                android:id="@+id/imgProfile"
+                android:layout_width="110dp"
+                android:layout_height="110dp"
+                android:background="@drawable/bg_circle_user"
+                android:scaleType="centerCrop"
+                android:layout_marginTop="20dp"/>
+
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:src="@drawable/camera"
+                android:background="@drawable/bg_circle_white"
+                android:padding="6dp"
+                android:layout_alignBottom="@id/imgProfile"
+                android:layout_alignEnd="@id/imgProfile"
+                android:layout_margin="4dp"/>
+        </RelativeLayout>
+
+        <!-- Name + Verified -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_gravity="center"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:id="@+id/tvName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SU YI PHYO"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#08375C"/>
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_marginStart="6dp"
+                android:src="@drawable/verified"/>
+        </LinearLayout>
+
+        <!-- Masked Number -->
+        <TextView
+            android:id="@+id/tvMaskedNumber"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="******5843"
+            android:layout_gravity="center_horizontal"
+            android:textSize="16sp"
+            android:textColor="#08375C"
+            android:layout_marginTop="4dp"/>
+
+        <!-- Logout Button -->
+        <Button
+            android:id="@+id/btnLogout"
+            android:layout_width="160dp"
+            android:layout_height="50dp"
+            android:text="Logout"
+            android:textColor="#EE514C"
+            android:backgroundTint="#FFF2F2"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="10dp"
+            android:paddingLeft="14dp" />
+
+        <!-- ===================== SECTION 1 ===================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AUTHENTICATE TRANSACTION"
+            android:textStyle="bold"
+            android:textColor="#8A96A3"
+            android:padding="16dp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="18dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_margin="16dp">
+
+            <ImageView
+                android:id="@+id/btnRequestOfficer"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:src="@drawable/authentication"
+                android:layout_marginEnd="14dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Request to the officer for updating information"
+                android:textColor="#08375C"
+                android:textSize="15sp"/>
+        </LinearLayout>
+
+        <!-- ===================== SECTION 2 ===================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AUTHENTICATION METHOD"
+            android:textStyle="bold"
+            android:textColor="#8A96A3"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp"/>
+
+        <!-- 3 Options in a Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:weightSum="3"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:src="@drawable/face_scan"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Face Scan"
+                    android:gravity="center"
+                    android:textColor="#08375C"
+                    android:layout_marginTop="10dp"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:src="@drawable/otp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Set up Soft OTP"
+                    android:gravity="center"
+                    android:textColor="#08375C"
+                    android:layout_marginTop="10dp"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+
+                <ImageView
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:src="@drawable/pin_code"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PIN for Soft OTP"
+                    android:gravity="center"
+                    android:textColor="#08375C"
+                    android:layout_marginTop="10dp"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- ===================== SECTION 3 ===================== -->
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SECURITY"
+            android:textStyle="bold"
+            android:textColor="#8A96A3"
+            android:padding="16dp"/>
+
+        <!-- Change Password -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="18dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginHorizontal="16dp">
+
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:src="@drawable/password"
+                android:layout_marginEnd="14dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Change password"
+                android:textColor="#08375C"
+                android:textSize="15sp"/>
+        </LinearLayout>
+
+        <!-- Login with Fingerprint -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_card"
+            android:padding="18dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_margin="16dp">
+
+            <ImageView
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:src="@drawable/fingerprint"
+                android:layout_marginEnd="14dp"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:text="Login with fingerprint"
+                android:textColor="#08375C"
+                android:textSize="15sp"
+                android:layout_weight="1"/>
+
+            <Switch
+                android:id="@+id/switchFingerprint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
