@@ -2,6 +2,7 @@ package com.example.a52300005_52300286;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
@@ -21,6 +22,13 @@ import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment
 import com.example.a52300005_52300286.fragment.customers.LocationFragment;
 import com.example.a52300005_52300286.fragment.customers.TransactionHistoryFragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -69,5 +77,7 @@ public class MainActivity extends AppCompatActivity {
         }
         return false;
     }
+
+
 
 }

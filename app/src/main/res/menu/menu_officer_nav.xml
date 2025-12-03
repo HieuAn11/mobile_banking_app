@@ -15,5 +15,8 @@
         android:id="@+id/nav_rate"
         android:icon="@drawable/profit"
         android:title="Profit rate" />
-
+    <item
+        android:id="@+id/nav_logout"
+        android:icon="@drawable/logout"
+        android:title="Logout" />
 </menu>

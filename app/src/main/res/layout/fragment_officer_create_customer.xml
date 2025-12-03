@@ -1,45 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#FFF2F2">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp"
-        android:background="#F5F5F5">
+        android:padding="16dp">
 
-        <!-- CUSTOMER INFO -->
-        <TextView
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Customer Information"
             android:textStyle="bold"
             android:textSize="20sp"
-            android:paddingBottom="8dp" />
-
-        <TextView
-            android:id="@+id/tvCustomerID"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="ID: CUS12345"
-            android:textSize="16sp"/>
-
-        <TextView
-            android:id="@+id/tvCustomerName"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Name: Nguyễn Văn A"
-            android:textSize="16sp"
-            android:paddingVertical="4dp"/>
-        <TextView
-            android:id="@+id/tvCustomerPhone"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Phone: 09090909009"
-            android:textSize="16sp"
             android:paddingBottom="12dp"/>
+
+            <TableLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:stretchColumns="1">
+                <TableRow android:paddingVertical="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ID:"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/tvCustomerID"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CUS12345"
+                        android:textSize="16sp"/>
+                </TableRow>
+
+                <TableRow android:paddingVertical="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Name:"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/tvCustomerName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Nguyễn Văn A"
+                        android:textSize="16sp"/>
+                </TableRow>
+
+                <TableRow android:paddingVertical="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Phone:"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/tvCustomerPhone"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="09090909009"
+                        android:textSize="16sp"/>
+                </TableRow>
+
+                <TableRow android:paddingVertical="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CCCD:"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/tvCustomerCCCD"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="02481248792"
+                        android:textSize="16sp"/>
+                </TableRow>
+
+                <TableRow android:paddingVertical="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Email:"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/tvCustomerEmail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="nguyenvana@example.com"
+                        android:textSize="16sp"/>
+                </TableRow>
+
+                <TableRow android:paddingVertical="4dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Address:"
+                        android:textStyle="bold"
+                        android:textSize="16sp"
+                        android:paddingEnd="8dp"/>
+                    <TextView
+                        android:id="@+id/tvCustomerAddress"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="123 Đường ABC, Quận 1, TP.HCM"
+                        android:textSize="16sp"/>
+                </TableRow>
+
+            </TableLayout>
+
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
