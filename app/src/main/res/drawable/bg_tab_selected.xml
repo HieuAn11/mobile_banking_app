@@ -1,4 +1,4 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#F37D5E" />
+    <solid android:color="@color/coral" />
     <corners android:radius="20dp" />
 </shape>

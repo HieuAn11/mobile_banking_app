@@ -17,6 +17,11 @@
         <activity
             android:name=".TypesOfAccountsActivity"
             android:exported="false" />
+
+        <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
+        <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />
+        <activity android:name=".fragment.customers.TransferConfirmationActivity" />
+
         <activity
             android:name=".LoginActivity"
             android:exported="true">

@@ -48,76 +48,83 @@
             android:paddingBottom="8dp"/>
 
         <LinearLayout
+            android:id="@+id/layoutBills"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_rounded_white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:gravity="center"
+            android:weightSum="3"
+            android:background="@drawable/bg_white_rounded"
+            android:layout_marginTop="20dp">
 
-            <!-- Electricity -->
+            <!-- Electricity Bill-->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:orientation="vertical"
                 android:gravity="center">
 
                 <ImageView
-                    android:id="@+id/btnElectricityBill"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:id="@+id/btnECBill"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/flash"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Electricity"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:text="Electricity Bill"
+                    android:textSize="14sp"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
 
-            <!-- Water -->
+            <!-- Water Bill -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:layout_weight="1"
                 android:gravity="center"
-                android:layout_marginLeft="80dp">
+                android:orientation="vertical">
 
                 <ImageView
                     android:id="@+id/btnWaterBill"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/drop"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Water"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:text="Water Bill"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
 
-            <!-- Top-up -->
+            <!-- topup -->
             <LinearLayout
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
+                android:layout_weight="1"
                 android:gravity="center"
-                android:layout_marginLeft="80dp">
+                android:orientation="vertical">
 
                 <ImageView
                     android:id="@+id/btnTopup"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/topup"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Topup"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:text="Top Up"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
+
         </LinearLayout>
 
 
@@ -135,76 +142,83 @@
             android:paddingBottom="8dp"/>
 
         <LinearLayout
+            android:id="@+id/layoutTransporation"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_rounded_white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:gravity="center"
+            android:weightSum="3"
+            android:background="@drawable/bg_white_rounded"
+            android:layout_marginTop="20dp">
 
-            <!-- Flight -->
+            <!-- Flight Ticket -->
             <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
                 android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
+                android:gravity="center">
 
                 <ImageView
                     android:id="@+id/btnBookFlight"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/airplane"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Book Flight"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:text="Flight Ticket"
+                    android:textSize="14sp"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
 
             <!-- Bus -->
             <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="60dp">
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <ImageView
                     android:id="@+id/btnBookBus"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/bus"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Bus Ticket"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
 
-            <!-- Train -->
+            <!-- Train Ticket -->
             <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="70dp">
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <ImageView
                     android:id="@+id/btnBookTrain"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/train"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Train Ticket"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
+
         </LinearLayout>
 
 
@@ -221,76 +235,84 @@
             android:paddingBottom="8dp"/>
 
         <LinearLayout
+            android:id="@+id/layoutLifestyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_rounded_white"
             android:orientation="horizontal"
-            android:padding="16dp">
+            android:gravity="center"
+            android:weightSum="3"
+            android:background="@drawable/bg_white_rounded"
+            app:layout_constraintTop_toBottomOf="@id/layoutUtilitiesList"
+            android:layout_marginTop="20dp">
 
-            <!-- Book Hotel -->
+            <!-- Buy Movie Ticket -->
             <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-
-                <ImageView
-                    android:id="@+id/btnBookHotel"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/hotel"/>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Book Hotel"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
-            </LinearLayout>
-
-            <!-- Movie Ticket -->
-            <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="60dp">
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center">
 
                 <ImageView
                     android:id="@+id/btnBookMovie"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
                     android:src="@drawable/ticket"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Movie Ticket"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:textSize="14sp"
+                    android:layout_marginTop="6dp"/>
+            </LinearLayout>
+
+            <!-- Hotel -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/btnBookHotel"
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:src="@drawable/hotel"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Book Hotel"
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
 
             <!-- Shopping -->
             <LinearLayout
-                android:orientation="vertical"
-                android:gravity="center"
-                android:layout_width="wrap_content"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginLeft="70dp">
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
 
                 <ImageView
                     android:id="@+id/btnShopping"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
+                    android:layout_width="52dp"
+                    android:layout_height="52dp"
                     android:src="@drawable/shopping_cart"/>
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Shopping"
-                    android:textColor="#08375C"
-                    android:layout_marginTop="8dp"/>
+                    android:textSize="14sp"
+                    android:gravity="center"
+                    android:layout_marginTop="6dp"/>
             </LinearLayout>
+
         </LinearLayout>
 
     </LinearLayout>
