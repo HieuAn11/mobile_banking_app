@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:padding="16dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -10,29 +11,58 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <TextView
-            android:text="Edit Customer Request"
-            android:textSize="22sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="20dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+        <?xml version="1.0" encoding="utf-8"?>
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="16dp">
+
+            <ImageView
+                android:id="@+id/btnBack_edit"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/back"
+                android:contentDescription="Back"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="4dp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <TextView
+                android:id="@+id/tvScreenTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Edit Customer Request"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHorizontal_bias="0.328"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- Request Content -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:enabled="false">
-
+            android:enabled="false"
+            android:id="@+id/edtRequestTitle"
+            android:hint="Request Title">
             <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/edtRequestContent"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Customer request content..."
-                android:inputType="textMultiLine"
-                android:layout_marginBottom="8dp"/>
+            android:id="@+id/edtRequestContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Customer request content..."
+            android:inputType="textMultiLine"
+            android:layout_marginBottom="8dp"
+            android:paddingTop="8dp"  />
         </com.google.android.material.textfield.TextInputLayout>
-
 
         <!-- Customer Name -->
         <TextView
@@ -67,17 +97,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
-        <!-- Address -->
-        <TextView
-            android:text="Address"
-            android:layout_marginTop="12dp"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-        <EditText
-            android:id="@+id/editCustomerAddress"
-            android:enabled="false"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
 
         <!-- Email -->
         <TextView
@@ -87,7 +106,6 @@
             android:layout_height="wrap_content" />
         <EditText
             android:id="@+id/editCustomerEmail"
-            android:enabled="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
 
@@ -102,7 +120,7 @@
 
             <Button
                 android:id="@+id/btnConfirmEdit"
-                android:text="Confirm"
+                android:text="Confirm/Approve"
                 android:backgroundTint="@color/coral"
                 android:textColor="@android:color/white"
                 android:layout_weight="1"
@@ -111,7 +129,7 @@
 
             <Button
                 android:id="@+id/btnCancelEdit"
-                android:text="Cancel"
+                android:text="Cancel/Reject"
                 android:backgroundTint="@color/deepblue"
                 android:textColor="@android:color/white"
                 android:layout_weight="1"

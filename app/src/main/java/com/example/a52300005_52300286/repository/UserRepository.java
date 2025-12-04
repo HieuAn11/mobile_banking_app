@@ -30,7 +30,7 @@ public class UserRepository {
                     String role = doc.getString("role");
                     String fullName = doc.getString("fullName");
                     String address = doc.getString("address");
-                    String cccd = doc.getString("CCCD");
+                    String cccd = doc.getString("citizenID");
 
                     // Email giả dùng để login Auth
                     String authEmail = phone + "@coralbank.com";

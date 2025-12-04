@@ -7,7 +7,7 @@ public class User {
     private String email;
     private String role;
     private String address;
-    private String CCCD;
+    private String citizenID;
 
     public User() {}
 
@@ -17,7 +17,7 @@ public class User {
         this.phone = phone;
         this.email = email;
         this.address = address;
-        this.CCCD = CCCD;
+        this.citizenID = CCCD;
         this.role = role;
     }
 
@@ -46,8 +46,8 @@ public class User {
         return address;
     }
 
-    public String getCCCD() {
-        return CCCD;
+    public String getCitizenID() {
+        return citizenID;
     }
 
     // --- SETTERS ---
@@ -75,7 +75,7 @@ public class User {
         this.address = address;
     }
 
-    public void setCCCD(String CCCD) {
-        this.CCCD = CCCD;
+    public void setCitizenID(String CCCD) {
+        this.citizenID = CCCD;
     }
 }

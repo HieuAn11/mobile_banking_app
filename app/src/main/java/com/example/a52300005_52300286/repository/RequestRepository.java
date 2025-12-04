@@ -1,0 +1,99 @@
+package com.example.a52300005_52300286.repository;
+
+import androidx.annotation.NonNull;
+
+import com.example.a52300005_52300286.models.Request;
+import com.example.a52300005_52300286.models.User;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+public class RequestRepository {
+
+    private FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+    public interface RequestCallback {
+        void onSuccess(List<Request> list);
+        void onFailure(String error);
+    }
+
+    // Lấy tất cả request
+    public void getAllRequests(RequestCallback callback) {
+
+        FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+        // 1. Lấy toàn bộ request
+        db.collection("requests")
+                .orderBy("createAt")
+                .get()
+                .addOnSuccessListener(requestQuery -> {
+
+                    List<Request> requestList = new ArrayList<>();
+
+                    for (QueryDocumentSnapshot doc : requestQuery) {
+                        Request req = doc.toObject(Request.class);
+                        req.setId(doc.getId());
+                        requestList.add(req);
+                    }
+
+                    // Nếu không có request -> trả về luôn
+                    if (requestList.isEmpty()) {
+                        callback.onSuccess(requestList);
+                        return;
+                    }
+
+                    // 2. Lấy danh sách User tương ứng
+                    db.collection("users")
+                            .get()
+                            .addOnSuccessListener(userQuery -> {
+
+                                Map<String, String> userNameMap = new HashMap<>();
+                                Map<String, String> userPhoneMap = new HashMap<>();
+                                Map<String, String> userEmailMap = new HashMap<>();
+                                Map<String, String> userIDMap = new HashMap<>();
+
+                                for (QueryDocumentSnapshot userDoc : userQuery) {
+
+                                    User user = userDoc.toObject(User.class);
+
+                                    String uid = userDoc.getId();
+
+                                    userNameMap.put(uid, user.getFullName());
+                                    userPhoneMap.put(uid, user.getPhone());
+                                    userEmailMap.put(uid, user.getEmail());
+                                    userIDMap.put(uid, user.getCitizenID());
+                                }
+
+
+                                // 3. Gán thông tin khách hàng cho từng Request
+                                for (Request req : requestList) {
+
+                                    String uid = req.getUserId();
+
+                                    req.setCustomerName(
+                                            userNameMap.getOrDefault(uid, "Unknown")
+                                    );
+
+                                    req.setCustomerPhone(
+                                            userPhoneMap.getOrDefault(uid, "N/A")
+                                    );
+                                    req.setCustomerEmail(userEmailMap.getOrDefault(uid, "N/A"));
+                                    req.setCustomerCCCD(userIDMap.getOrDefault(uid, "N/A"));
+                                }
+
+                                callback.onSuccess(requestList);
+
+                            })
+                            .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
+                })
+                .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
+    }
+
+
+}
