@@ -1,46 +1,76 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="8dp"
     app:cardElevation="4dp"
-    app:cardUseCompatPadding="true"
-    android:background="#FFF2F2">
+    app:cardCornerRadius="12dp"
+    app:cardUseCompatPadding="true">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="16dp">
 
-        <!-- ID khách hàng -->
         <TextView
-            android:id="@+id/tvCustomerId"
-            android:layout_width="0dp"
+            android:id="@+id/tvRequestId"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="ID: 123"
-            android:textSize="14sp"
-            android:textColor="#555555"
+            android:text="#REQ12345"
+            android:textSize="12sp"
+            android:textColor="@android:color/darker_gray"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toStartOf="@id/btnEdit"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintHorizontal_bias="0" />
+            app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Customer Name -->
+        <ImageView
+            android:id="@+id/btnEdit"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:src="@drawable/editing"
+            app:tint="@color/deepblue"
+            android:contentDescription="Edit Request"
+            android:clickable="true"
+            android:focusable="true"
+            android:padding="2dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/tvDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="04/12/2025"
+            android:textSize="12sp"
+            android:textColor="@android:color/darker_gray"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/btnEdit"
+            android:layout_marginEnd="8dp" />
+
         <TextView
             android:id="@+id/txtCustomerName"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Lê Minh"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvCustomerId"
-            app:layout_constraintEnd_toStartOf="@id/btnEdit" />
+            app:layout_constraintTop_toBottomOf="@id/tvRequestId"
+            app:layout_constraintBottom_toTopOf="@id/txtRequestTitle" /> <TextView
+        android:id="@+id/txtCustomerPhone"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="(+84) 901 234 567"
+        android:textSize="15sp"
+        android:textColor="#666"
+        android:layout_marginStart="8dp"
+        app:layout_constraintStart_toEndOf="@id/txtCustomerName"
+        app:layout_constraintTop_toTopOf="@id/txtCustomerName"
+        app:layout_constraintBottom_toBottomOf="@id/txtCustomerName"
+        app:layout_constraintEnd_toStartOf="@id/btnEdit" />
 
-        <!-- Request Title -->
         <TextView
             android:id="@+id/txtRequestTitle"
             android:layout_width="0dp"
@@ -51,21 +81,24 @@
             android:layout_marginTop="4dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/txtCustomerName"
-            app:layout_constraintEnd_toStartOf="@id/btnEdit" />
+            app:layout_constraintEnd_toEndOf="parent" />
 
-        <!-- Edit Button -->
-        <ImageView
-            android:id="@+id/btnEdit"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
-            android:src="@drawable/editing"
-            app:tint="@color/deepblue"
-            android:contentDescription="Edit"
-            android:clickable="true"
-            android:focusable="true"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"/>
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pending"
+            android:textSize="12sp"
+            android:textColor="@color/deepblue"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_status_pending"
+            android:layout_marginTop="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtRequestTitle" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>
