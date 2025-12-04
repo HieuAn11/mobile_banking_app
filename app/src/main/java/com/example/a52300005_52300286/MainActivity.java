@@ -2,7 +2,6 @@ package com.example.a52300005_52300286;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
@@ -14,9 +13,10 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.a52300005_52300286.fragment.bankofficers.CreateAccountFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.CreateCustomerFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.ModifyCustomerFragment;
 import com.example.a52300005_52300286.fragment.customers.AccountListFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;
@@ -25,13 +25,6 @@ import com.example.a52300005_52300286.fragment.customers.TransactionHistoryFragm
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -84,7 +77,5 @@ public class MainActivity extends AppCompatActivity {
         }
         return false;
     }
-
-
 
 }
