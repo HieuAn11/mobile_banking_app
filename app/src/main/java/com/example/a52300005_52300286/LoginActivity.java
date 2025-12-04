@@ -15,6 +15,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -51,14 +52,19 @@ public class LoginActivity extends AppCompatActivity {
         // Lắng nghe kết quả đăng nhập
         userViewModel.getUserLiveData().observe(this, user -> {
             if (user != null) {
-                // Phân quyền
+                Intent intent;
                 if ("bankofficer".equals(user.getRole())) {
-                    startActivity(new Intent(this, BankOfficersActivity.class));
+                    intent = new Intent(this, BankOfficersActivity.class);
                 } else {
-                    startActivity(new Intent(this, MainActivity.class));
+                    intent = new Intent(this, MainActivity.class);
                 }
+
+                userViewModel.setCurrentUser(user);
+
+                startActivity(intent);
                 finish();
             }
+
         });
 
         userViewModel.getErrorLiveData().observe(this, error -> {
@@ -80,26 +86,26 @@ public class LoginActivity extends AppCompatActivity {
         });
 
     }
-    public class UserData {
-        public String email;
-        public String password;
-        public String fullName;
-        public String phone;
-        public String address;
-        public String CCCD;
-        public String role;
-
-        public UserData(String email, String password, String fullName, String phone,
-                        String address, String CCCD, String role) {
-            this.email = email;
-            this.password = password;
-            this.fullName = fullName;
-            this.phone = phone;
-            this.address = address;
-            this.CCCD = CCCD;
-            this.role = role;
-        }
-    }
+//    public class UserData {
+//        public String email;
+//        public String password;
+//        public String fullName;
+//        public String phone;
+//        public String address;
+//        public String CCCD;
+//        public String role;
+//
+//        public UserData(String email, String password, String fullName, String phone,
+//                        String address, String CCCD, String role) {
+//            this.email = email;
+//            this.password = password;
+//            this.fullName = fullName;
+//            this.phone = phone;
+//            this.address = address;
+//            this.CCCD = CCCD;
+//            this.role = role;
+//        }
+//    }
 //    List<UserData> sampleAccounts = Arrays.asList(
 //            new UserData(
 //                    "trleehan02@gmail.com", "user123", "Trương Lê Hiếu An",

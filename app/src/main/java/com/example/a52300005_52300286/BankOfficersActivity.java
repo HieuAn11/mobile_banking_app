@@ -1,5 +1,7 @@
 package com.example.a52300005_52300286;
 
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -9,13 +11,19 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.fragment.bankofficers.ListCustomerFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;
+import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class BankOfficersActivity extends AppCompatActivity {
+
+    private UserViewModel userViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +36,11 @@ public class BankOfficersActivity extends AppCompatActivity {
             return insets;
         });
         BottomNavigationView bottomNavigationView = findViewById(R.id.officerBottomNav);
+
+        userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+        User currentUser = userViewModel.getCurrentUser();
+
+
 
         View bottomNav = findViewById(R.id.officerBottomNav);
 
@@ -51,7 +64,20 @@ public class BankOfficersActivity extends AppCompatActivity {
             } else if (id == R.id.nav_create) {
                 fragment = new ListCustomerFragment();
             } else if (id == R.id.nav_logout) {
-                fragment = new ListCustomerFragment();
+                new AlertDialog.Builder(this)
+                        .setTitle("Log out")
+                        .setMessage("Are you sure you want to log out?")
+                        .setPositiveButton("Yes", (dialog, which) -> {
+                            FirebaseAuth.getInstance().signOut();
+                            userViewModel.clearCurrentUser();
+
+                            Intent intent = new Intent(BankOfficersActivity.this, LoginActivity.class);
+                            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                            startActivity(intent);
+                            finish();
+                        })
+                        .setNegativeButton("Cancel", null)
+                        .show();
             }
 
             return loadFragment(fragment);

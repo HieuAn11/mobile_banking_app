@@ -12,6 +12,7 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.fragment.bankofficers.CreateAccountFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
@@ -21,6 +22,8 @@ import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragme
 import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;
 import com.example.a52300005_52300286.fragment.customers.LocationFragment;
 import com.example.a52300005_52300286.fragment.customers.TransactionHistoryFragment;
+import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -33,6 +36,7 @@ import java.util.Map;
 public class MainActivity extends AppCompatActivity {
 
     //variable declaration
+    private UserViewModel userViewModel;
 
 
     @Override
@@ -40,6 +44,9 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
+
+        userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+        User currentUser = userViewModel.getCurrentUser();
 
         //opening the relatable tabs for bottom nav
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);

@@ -12,6 +12,27 @@ public class UserViewModel extends ViewModel {
     private UserRepository repository;
     private MutableLiveData<User> userLiveData = new MutableLiveData<>();
     private MutableLiveData<String> errorLiveData = new MutableLiveData<>();
+    private String userId;
+    private User currentUser;
+
+    public void setCurrentUser(User user) {
+        this.currentUser = user;
+    }
+
+    public User getCurrentUser() {
+        return currentUser;
+    }
+    public void clearCurrentUser() {
+        currentUser = null;
+    }
+
+    public void setUserId(String id) {
+        this.userId = id;
+    }
+
+    public String getUserId() {
+        return this.userId;
+    }
 
     public UserViewModel() {
         repository = new UserRepository();
