@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -52,6 +53,8 @@ public class LoginActivity extends AppCompatActivity {
         // Lắng nghe kết quả đăng nhập
         userViewModel.getUserLiveData().observe(this, user -> {
             if (user != null) {
+                SessionManager.getInstance().setUser(user);
+
                 Intent intent;
                 if ("bankofficer".equals(user.getRole())) {
                     intent = new Intent(this, BankOfficersActivity.class);
@@ -59,7 +62,6 @@ public class LoginActivity extends AppCompatActivity {
                     intent = new Intent(this, MainActivity.class);
                 }
 
-                userViewModel.setCurrentUser(user);
 
                 startActivity(intent);
                 finish();

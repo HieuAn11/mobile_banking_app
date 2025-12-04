@@ -11,6 +11,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 
 public class CustomerProfileFragment extends Fragment {
@@ -21,10 +22,11 @@ public class CustomerProfileFragment extends Fragment {
                              Bundle savedInstanceState) {
         // Inflate the layout for this fragment
         View view = inflater.inflate(R.layout.fragment_customer_profile, container, false);
+
         // Lấy ViewModel dùng chung với Activity
         userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
 
-        User user = userViewModel.getCurrentUser();
+        User user = SessionManager.getInstance().getUser();
 
         tvName = view.findViewById(R.id.tvName);
         tvMaskedNumber = view.findViewById(R.id.tvMaskedNumber);
@@ -32,7 +34,7 @@ public class CustomerProfileFragment extends Fragment {
         tvName.setText(user.getFullName());
 
         String masked = maskPhone(user.getPhone());
-        tvMaskedNumber.setText(user.getPhone());
+        tvMaskedNumber.setText(masked);
 
         return view;
 
