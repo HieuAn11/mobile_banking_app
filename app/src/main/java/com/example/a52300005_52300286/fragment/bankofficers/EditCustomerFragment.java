@@ -38,6 +38,11 @@ public class EditCustomerFragment extends Fragment {
         btnReject = view.findViewById(R.id.btnCancelEdit);
 
 
+        btnBack.setOnClickListener(v -> {
+            // Quay lại fragment trước trong back stack
+            getParentFragmentManager().popBackStack();
+        });
+
         Bundle bundle = getArguments();
         if (bundle != null) {
             edtRequestTitle.setHint(bundle.getString("requestTitle", ""));
