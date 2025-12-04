@@ -11,23 +11,21 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
-import androidx.lifecycle.ViewModelProvider;
 
-
+import com.example.a52300005_52300286.fragment.bankofficers.CreateCustomerFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.ModifyCustomerFragment;
 import com.example.a52300005_52300286.fragment.customers.AccountListFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;
 import com.example.a52300005_52300286.fragment.customers.LocationFragment;
 import com.example.a52300005_52300286.fragment.customers.TransactionHistoryFragment;
-import com.example.a52300005_52300286.models.User;
-import com.example.a52300005_52300286.utils.SessionManager;
-import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
     //variable declaration
-    private UserViewModel userViewModel;
 
 
     @Override
@@ -35,9 +33,6 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-
-        userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
-        User user = SessionManager.getInstance().getUser();
 
         //opening the relatable tabs for bottom nav
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);

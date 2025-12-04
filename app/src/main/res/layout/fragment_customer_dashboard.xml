@@ -12,7 +12,6 @@
         android:paddingEnd="16dp"
         android:paddingTop="16dp"
         android:paddingBottom="8dp">
-
         <!--logo-->
         <ImageView
             android:id="@+id/imgLogo"
@@ -25,10 +24,10 @@
 
         <!--username-->
         <TextView
-            android:id="@+id/tvUserName"
+            android:id="@+id/tvAppName"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Su Yi Phyo"
+            android:text="Coral Bank"
             android:textSize="20sp"
             android:textStyle="bold"
             app:layout_constraintStart_toEndOf="@+id/imgLogo"
@@ -48,527 +47,474 @@
             app:layout_constraintBottom_toBottomOf="parent"
             android:layout_marginEnd="10dp"/>
     </androidx.constraintlayout.widget.ConstraintLayout>
-    
+
     <androidx.cardview.widget.CardView
-        android:id="@+id/cardChecking"
+        android:id="@+id/cardAccount"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="20dp"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="3dp"
-        android:backgroundTint="#EB7A57"
-        app:layout_constraintTop_toBottomOf="@+id/layoutTopBar"
-        android:layout_margin="20dp">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="20dp">
-
-            <!-- Masked Account Number -->
-            <TextView
-                android:id="@+id/tvAccountNumber"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=".......8435"
-                android:textSize="22sp"
-                android:textColor="@android:color/white"
-                app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintStart_toStartOf="parent" />
-
-
-            <TextView
-                android:id="@+id/tvAccountType"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Checking Account"
-                android:textSize="18sp"
-                android:textColor="@android:color/white"
-                app:layout_constraintTop_toTopOf="@id/tvAccountNumber"
-                app:layout_constraintEnd_toEndOf="parent" />
-
-            <!-- Available Balance label -->
-            <TextView
-                android:id="@+id/tvBalanceLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Available Balance"
-                android:textColor="@android:color/white"
-                android:layout_marginTop="26dp"
-                android:textSize="15sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvAccountNumber" />
-
-            <!-- Main Balance -->
-            <TextView
-                android:id="@+id/tvBalance"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="1,000,000 VND"
-                android:textColor="@android:color/white"
-                android:textSize="34sp"
-                android:textStyle="bold"
-                android:layout_marginTop="8dp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvBalanceLabel" />
-
-            <!--visibility-->
-            <ImageView
-                android:id="@+id/btnVisible"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:src="@drawable/icon_openeyes_white"
-                app:layout_constraintBottom_toBottomOf="@id/tvBalance"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="@id/tvBalance" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.cardview.widget.CardView>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/layoutManageAccount"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        app:layout_constraintTop_toBottomOf="@+id/cardChecking">
-
-        <TextView
-            android:id="@+id/tvManageAccount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Manage Accounts"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"/>
-
-        <TextView
-            android:id="@+id/tvSeeAllAccounts"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="All Accounts"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="#EE514C"
-            app:layout_constraintEnd_toEndOf="parent"/>
+        android:layout_margin="16dp"
+        app:cardCornerRadius="22dp"
+        app:cardElevation="2dp"
+        app:layout_constraintTop_toBottomOf="@+id/layoutTopBar">
 
         <LinearLayout
-            android:id="@+id/layoutTwoCards"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:weightSum="2"
-            android:layout_marginTop="12dp"
-            app:layout_constraintTop_toBottomOf="@+id/tvManageAccount"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent">
+            android:orientation="vertical"
+            android:background="@drawable/bg_orange_gradient"
+            android:padding="20dp">
 
-            <!-- Saving Card -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardSaving"
-                android:layout_width="0dp"
-                android:layout_height="150dp"
-                android:layout_marginEnd="8dp"
-                android:layout_weight="1"
-                app:cardCornerRadius="26dp"
-                app:cardElevation="2dp"
-                android:backgroundTint="#EB7A57">
+            <!-- ACCOUNT HEADER (NAME + account type) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-                <androidx.constraintlayout.widget.ConstraintLayout
+                <ImageView
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@drawable/bg_circle_white" />
+
+                <TextView
+                    android:id="@+id/tvUserName"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:text="SU YI PHYO"
+                    android:textColor="@android:color/white"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:layout_marginStart="10dp" />
+
+                <TextView
+                    android:id="@+id/btnQR"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Checking"
+                    android:textColor="@color/white"
+                    />
+            </LinearLayout>
+
+            <!-- ACCOUNT INFO BLOCK -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Account"
+                    android:textColor="#E5F7E9"
+                    android:layout_marginTop="15dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="|"
+                    android:textColor="#E5F7E9"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginLeft="20dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:id="@+id/tvAccountNumber"
+                    android:text="1053070515"
+                    android:textColor="@android:color/white"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginLeft="20dp"/>
+
+            </LinearLayout>
+
+            <!-- BALANCE BLOCK -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Balance"
+                    android:textColor="#E5F7E9"
+                    android:layout_marginTop="10dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="|"
+                    android:textColor="#E5F7E9"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginLeft="20dp"/>
+
+                <LinearLayout
+                    android:orientation="horizontal"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="16dp">
-
-                    <ImageView
-                        android:id="@+id/imgCardSaving"
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:src="@drawable/icon_card_white"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:layout_marginLeft="20dp"
+                    android:layout_marginTop="10dp">
 
                     <TextView
-                        android:id="@+id/tvSavingBalance"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text=". . . .  . . . ."
+                        android:id="@+id/tvBalance"
+                        android:text="************"
                         android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        android:layout_marginTop="12dp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/imgCardSaving" />
+                        android:textSize="24sp"
+                        android:textStyle="bold" />
 
                     <ImageView
-                        android:id="@+id/btnUnVisible"
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:src="@drawable/icon_closeeys_white"
-                        app:layout_constraintStart_toEndOf="@id/tvSavingBalance"
-                        app:layout_constraintBottom_toBottomOf="@id/tvSavingBalance"
-                        app:layout_constraintTop_toTopOf="@id/tvSavingBalance"
-                        app:layout_constraintEnd_toEndOf="parent" />
-
-                    <TextView
-                        android:id="@+id/txtSaving"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Saving"
-                        android:textSize="18sp"
-                        android:textColor="@android:color/white"
-                        android:layout_marginTop="26dp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/tvSavingBalance" />
-
-                    <TextView
-                        android:id="@+id/tvSavingAccountNumber"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="32416"
-                        android:textSize="18sp"
-                        android:textColor="@android:color/white"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="@id/txtSaving"
-                        app:layout_constraintBottom_toBottomOf="@id/txtSaving" />
-
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
-
-
-            <!-- Mortage Card -->
-            <androidx.cardview.widget.CardView
-                android:id="@+id/cardMortage"
-                android:layout_width="0dp"
-                android:layout_height="150dp"
-                android:layout_weight="1"
-                android:layout_marginLeft="10dp"
-                app:cardCornerRadius="26dp"
-                app:cardElevation="2dp"
-                android:backgroundTint="#EB7A57">
-
-                <androidx.constraintlayout.widget.ConstraintLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:padding="16dp">
-
-                    <ImageView
-                        android:id="@+id/imgCardMortage"
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
-                        android:src="@drawable/icon_card_white"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
-
-                    <TextView
-                        android:id="@+id/tvMortageBalance"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="100,000 VND"
-                        android:textColor="@android:color/white"
-                        android:textSize="16sp"
-                        android:layout_marginTop="12dp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/imgCardMortage" />
-
-                    <ImageView
-                        android:id="@+id/btnVisible"
-                        android:layout_width="26dp"
-                        android:layout_height="26dp"
+                        android:id="@+id/btnToggleBalance"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
                         android:src="@drawable/icon_openeyes_white"
-                        app:layout_constraintStart_toEndOf="@id/tvMortageBalance"
-                        app:layout_constraintBottom_toBottomOf="@id/tvMortageBalance"
-                        app:layout_constraintTop_toTopOf="@id/tvMortageBalance"
-                        app:layout_constraintEnd_toEndOf="parent" />
+                        android:layout_marginStart="10dp" />
+                </LinearLayout>
+            </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/txtMortage"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Mortage"
-                        android:textSize="18sp"
-                        android:textColor="@android:color/white"
-                        android:layout_marginTop="26dp"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/tvMortageBalance" />
+            <!-- TRANSACTION HISTORY & ACCOUNTS -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:layout_marginTop="18dp">
 
-                    <TextView
-                        android:id="@+id/tvMortageAccountNumber"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="32416"
-                        android:textSize="18sp"
-                        android:textColor="@android:color/white"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="@id/txtMortage"
-                        app:layout_constraintBottom_toBottomOf="@id/txtMortage" />
+                <TextView
+                    android:id="@+id/btnTransactionHistory"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:layout_height="wrap_content"
+                    android:text="Transaction history"
+                    android:textColor="@android:color/white" />
 
-                </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="18dp"
+                    android:background="#FFFFFF" />
+
+                <TextView
+                    android:id="@+id/btnAccountsCards"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:layout_height="wrap_content"
+                    android:text="Accounts and Cards"
+                    android:textColor="@android:color/white" />
+            </LinearLayout>
 
         </LinearLayout>
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
 
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/layoutServices"
+    <!-- ========== FAVORITE FUNCTION TITLE ========== -->
+    <LinearLayout
+        android:id="@+id/layoutFavoriteFunctions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        app:layout_constraintTop_toBottomOf="@+id/layoutManageAccount">
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:layout_marginTop="15dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@+id/cardAccount">
 
         <TextView
-            android:id="@+id/tvServices"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Favourite Services"
+            android:text="Favorite Services"
+            android:textColor="#08375C"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"/>
+            android:layout_width="0dp"
+            android:layout_weight="1"/>
 
+        <ImageView
+            android:id="@+id/searchServices"
+            android:layout_width="26dp"
+            android:layout_height="26dp"
+            android:src="@drawable/icon_search"
+            android:layout_marginStart="16dp" />
+    </LinearLayout>
 
-        <!--layout favorite services-->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/layoutFavoriteServices"
-            android:layout_width="match_parent"
+    <!-- ========== FAVORITE Services (3 PER ROW) ========== -->
+    <LinearLayout
+        android:id="@+id/layoutServicesList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="3"
+        app:layout_constraintTop_toBottomOf="@id/layoutFavoriteFunctions"
+        android:layout_marginTop="20dp">
+
+        <!-- Topup -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/tvServices"
-            android:layout_marginTop="20dp">
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
 
-            <!--transfer-->
-            <LinearLayout
-                android:id="@+id/layoutTransfer"
-                android:layout_width="0dp"
+            <ImageView
+                android:id="@+id/btnTopup"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_topup"/>
+
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:text="Topup Mobile"
+                android:textSize="14sp"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+        <!-- Domestic transfer -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/btnTransfer"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_transfer"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Domestic transfer"
+                android:textSize="14sp"
                 android:gravity="center"
-                android:orientation="vertical">
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/btnTransfer"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_transfer" />
+        <!-- Deposit -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Transfer"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/btnDeposit"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_deposit"/>
 
-            <!--deposit-->
-            <LinearLayout
-                android:id="@+id/layoutDeposit"
-                android:layout_width="0dp"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                app:layout_constraintLeft_toRightOf="@+id/layoutTransfer"
-                android:layout_marginLeft="50dp">
+                android:text="Deposit"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/btnDeposit"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_deposit" />
+    </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Deposit"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
-
-            <!--withdraw-->
-            <LinearLayout
-                android:id="@+id/layoutWithdraw"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                app:layout_constraintLeft_toRightOf="@+id/layoutDeposit"
-                android:layout_marginLeft="50dp">
-
-                <ImageView
-                    android:id="@+id/btnWithdraw"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_withdraw" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Withdraw"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
-
-            <!--topup-->
-            <LinearLayout
-                android:id="@+id/layoutTopup"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                app:layout_constraintLeft_toRightOf="@+id/layoutWithdraw"
-                android:layout_marginLeft="50dp">
-
-                <ImageView
-                    android:id="@+id/btnTopup"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_topup" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Topup"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <!-- ========== UTILITIES FUNCTION TITLE ========== -->
+    <LinearLayout
         android:id="@+id/layoutUtilities"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="20dp"
-        app:layout_constraintTop_toBottomOf="@+id/layoutServices">
+        android:orientation="horizontal"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:layout_marginTop="15dp"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toBottomOf="@+id/layoutServicesList">
 
         <TextView
-            android:id="@+id/tvUtilites"
-            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Utilities"
+            android:textColor="#08375C"
             android:textSize="18sp"
             android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"/>
+            android:layout_width="0dp"
+            android:layout_weight="1"/>
 
         <TextView
-            android:id="@+id/tvSeeAllUtilities"
+            android:id="@+id/tvSeeUtilities"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="See All"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:textColor="#EE514C"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            android:textColor="@color/coral"
+            android:layout_marginStart="16dp" />
+    </LinearLayout>
 
-        <!--layout favorite services-->
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/layoutUtilitiesList"
-            android:layout_width="match_parent"
+
+    <!-- ========== UTILITIES Services (3 PER ROW) ========== -->
+    <LinearLayout
+        android:id="@+id/layoutUtilitiesList"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="3"
+        app:layout_constraintTop_toBottomOf="@id/layoutUtilities"
+        android:layout_marginTop="20dp">
+
+        <!-- Electricity Bill -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/tvSeeAllUtilities"
-            android:layout_marginTop="20dp">
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
 
-            <!--electrictiy bill-->
-            <LinearLayout
-                android:id="@+id/layoutElectricityBill"
-                android:layout_width="0dp"
+            <ImageView
+                android:id="@+id/btnECBill"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_ec_bill"/>
+
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:text="Electricity Bill"
+                android:textSize="14sp"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
+
+        <!-- Domestic transfer -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:id="@+id/btnWaterBill"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_water_bill"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Water Bill"
+                android:textSize="14sp"
                 android:gravity="center"
-                android:orientation="vertical"
-                app:layout_constraintTop_toBottomOf="@+id/layoutTransfer"
-                android:layout_marginTop="20dp">
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/btnElectricityBill"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_ec_bill" />
+        <!-- Book Flight -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="EC Bill"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/btnBookFlight"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_flight"/>
 
-            <!--water bill-->
-            <LinearLayout
-                android:id="@+id/layoutWaterBill"
-                android:layout_width="0dp"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                app:layout_constraintLeft_toRightOf="@+id/layoutElectricityBill"
-                app:layout_constraintTop_toBottomOf="@id/layoutDeposit"
-                android:layout_marginTop="20dp"
-                android:layout_marginLeft="50dp">
+                android:text="Book Flight"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/btnWaterBill"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_water_bill" />
+    </LinearLayout>
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Water bill"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
+    <!-- ========== UTILITIES Services (3 PER ROW) ========== -->
+    <LinearLayout
+        android:id="@+id/layoutUtilitiesList2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:weightSum="3"
+        app:layout_constraintTop_toBottomOf="@id/layoutUtilitiesList"
+        android:layout_marginTop="20dp">
 
-            <!--flight ticket-->
-            <LinearLayout
-                android:id="@+id/layoutFlightTicket"
-                android:layout_width="0dp"
+        <!-- Buy Movie Ticket -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <ImageView
+                android:id="@+id/btnBookMovie"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_movie"/>
+
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                app:layout_constraintLeft_toRightOf="@+id/layoutWaterBill"
-                app:layout_constraintTop_toBottomOf="@id/layoutWithdraw"
-                android:layout_marginTop="20dp"
-                android:layout_marginLeft="50dp">
+                android:text="Movie Ticket"
+                android:textSize="14sp"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/btnBookFlight"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_flight" />
+        <!-- Hotel -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="   Flight"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/btnBookHotel"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_hotel"/>
 
-            <!--hotel-->
-            <LinearLayout
-                android:id="@+id/layoutHotel"
-                android:layout_width="0dp"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                app:layout_constraintLeft_toRightOf="@+id/layoutFlightTicket"
-                app:layout_constraintTop_toBottomOf="@id/layoutTopup"
-                android:layout_marginTop="20dp"
-                android:layout_marginLeft="50dp">
+                android:text="Book Hotel"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
-                <ImageView
-                    android:id="@+id/btnHotel"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:src="@drawable/icon_hotel" />
+        <!-- Shopping -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="   Hotel"
-                    android:textSize="14sp"
-                    android:layout_marginTop="6dp"/>
-            </LinearLayout>
+            <ImageView
+                android:id="@+id/btnShopping"
+                android:layout_width="54dp"
+                android:layout_height="54dp"
+                android:src="@drawable/icon_shopping"/>
 
-        </androidx.constraintlayout.widget.ConstraintLayout>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Shopping"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
-

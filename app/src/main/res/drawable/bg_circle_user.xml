@@ -3,7 +3,7 @@
     <size
         android:width="110dp"
         android:height="110dp" />
-    <solid android:color="#F37D5E"/>
+    <solid android:color="@color/coral"/>
     <stroke
         android:width="3dp"
         android:color="#F7C2B6"/>
