@@ -3,8 +3,7 @@
     android:padding="16dp"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFF2F2"
-    >
+    android:background="#FFF2F2">
 
     <LinearLayout
         android:orientation="vertical"
@@ -17,63 +16,81 @@
             android:textStyle="bold"
             android:layout_marginBottom="20dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
+
+        <!-- Request Content -->
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/edtRequestContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Customer request content..."
+                android:inputType="textMultiLine"
+                android:layout_marginBottom="8dp"/>
+        </com.google.android.material.textfield.TextInputLayout>
+
 
         <!-- Customer Name -->
         <TextView
             android:text="Customer Name"
             android:layout_marginTop="8dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
         <EditText
             android:id="@+id/editCustomerName"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
 
         <!-- Customer Phone -->
         <TextView
             android:text="Phone Number"
             android:layout_marginTop="8dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
         <EditText
             android:id="@+id/editCustomerPhone"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
 
         <!-- CCCD -->
         <TextView
             android:text="Citizen ID"
             android:layout_marginTop="8dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
         <EditText
             android:id="@+id/editCustomerID"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
 
         <!-- Address -->
         <TextView
             android:text="Address"
             android:layout_marginTop="12dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
         <EditText
             android:id="@+id/editCustomerAddress"
             android:enabled="false"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
+
         <!-- Email -->
         <TextView
             android:text="Email"
             android:layout_marginTop="12dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
         <EditText
             android:id="@+id/editCustomerEmail"
             android:enabled="false"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
+
 
         <!-- Buttons -->
         <LinearLayout
@@ -90,7 +107,7 @@
                 android:textColor="@android:color/white"
                 android:layout_weight="1"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content" />
 
             <Button
                 android:id="@+id/btnCancelEdit"
@@ -100,7 +117,8 @@
                 android:layout_weight="1"
                 android:layout_marginLeft="10dp"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"/>
+                android:layout_height="wrap_content" />
         </LinearLayout>
+
     </LinearLayout>
 </ScrollView>

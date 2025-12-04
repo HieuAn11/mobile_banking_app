@@ -50,6 +50,8 @@ public class BankOfficersActivity extends AppCompatActivity {
                 fragment = new ManageRateFragment();
             } else if (id == R.id.nav_create) {
                 fragment = new ListCustomerFragment();
+            } else if (id == R.id.nav_logout) {
+                fragment = new ListCustomerFragment();
             }
 
             return loadFragment(fragment);

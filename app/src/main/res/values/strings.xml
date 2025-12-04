@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">52300005_52300286</string>
+    <string name="app_name">CoralBank</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string-array name="account_types">

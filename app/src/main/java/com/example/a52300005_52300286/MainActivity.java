@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import com.example.a52300005_52300286.fragment.bankofficers.CreateCustomerFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;
+import com.example.a52300005_52300286.fragment.bankofficers.ModifyCustomerFragment;
 import com.example.a52300005_52300286.fragment.customers.AccountListFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;
@@ -27,8 +27,6 @@ public class MainActivity extends AppCompatActivity {
 
     //variable declaration
 
-    BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
-    TextView tvSeeAllUtilitiesList = findViewById(R.id.tvSeeAllUtilities);
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,6 +35,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
 
         //opening the relatable tabs for bottom nav
+        BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
         // Default Dashboard
         loadFragment(new CustomerDashboardFragment());
 
@@ -71,4 +70,5 @@ public class MainActivity extends AppCompatActivity {
         }
         return false;
     }
+
 }
