@@ -1,5 +1,9 @@
 package com.example.a52300005_52300286.viewmodel;
 
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
@@ -7,15 +11,38 @@ import androidx.lifecycle.ViewModel;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.repository.UserRepository;
 
-public class UserViewModel extends ViewModel {
+public class UserViewModel extends AndroidViewModel {
 
     private UserRepository repository;
     private MutableLiveData<User> userLiveData = new MutableLiveData<>();
     private MutableLiveData<String> errorLiveData = new MutableLiveData<>();
+    private String userId;
+    private User currentUser;
 
-    public UserViewModel() {
+    public void setCurrentUser(User user) {
+        this.currentUser = user;
+    }
+
+    public User getCurrentUser() {
+        return currentUser;
+    }
+    public void clearCurrentUser() {
+        currentUser = null;
+    }
+
+    public void setUserId(String id) {
+        this.userId = id;
+    }
+
+    public String getUserId() {
+        return this.userId;
+    }
+
+    public UserViewModel(@NonNull Application application) {
+        super(application);
         repository = new UserRepository();
     }
+
 
     public LiveData<User> getUserLiveData() {
         return userLiveData;
