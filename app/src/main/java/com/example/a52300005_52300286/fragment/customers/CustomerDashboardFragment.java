@@ -38,13 +38,6 @@ public class CustomerDashboardFragment extends Fragment {
             startActivity(intent);
         });
 
-        //open transfer confirmation
-        Button btnContinue = view.findViewById(R.id.btnContinue);
-        btnContinue.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), TransferConfirmationActivity.class);
-            startActivity(intent);
-        });
-
         return view;
     }
 }
