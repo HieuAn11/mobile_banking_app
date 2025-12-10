@@ -11,6 +11,8 @@ import androidx.lifecycle.ViewModel;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.repository.UserRepository;
 
+import java.util.List;
+
 public class UserViewModel extends AndroidViewModel {
 
     private UserRepository repository;
@@ -18,7 +20,15 @@ public class UserViewModel extends AndroidViewModel {
     private MutableLiveData<String> errorLiveData = new MutableLiveData<>();
     private String userId;
     private User currentUser;
+    private final MutableLiveData<List<User>> usersLiveData = new MutableLiveData<>();
 
+    public LiveData<List<User>> getUsersLiveData() {
+        return usersLiveData;
+    }
+
+    public void loadUsers() {
+        repository.getAllUsers(usersLiveData);
+    }
     public void setCurrentUser(User user) {
         this.currentUser = user;
     }

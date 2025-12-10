@@ -13,10 +13,10 @@ public class Request {
 
     // chi dung de display
 
-    private String customerName;
-    private String customerPhone;
-    private String customerCCCD;
-    private String customerEmail;
+    private transient String customerName;
+    private transient String customerPhone;
+    private transient String customerCCCD;
+    private transient String customerEmail;
 
     // Getter & Setter
     public String getCustomerName() { return customerName; }

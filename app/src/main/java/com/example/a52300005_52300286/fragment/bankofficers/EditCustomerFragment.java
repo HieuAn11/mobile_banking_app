@@ -8,10 +8,12 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import com.example.a52300005_52300286.R;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.firestore.FirebaseFirestore;
 
 
 public class EditCustomerFragment extends Fragment {
@@ -20,6 +22,7 @@ public class EditCustomerFragment extends Fragment {
     private TextInputLayout edtRequestTitle;
     private ImageView btnBack;
     private Button btnApprove, btnReject;
+    String userId, requestId;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -51,7 +54,67 @@ public class EditCustomerFragment extends Fragment {
             edtPhone.setText(bundle.getString("phone", ""));
             edtCCCD.setText(bundle.getString("cccd", ""));
             edtEmail.setText(bundle.getString("email", ""));
+
+            userId = bundle.getString("userId");
+            requestId = bundle.getString("requestId");
         }
+
+        // nhan xac nhan
+        btnApprove.setOnClickListener(v -> {
+            // Lấy dữ liệu đã chỉnh sửa
+            String newName = edtName.getText().toString().trim();
+            String newPhone = edtPhone.getText().toString().trim();
+            String newCCCD = edtCCCD.getText().toString().trim();
+            String newEmail = edtEmail.getText().toString().trim();
+
+
+
+                FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+                // 1. Cập nhật User
+                db.collection("users").document(userId)
+                        .update(
+                                "fullName", newName,
+                                "phone", newPhone,
+                                "citizenID", newCCCD,
+                                "email", newEmail
+                        ).addOnSuccessListener(aVoid -> {
+                            // 2. Cập nhật Request: status = Approved
+                            db.collection("requests").document(requestId)
+                                    .update(
+                                            "status", "Approved"
+                                    ).addOnSuccessListener(aVoid1 -> {
+                                        Toast.makeText(getContext(), "Request approved", Toast.LENGTH_SHORT).show();
+                                        // Quay lại Dashboard
+                                        getParentFragmentManager().popBackStack();
+                                    }).addOnFailureListener(e -> {
+                                        Toast.makeText(getContext(), "Update request failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                                    });
+
+                        }).addOnFailureListener(e -> {
+                            Toast.makeText(getContext(), "Update user failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                        });
+
+        });
+
+        // nhan huy
+        btnReject.setOnClickListener(v -> {
+
+            FirebaseFirestore db = FirebaseFirestore.getInstance();
+
+            // 1. Cập nhật status request
+            db.collection("requests").document(requestId)
+                    .update(
+                            "status", "Rejected"
+                    ).addOnSuccessListener(aVoid1 -> {
+                        Toast.makeText(getContext(), "Request rejected", Toast.LENGTH_SHORT).show();
+                        // Quay lại Dashboard
+                        getParentFragmentManager().popBackStack();
+                    }).addOnFailureListener(e -> {
+                        Toast.makeText(getContext(), "Rejected request failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    });
+
+        });
 
         return view;
     }

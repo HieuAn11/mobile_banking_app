@@ -1,22 +1,22 @@
 package com.example.a52300005_52300286.models;
 
-public class User {
+import java.io.Serializable;
+
+public class User implements Serializable {
     private String uid;
     private String fullName;
     private String phone;
     private String email;
     private String role;
-    private String address;
     private String citizenID;
 
     public User() {}
 
-    public User(String uid, String fullName, String phone, String email, String address, String CCCD, String role) {
+    public User(String uid, String fullName, String phone, String email, String CCCD, String role) {
         this.uid = uid;
         this.fullName = fullName;
         this.phone = phone;
         this.email = email;
-        this.address = address;
         this.citizenID = CCCD;
         this.role = role;
     }
@@ -42,9 +42,6 @@ public class User {
         return role;
     }
 
-    public String getAddress() {
-        return address;
-    }
 
     public String getCitizenID() {
         return citizenID;
@@ -69,10 +66,6 @@ public class User {
 
     public void setRole(String role) {
         this.role = role;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
     }
 
     public void setCitizenID(String CCCD) {

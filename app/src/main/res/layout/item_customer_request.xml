@@ -58,18 +58,20 @@
             android:layout_marginEnd="8dp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/tvRequestId"
-            app:layout_constraintBottom_toTopOf="@id/txtRequestTitle" /> <TextView
-        android:id="@+id/txtCustomerPhone"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="(+84) 901 234 567"
-        android:textSize="15sp"
-        android:textColor="#666"
-        android:layout_marginStart="8dp"
-        app:layout_constraintStart_toEndOf="@id/txtCustomerName"
-        app:layout_constraintTop_toTopOf="@id/txtCustomerName"
-        app:layout_constraintBottom_toBottomOf="@id/txtCustomerName"
-        app:layout_constraintEnd_toStartOf="@id/btnEdit" />
+            app:layout_constraintBottom_toTopOf="@id/txtRequestTitle" />
+
+        <TextView
+            android:id="@+id/txtCustomerPhone"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="(+84) 901 234 567"
+            android:textSize="15sp"
+            android:textColor="#666"
+            android:layout_marginStart="8dp"
+            app:layout_constraintStart_toEndOf="@id/txtCustomerName"
+            app:layout_constraintTop_toTopOf="@id/txtCustomerName"
+            app:layout_constraintBottom_toBottomOf="@id/txtCustomerName"
+            app:layout_constraintEnd_toStartOf="@id/btnEdit" />
 
         <TextView
             android:id="@+id/txtRequestTitle"

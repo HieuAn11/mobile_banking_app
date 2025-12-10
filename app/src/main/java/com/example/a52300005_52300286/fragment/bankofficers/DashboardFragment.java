@@ -1,9 +1,12 @@
 package com.example.a52300005_52300286.fragment.bankofficers;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
@@ -22,6 +25,8 @@ public class DashboardFragment extends Fragment {
     private RequestViewModel requestViewModel;
     private RequestAdapter adapter;
     private RecyclerView recyclerView;
+    private EditText edtSearch;
+
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -32,6 +37,7 @@ public class DashboardFragment extends Fragment {
         // 1. Setup RecyclerView
         recyclerView = view.findViewById(R.id.requestList);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+        edtSearch = view.findViewById(R.id.edtSearchRequest);
 
         // 2. Adapter (có listener)
         adapter = new RequestAdapter(new ArrayList<>(), new RequestAdapter.OnRequestClickListener() {
@@ -44,6 +50,9 @@ public class DashboardFragment extends Fragment {
                 bundle.putString("phone", req.getCustomerPhone());
                 bundle.putString("cccd", req.getCustomerCCCD());
                 bundle.putString("email", req.getCustomerEmail());
+
+                bundle.putString("userId", req.getUserId());
+                bundle.putString("requestId", req.getId());
 
                 EditCustomerFragment fragment = new EditCustomerFragment();
                 fragment.setArguments(bundle);
@@ -70,6 +79,18 @@ public class DashboardFragment extends Fragment {
 
         // 5. Load Firestore
         requestViewModel.loadRequests();
+
+        // Search
+        edtSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                adapter.filter(s.toString());
+            }
+            @Override
+            public void afterTextChanged(Editable s) { }
+        });
 
         return view;
     }

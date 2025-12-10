@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Locale;
 public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestViewHolder> {
 
+    private List<Request> fullList;
     private List<Request> requestList;
     private OnRequestClickListener listener;
 
@@ -28,11 +29,13 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
 
     public RequestAdapter(List<Request> requestList, OnRequestClickListener listener) {
         this.requestList = requestList;
+        this.fullList = new ArrayList<>(requestList);
         this.listener = listener;
     }
 
     public void updateData(List<Request> newList) {
         this.requestList = newList;
+        this.fullList = new ArrayList<>(newList);
         notifyDataSetChanged();
     }
 
@@ -53,6 +56,31 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
     @Override
     public int getItemCount() {
         return requestList != null ? requestList.size() : 0;
+    }
+    public void filter(String keyword) {
+        if (keyword == null || keyword.trim().isEmpty()) {
+            requestList = new ArrayList<>(fullList);
+            notifyDataSetChanged();
+            return;
+        }
+
+        keyword = keyword.toLowerCase().trim();
+        List<Request> filtered = new ArrayList<>();
+
+        for (Request r : fullList) {
+
+            boolean match =
+                    (r.getCustomerName() != null && r.getCustomerName().toLowerCase().contains(keyword)) ||
+                            (r.getCustomerPhone() != null && r.getCustomerPhone().toLowerCase().contains(keyword)) ||
+                            (r.getStatus() != null && r.getStatus().toLowerCase().contains(keyword)) ||
+                            (r.getTitle() != null && r.getTitle().toLowerCase().contains(keyword)) ||
+                            (r.getId() != null && r.getId().toLowerCase().contains(keyword));
+
+            if (match) filtered.add(r);
+        }
+
+        requestList = filtered;
+        notifyDataSetChanged();
     }
 
     // ================== VIEW HOLDER ==================
@@ -99,9 +127,14 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
             setStatusStyle(req.getStatus(), tvStatus);
 
             // Edit button click
-            btnEdit.setOnClickListener(v -> {
-                if (listener != null) listener.onEditClick(req);
-            });
+            if ("Approved".equalsIgnoreCase(req.getStatus()) || "Rejected".equalsIgnoreCase(req.getStatus()) ) {
+                btnEdit.setVisibility(View.GONE);
+            }else {
+                btnEdit.setVisibility(View.VISIBLE);
+                btnEdit.setOnClickListener(v -> {
+                    if (listener != null) listener.onEditClick(req);
+                });
+            }
         }
 
         private void setStatusStyle(String status, TextView tv) {
@@ -127,5 +160,6 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
                     tv.setTextColor(Color.GRAY);
             }
         }
+
     }
 }

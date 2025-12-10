@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="8dp"
+    app:cardCornerRadius="8dp"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="10dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/tvAccountType"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SAVING"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="@color/coral" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tvAccountId"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ID: ACC123456"
+                android:textSize="14sp"
+                android:textColor="@android:color/darker_gray"/>
+        </LinearLayout>
+
+
+        <TableLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:stretchColumns="1">
+            <TableRow android:paddingVertical="2dp">
+                <TextView
+                    android:id="@+id/tvBalanceLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Balance:"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:paddingEnd="8dp"/>
+                <TextView
+                    android:id="@+id/tvBalanceValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1,200,000,000 VNĐ"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/deepblue"/>
+            </TableRow>
+
+            <TableRow>
+                <TextView
+                    android:id="@+id/tvDetail1Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chi tiết 1:"
+                    android:textSize="12sp"
+                    android:paddingEnd="8dp"/>
+                <TextView
+                    android:id="@+id/tvDetail1Value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Giá trị 1"
+                    android:textSize="12sp"
+                    android:textColor="@android:color/secondary_text_light"/>
+            </TableRow>
+
+            <TableRow>
+                <TextView
+                    android:id="@+id/tvDetail2Label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Chi tiết 2:"
+                    android:textSize="12sp"
+                    android:paddingEnd="8dp"/>
+                <TextView
+                    android:id="@+id/tvDetail2Value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Giá trị 2"
+                    android:textSize="12sp"
+                    android:textColor="@android:color/secondary_text_light"/>
+            </TableRow>
+        </TableLayout>
+
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

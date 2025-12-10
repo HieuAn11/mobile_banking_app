@@ -3,17 +3,16 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="12dp"
-    android:background="@android:color/white">
+    android:padding="12dp">
 
     <!-- ID khách hàng -->
     <TextView
         android:id="@+id/tvCustomerId"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="ID: 123"
-        android:textSize="14sp"
-        android:textColor="#555555"
+        android:text="#123"
+        android:textSize="12sp"
+        android:textColor="@android:color/darker_gray"
         android:paddingBottom="4dp"/>
 
     <!-- Tên khách hàng -->

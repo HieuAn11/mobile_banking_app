@@ -1,11 +1,16 @@
 package com.example.a52300005_52300286.repository;
 
 import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
 
 import com.example.a52300005_52300286.models.User;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class UserRepository {
 
@@ -29,7 +34,6 @@ public class UserRepository {
                     String email = doc.getString("email");
                     String role = doc.getString("role");
                     String fullName = doc.getString("fullName");
-                    String address = doc.getString("address");
                     String cccd = doc.getString("citizenID");
 
                     // Email giả dùng để login Auth
@@ -39,7 +43,7 @@ public class UserRepository {
                     auth.signInWithEmailAndPassword(authEmail, password)
                             .addOnSuccessListener(authResult -> {
                                 // Tạo User object để trả về ViewModel
-                                User user = new User(uid, fullName, phone, email, address, cccd, role);
+                                User user = new User(uid, fullName, phone, email, cccd, role);
                                 listener.onSuccess(user);
                             })
                             .addOnFailureListener(e -> {
@@ -59,5 +63,24 @@ public class UserRepository {
     public interface OnLoginResultListener {
         void onSuccess(User user);
         void onFailure(String message);
+    }
+
+    // Load tất cả user từ Firestore
+    public void getAllUsers(MutableLiveData<List<User>> userLiveData) {
+        db.collection("users")
+                .get()
+                .addOnSuccessListener(querySnapshot -> {
+                    List<User> users = new ArrayList<>();
+                    for (QueryDocumentSnapshot doc : querySnapshot) {
+                        User user = doc.toObject(User.class);
+                        user.setUid(doc.getId()); // dùng document ID làm UID
+                        users.add(user);
+                    }
+                    userLiveData.setValue(users);
+                })
+                .addOnFailureListener(e -> {
+                    // Trả về list rỗng nếu có lỗi
+                    userLiveData.setValue(new ArrayList<>());
+                });
     }
 }

@@ -2,7 +2,6 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="#FFF2F2"
     >
 
@@ -16,7 +15,6 @@
             android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="10dp"
             >
             <!--logo-->
             <ImageView
@@ -34,91 +32,29 @@
                 android:textStyle="bold" />
         </LinearLayout>
 
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:cardElevation="4dp"
-            android:id="@+id/cardCreateCustomer">
-
-            <LinearLayout
-                android:padding="16dp"
-                android:orientation="vertical"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView android:text="Create Customer Account"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"/>
-
-                <TextView android:text="Register new bank customer"
-                    android:layout_marginTop="4dp"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"/>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Modify customer -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/cardModifyCustomer"
-            android:layout_marginBottom="12dp"
-            app:cardElevation="4dp">
-
-            <LinearLayout
-                android:padding="16dp"
-                android:orientation="vertical"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView android:text="Modify Customer Data"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"/>
-
-                <TextView android:text="Update customer profile and accounts"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"/>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Manage accounts -->
-        <com.google.android.material.card.MaterialCardView
-            android:id="@+id/cardManageAccounts"
-            app:cardElevation="4dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <LinearLayout
-                android:padding="16dp"
-                android:orientation="vertical"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <TextView android:text="Manage Account Rates"
-                    android:textSize="18sp" android:textStyle="bold"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"/>
-
-                <TextView android:text="Adjust saving interest rates"
-                    android:layout_height="wrap_content"
-                    android:layout_width="wrap_content"/>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
 
         <!-- Recent Requests -->
         <TextView
             android:text="Recent Requests"
             android:textSize="18sp"
             android:textStyle="bold"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="10dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"/>
 
+
+        <!-- Thanh tìm kiếm -->
+        <EditText
+            android:id="@+id/edtSearchRequest"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:background="@drawable/search_background"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:hint="Find request..."
+            android:drawableStart="@drawable/search"
+            android:drawablePadding="10dp"
+            android:layout_marginVertical="6dp"/>
 
         <!--News Display-->
         <androidx.recyclerview.widget.RecyclerView
