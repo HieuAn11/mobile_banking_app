@@ -95,5 +95,35 @@ public class RequestRepository {
                 .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
     }
 
+    // Tạo 1 request mới
+    public void createRequest(String title, String description, String userId, RequestCallback callback) {
+
+        Map<String, Object> map = new HashMap<>();
+        map.put("title", title);
+        map.put("description", description);
+        map.put("status", "pending");
+        map.put("userId", userId);
+        map.put("createAt", com.google.firebase.firestore.FieldValue.serverTimestamp());
+
+        db.collection("requests")
+                .add(map)
+                .addOnSuccessListener(doc -> {
+                    List<Request> list = new ArrayList<>();
+                    Request r = new Request();
+
+                    r.setId(doc.getId());
+                    r.setTitle(title);
+                    r.setDescription(description);
+                    r.setStatus("Pending");
+                    r.setUserId(userId);
+
+                    list.add(r);
+
+                    callback.onSuccess(list);
+                })
+                .addOnFailureListener(e -> {
+                    callback.onFailure(e.getMessage());
+                });
+    }
 
 }

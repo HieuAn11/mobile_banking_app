@@ -1,9 +1,7 @@
-package com.example.a52300005_52300286;
+package com.example.a52300005_52300286.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
-import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -15,16 +13,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.firestore.FirebaseFirestore;
-
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
 
 public class LoginActivity extends AppCompatActivity {
 

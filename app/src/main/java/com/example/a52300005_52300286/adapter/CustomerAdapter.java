@@ -74,17 +74,15 @@ public class CustomerAdapter extends RecyclerView.Adapter<CustomerAdapter.Custom
 
     static class CustomerViewHolder extends RecyclerView.ViewHolder {
 
-        TextView tvId, tvName, tvPhone;
+        TextView tvName, tvPhone;
 
         public CustomerViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvId = itemView.findViewById(R.id.tvCustomerId);
             tvName = itemView.findViewById(R.id.tvCustomerName);
             tvPhone = itemView.findViewById(R.id.tvCustomerPhone);
         }
 
         public void bind(User user, OnCustomerClickListener listener) {
-            tvId.setText("#" + user.getUid());
             tvName.setText(user.getFullName());
             tvPhone.setText(user.getPhone());
 

@@ -86,14 +86,13 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
     // ================== VIEW HOLDER ==================
     public static class RequestViewHolder extends RecyclerView.ViewHolder {
 
-        TextView tvRequestId, tvDate, txtCustomerName, txtCustomerPhone,
+        TextView  tvDate, txtCustomerName, txtCustomerPhone,
                 txtRequestTitle, tvStatus;
         ImageView btnEdit;
 
         public RequestViewHolder(@NonNull View itemView) {
             super(itemView);
 
-            tvRequestId = itemView.findViewById(R.id.tvRequestId);
             tvDate = itemView.findViewById(R.id.tvDate);
             txtCustomerName = itemView.findViewById(R.id.txtCustomerName);
             txtCustomerPhone = itemView.findViewById(R.id.txtCustomerPhone);
@@ -103,9 +102,6 @@ public class RequestAdapter extends RecyclerView.Adapter<RequestAdapter.RequestV
         }
 
         public void bind(Request req, OnRequestClickListener listener) {
-
-            // ID
-            tvRequestId.setText("#" + req.getId());
 
             // Format date
             if (req.getCreateAt() != null) {

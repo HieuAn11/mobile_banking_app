@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg"
     android:id="@+id/main"
-    tools:context=".LoginActivity">
+    tools:context=".activity.LoginActivity">
 
 
 

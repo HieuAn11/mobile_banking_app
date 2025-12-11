@@ -35,7 +35,7 @@ import java.util.List;
 public class CreateAccountFragment extends Fragment {
     private static final String TAG = "CreateAccountFragment";
     private User user;
-    private TextView tvCustomerID, tvCustomerName, tvCustomerPhone, tvCustomerCCCD, tvCustomerEmail;
+    private TextView tvCustomerName, tvCustomerPhone, tvCustomerCCCD, tvCustomerEmail;
     private Spinner spinnerAccountType;
     private ImageView btnBack;
     private Button btnCreateAccount;
@@ -59,7 +59,6 @@ public class CreateAccountFragment extends Fragment {
         accountService = new AccountService();
         db = FirebaseFirestore.getInstance();
         // Bind views
-        tvCustomerID = view.findViewById(R.id.tvCustomerID);
         tvCustomerName = view.findViewById(R.id.tvCustomerName);
         tvCustomerPhone = view.findViewById(R.id.tvCustomerPhone);
         tvCustomerCCCD = view.findViewById(R.id.tvCustomerCCCD);
@@ -84,7 +83,6 @@ public class CreateAccountFragment extends Fragment {
         if (getArguments() != null) {
             user = (User) getArguments().getSerializable("user");
 
-            tvCustomerID.setText(user.getUid());
             tvCustomerName.setText(user.getFullName());
             tvCustomerPhone.setText(user.getPhone());
             tvCustomerCCCD.setText(user.getCitizenID());
@@ -157,11 +155,6 @@ public class CreateAccountFragment extends Fragment {
             accountTypeNames.remove(CHECKING_ACCOUNT_NAME);
             accountTypeAdapter.notifyDataSetChanged();
 
-        } else if (!hasCheckingAccount && !isPresent) {
-            // Trường hợp nếu tài khoản Checking đã bị xóa, ta phải thêm lại tùy chọn vào danh sách
-            // Tuy nhiên, logic này phức tạp và thường không cần thiết trừ khi bạn cho phép xóa tài khoản.
-            // Ta sẽ bỏ qua logic thêm lại để giữ code đơn giản.
-            // Nếu bạn muốn thêm lại, bạn sẽ cần logic để thêm CHECKING_ACCOUNT_NAME vào accountTypeNames.
         }
     }
     private void setupSpinnerAdapter() {
@@ -224,7 +217,7 @@ public class CreateAccountFragment extends Fragment {
                 .set(account)
                 .addOnSuccessListener(aVoid -> {
                     // Thành công
-                    Toast.makeText(getContext(), "Account created and saved successfully.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getContext(), "Account created successfully.", Toast.LENGTH_LONG).show();
                     Log.d(TAG, "DocumentSnapshot added with ID: " + documentId);
 
                     fetchCustomerAccounts(user.getUid());

@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:id="@+id/main"
+    android:background="#FFF2F2">
+
+    <ScrollView
+        android:id="@+id/scrollContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:padding="20dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toTopOf="@id/btnSubmitRequest"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+    <!-- Header -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="16dp"
+        tools:ignore="MissingConstraints">
+
+        <ImageView
+            android:id="@+id/btnBack_sendRequest"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:src="@drawable/back"
+            android:padding="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/tvScreenTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Send Request"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            app:layout_constraintStart_toEndOf="@id/btnBack_sendRequest"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintHorizontal_bias="0.1" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <!-- Spinner chọn loại request -->
+        <Spinner
+            android:id="@+id/spinnerRequestType"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@drawable/bg_input"
+            android:paddingHorizontal="12dp"
+            android:spinnerMode="dropdown"
+            android:layout_marginTop="4dp"
+            android:entries="@array/request_types"
+            />
+
+    <!-- Input Description -->
+    <EditText
+        android:id="@+id/edtRequestDescription"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:hint="Description"
+        android:gravity="top"
+        android:background="@drawable/bg_input"
+        android:padding="12dp"
+        android:layout_marginTop="12dp"
+        android:textColor="#08375C"
+        android:textColorHint="#9AA4B2"/>
+    </LinearLayout>
+    </ScrollView>
+
+
+    <!-- Submit -->
+    <Button
+        android:id="@+id/btnSubmitRequest"
+        android:layout_width="0dp"
+        android:layout_height="55dp"
+        android:text="Submit"
+        android:textStyle="bold"
+        android:backgroundTint="@color/deepblue"
+        android:textColor="@color/white"
+        android:layout_margin="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

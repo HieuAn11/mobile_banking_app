@@ -4,7 +4,10 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.a52300005_52300286.models.User;
+import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
@@ -74,7 +77,9 @@ public class UserRepository {
                     for (QueryDocumentSnapshot doc : querySnapshot) {
                         User user = doc.toObject(User.class);
                         user.setUid(doc.getId()); // dùng document ID làm UID
-                        users.add(user);
+                        if (!"bankofficer".equals(user.getRole())) {
+                            users.add(user);
+                        }
                     }
                     userLiveData.setValue(users);
                 })
@@ -82,5 +87,40 @@ public class UserRepository {
                     // Trả về list rỗng nếu có lỗi
                     userLiveData.setValue(new ArrayList<>());
                 });
+    }
+
+    // Re-authenticate và đổi mật khẩu
+    public LiveData<Boolean> changePassword(String oldPassword, String newPassword) {
+        MutableLiveData<Boolean> result = new MutableLiveData<>();
+
+        FirebaseUser user = auth.getCurrentUser();
+        if (user == null || user.getPhoneNumber() == null) {
+            result.setValue(false);
+            return result;
+        }
+
+        String authEmail = user.getPhoneNumber() + "@coralbank.com";
+
+        AuthCredential credential =
+                EmailAuthProvider.getCredential(authEmail, oldPassword);
+
+        // Bước 1: Re-authenticate
+        user.reauthenticate(credential)
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+
+                        // Bước 2: Đổi mật khẩu
+                        user.updatePassword(newPassword)
+                                .addOnCompleteListener(updateTask -> {
+                                    result.setValue(updateTask.isSuccessful());
+                                });
+
+                    } else {
+                        // Sai mật khẩu cũ
+                        result.setValue(false);
+                    }
+                });
+
+        return result;
     }
 }

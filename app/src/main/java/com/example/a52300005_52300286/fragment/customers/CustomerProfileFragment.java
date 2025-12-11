@@ -6,22 +6,30 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.a52300005_52300286.BankOfficersActivity;
-import com.example.a52300005_52300286.LoginActivity;
+import com.example.a52300005_52300286.activity.ChangePasswordActivity;
+import com.example.a52300005_52300286.activity.LoginActivity;
 import com.example.a52300005_52300286.R;
+import com.example.a52300005_52300286.activity.SendRequestActivity;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.utils.SessionManager;
+import com.example.a52300005_52300286.viewmodel.RequestViewModel;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.firebase.auth.FirebaseAuth;
 
 public class CustomerProfileFragment extends Fragment {
     private UserViewModel userViewModel;
     private TextView tvName, tvMaskedNumber, btnLogout;
+
 
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -33,6 +41,10 @@ public class CustomerProfileFragment extends Fragment {
 
         User user = SessionManager.getInstance().getUser();
 
+        LinearLayout btnRequest = view.findViewById(R.id.btnRequestOfficer);
+        LinearLayout btnChangePassword = view.findViewById(R.id.btnChangePassword);
+        LinearLayout btnManageEmail = view.findViewById(R.id.btnManageEmail);
+
         tvName = view.findViewById(R.id.tvName);
         tvMaskedNumber = view.findViewById(R.id.tvMaskedNumber);
         btnLogout = view.findViewById(R.id.btnLogout);
@@ -41,6 +53,20 @@ public class CustomerProfileFragment extends Fragment {
 
         String masked = maskPhone(user.getPhone());
         tvMaskedNumber.setText(masked);
+
+        btnRequest.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), SendRequestActivity.class);
+            startActivity(intent);
+        });
+        btnChangePassword.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), ChangePasswordActivity.class);
+            startActivity(intent);
+        });
+        btnManageEmail.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), SendRequestActivity.class);
+            startActivity(intent);
+        });
+
 
         btnLogout.setOnClickListener(v ->{
             new AlertDialog.Builder(requireContext())

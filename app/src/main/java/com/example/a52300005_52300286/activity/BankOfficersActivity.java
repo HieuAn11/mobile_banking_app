@@ -1,4 +1,4 @@
-package com.example.a52300005_52300286;
+package com.example.a52300005_52300286.activity;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -13,6 +13,7 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.fragment.bankofficers.ListCustomerFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;

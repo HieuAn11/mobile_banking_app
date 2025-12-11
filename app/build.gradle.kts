@@ -48,4 +48,6 @@ dependencies {
     implementation ("com.google.firebase:firebase-auth")
     implementation ("com.google.firebase:firebase-firestore")
     implementation("com.google.firebase:firebase-dynamic-module-support:16.0.0-beta04")
+
+    implementation("com.google.android.material:material:1.11.0")
 }

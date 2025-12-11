@@ -12,17 +12,18 @@
         android:supportsRtl="true"
         android:theme="@style/Theme._52300005_52300286">
         <activity
-            android:name=".BankOfficersActivity"
+            android:name=".activity.BankOfficersActivity"
             android:exported="false" />
-        <activity
-            android:name=".TypesOfAccountsActivity"
-            android:exported="false" />
+        <activity android:name=".activity.SendRequestActivity"
+            android:exported="false"/>
+        <activity android:name=".activity.ChangePasswordActivity"
+            android:exported="false"/>
 
         <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
         <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />
 
         <activity
-            android:name=".LoginActivity"
+            android:name=".activity.LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -31,7 +32,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".MainActivity"
+            android:name=".activity.MainActivity"
             android:exported="false"></activity>
     </application>
 

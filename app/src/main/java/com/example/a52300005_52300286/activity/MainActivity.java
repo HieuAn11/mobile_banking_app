@@ -1,17 +1,12 @@
-package com.example.a52300005_52300286;
+package com.example.a52300005_52300286.activity;
 
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
+import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.fragment.customers.AccountListFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragment;
 import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;

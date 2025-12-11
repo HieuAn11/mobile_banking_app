@@ -75,4 +75,7 @@ public class UserViewModel extends AndroidViewModel {
             }
         });
     }
+    public LiveData<Boolean> changePassword(String oldPass, String newPass) {
+        return repository.changePassword(oldPass, newPass);
+    }
 }

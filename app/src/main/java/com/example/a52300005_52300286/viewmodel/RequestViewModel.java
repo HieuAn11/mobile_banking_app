@@ -17,6 +17,16 @@ public class RequestViewModel extends ViewModel {
         return requestLiveData;
     }
 
+    private MutableLiveData<Boolean> createSuccess = new MutableLiveData<>();
+    private MutableLiveData<String> errorMessage = new MutableLiveData<>();
+
+    public MutableLiveData<Boolean> getCreateSuccess() {
+        return createSuccess;
+    }
+
+    public MutableLiveData<String> getErrorMessage() {
+        return errorMessage;
+    }
     public void loadRequests() {
         repository.getAllRequests(new RequestRepository.RequestCallback() {
             @Override
@@ -27,6 +37,20 @@ public class RequestViewModel extends ViewModel {
             @Override
             public void onFailure(String error) {
                 requestLiveData.setValue(null);
+            }
+        });
+    }
+    public void createRequest(String title, String description, String userId) {
+        repository.createRequest(title, description, userId, new RequestRepository.RequestCallback() {
+            @Override
+            public void onSuccess(List<Request> list) {
+                createSuccess.setValue(true);
+            }
+
+            @Override
+            public void onFailure(String error) {
+                createSuccess.setValue(false);
+                errorMessage.setValue(error);
             }
         });
     }

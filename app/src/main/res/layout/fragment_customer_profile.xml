@@ -121,12 +121,12 @@
             android:layout_height="wrap_content"
             android:background="@drawable/bg_card"
             android:padding="18dp"
+            android:id="@+id/btnRequestOfficer"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:layout_margin="16dp">
 
             <ImageView
-                android:id="@+id/btnRequestOfficer"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:src="@drawable/authentication"
@@ -239,6 +239,7 @@
 
         <!-- Change Password -->
         <LinearLayout
+            android:id="@+id/btnChangePassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_card"
@@ -248,7 +249,6 @@
             android:layout_marginHorizontal="16dp">
 
             <ImageView
-                android:id="@+id/btnChangePassword"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
                 android:src="@drawable/password"
@@ -295,6 +295,7 @@
 
         <!--change email-->
         <LinearLayout
+            android:id="@+id/btnManageEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_card"
@@ -304,7 +305,6 @@
             android:layout_marginHorizontal="16dp">
 
             <ImageView
-                android:id="@+id/btnManageEmail"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
                 android:src="@drawable/mail"
