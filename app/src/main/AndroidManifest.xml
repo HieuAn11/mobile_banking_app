@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.CAMERA" />
 
     <application
         android:allowBackup="true"
@@ -12,19 +13,33 @@
         android:supportsRtl="true"
         android:theme="@style/Theme._52300005_52300286">
         <activity
+            android:name=".activity.ManagePINActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.BankOfficersActivity"
             android:exported="false" />
-        <activity android:name=".activity.SendRequestActivity"
-            android:exported="false"/>
-        <activity android:name=".activity.ChangePasswordActivity"
-            android:exported="false"/>
+        <activity
+            android:name=".activity.SendRequestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ChangePasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ManageEmailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.FaceScanActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            />
 
         <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
         <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />
-
         <activity
             android:name=".activity.LoginActivity"
-            android:exported="true">
+            android:exported="true"
+            android:screenOrientation="portrait"
+            >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -33,7 +48,8 @@
         </activity>
         <activity
             android:name=".activity.MainActivity"
-            android:exported="false"></activity>
+            android:screenOrientation="portrait"
+            android:exported="false" />
     </application>
 
 </manifest>

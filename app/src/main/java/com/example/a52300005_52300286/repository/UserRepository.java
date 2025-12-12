@@ -1,9 +1,25 @@
 package com.example.a52300005_52300286.repository;
 
+import android.content.Context;
+import android.net.Uri;
+
+import androidx.annotation.NonNull;
+import androidx.camera.core.CameraSelector;
+import androidx.camera.core.ExperimentalGetImage;
+import androidx.camera.core.ImageAnalysis;
+import androidx.camera.core.ImageCapture;
+import androidx.camera.core.ImageCaptureException;
+import androidx.camera.core.Preview;
+import androidx.camera.lifecycle.ProcessCameraProvider;
+import androidx.camera.view.PreviewView;
+import androidx.core.content.ContextCompat;
+import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.view.FaceOverlayView;
+import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
@@ -11,9 +27,30 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.storage.FirebaseStorage;
+import com.google.firebase.storage.StorageReference;
 
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
+import com.google.common.util.concurrent.ListenableFuture;
+
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Rect;
+import android.util.Log;
+
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.face.Face;
+import com.google.mlkit.vision.face.FaceDetection;
+import com.google.mlkit.vision.face.FaceDetector;
+import com.google.mlkit.vision.face.FaceDetectorOptions;
+
+
 
 public class UserRepository {
 
@@ -123,4 +160,403 @@ public class UserRepository {
 
         return result;
     }
+
+    public void updateEmail(String newEmail, OnEmailChangeListener listener) {
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(uid)
+                .update("email", newEmail)
+                .addOnSuccessListener(unused -> listener.onSuccess())
+                .addOnFailureListener(e -> listener.onFailure(e.getMessage()));
+    }
+
+    public interface OnEmailChangeListener {
+        void onSuccess();
+        void onFailure(String message);
+    }
+    public void updateAvatar(Uri imageUri, OnAvatarChangeListener listener) {
+        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+
+        StorageReference storageRef = FirebaseStorage.getInstance()
+                .getReference("avatars/" + uid + ".jpg");
+
+        storageRef.putFile(imageUri)
+                .addOnSuccessListener(taskSnapshot ->
+                        storageRef.getDownloadUrl().addOnSuccessListener(url -> {
+
+                            FirebaseFirestore.getInstance()
+                                    .collection("users")
+                                    .document(uid)
+                                    .update("avatar", url.toString())
+                                    .addOnSuccessListener(unused -> listener.onSuccess(url.toString()))
+                                    .addOnFailureListener(e -> listener.onFailure(e.getMessage()));
+
+                        }))
+                .addOnFailureListener(e -> listener.onFailure(e.getMessage()));
+    }
+
+    public interface OnAvatarChangeListener {
+        void onSuccess(String url);
+        void onFailure(String message);
+    }
+
+    public interface PinCallback {
+        void onResult(boolean success, String message);
+    }
+
+    // Kiểm tra PIN trên Firestore
+    public void checkAndUpdatePin(String uid, String oldPin, String newPin, PinCallback callback) {
+        db.collection("users").document(uid).get()
+                .addOnCompleteListener(task -> {
+                    if (task.isSuccessful()) {
+                        DocumentSnapshot doc = task.getResult();
+                        if (doc.exists()) {
+                            String storedPinHash = doc.getString("pinHash");
+                            String oldPinHash = oldPin;
+
+                            if (!oldPinHash.equals(storedPinHash)) {
+                                callback.onResult(false, "Old PIN is incorrect");
+                                return;
+                            }
+
+                            // Lưu PIN mới (hash)
+                            String newPinHash = newPin;
+                            db.collection("users").document(uid)
+                                    .update("pinHash", newPinHash)
+                                    .addOnCompleteListener(updateTask -> {
+                                        if (updateTask.isSuccessful()) {
+                                            callback.onResult(true, "PIN changed successfully");
+                                        } else {
+                                            callback.onResult(false, "Failed to update PIN");
+                                        }
+                                    });
+
+                        } else {
+                            callback.onResult(false, "User not found");
+                        }
+                    } else {
+                        callback.onResult(false, "Failed to read Firestore");
+                    }
+                });
+    }
+
+    public void checkPin(String uid, String inputPin, PinCallback callback) {
+        db.collection("users")
+                .document(uid)
+                .get()
+                .addOnSuccessListener(doc -> {
+                    if (!doc.exists()) {
+                        callback.onResult(false, "User not found");
+                        return;
+                    }
+
+                    String storedPinHash = doc.getString("pinHash");
+
+                    if (storedPinHash == null) {
+                        callback.onResult(false, "PIN not set");
+                        return;
+                    }
+
+                    if (inputPin.equals(storedPinHash)) {
+                        callback.onResult(true, "PIN correct");
+                    } else {
+                        callback.onResult(false, "PIN incorrect");
+                    }
+                })
+                .addOnFailureListener(e ->
+                        callback.onResult(false, "Firestore error")
+                );
+    }
+
+    // Hàm hash PIN bằng SHA-256
+    private String hashPin(String pin) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(pin.getBytes());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hash) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            e.printStackTrace();
+            return pin; // fallback (không nên dùng trong production)
+        }
+    }
+
+    private ImageCapture imageCapture;
+    private static final long HOLD_TIME = 1500; // 1.5s
+    private long firstValidTime = 0;
+    private boolean lastFrameValid = false;
+
+    @ExperimentalGetImage
+    public void startCamera(
+            Context context,
+            LifecycleOwner owner,
+            PreviewView previewView,
+            FaceOverlayView overlayView,
+            UserViewModel viewModel
+    ) {
+        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+                ProcessCameraProvider.getInstance(context);
+
+        cameraProviderFuture.addListener(() -> {
+            try {
+                ProcessCameraProvider cameraProvider =
+                        cameraProviderFuture.get();
+
+                // Preview
+                Preview preview = new Preview.Builder().build();
+                preview.setSurfaceProvider(previewView.getSurfaceProvider());
+
+                // Capture
+                imageCapture = new ImageCapture.Builder().build();
+
+                // ImageAnalysis
+                ImageAnalysis imageAnalysis =
+                        new ImageAnalysis.Builder()
+                                .setBackpressureStrategy(
+                                        ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
+                                )
+                                .build();
+
+                // Face detector
+                FaceDetectorOptions options =
+                        new FaceDetectorOptions.Builder()
+                                .setPerformanceMode(
+                                        FaceDetectorOptions.PERFORMANCE_MODE_FAST
+                                )
+                                .build();
+
+                FaceDetector faceDetector =
+                        FaceDetection.getClient(options);
+
+                imageAnalysis.setAnalyzer(
+                        ContextCompat.getMainExecutor(context),
+                        imageProxy -> {
+
+                            if (imageProxy.getImage() == null) {
+                                imageProxy.close();
+                                return;
+                            }
+
+                            InputImage image =
+                                    InputImage.fromMediaImage(
+                                            imageProxy.getImage(),
+                                            imageProxy.getImageInfo()
+                                                    .getRotationDegrees()
+                                    );
+
+                            faceDetector.process(image)
+                                    .addOnSuccessListener(faces -> {
+                                        boolean isValid = false;
+
+                                        if (!faces.isEmpty()) {
+                                            Face face = faces.get(0);
+                                            Rect mappedFace = mapFaceRectToView(face.getBoundingBox(),
+                                                    image.getWidth(), image.getHeight(), previewView);
+                                            Rect frameRect = overlayView.getFrameRect();
+
+                                            float yaw = face.getHeadEulerAngleY();
+                                            float pitch = face.getHeadEulerAngleX();
+
+                                            isValid = frameRect.contains(mappedFace.left, mappedFace.top) &&
+                                                    frameRect.contains(mappedFace.right, mappedFace.top) &&
+                                                    frameRect.contains(mappedFace.left, mappedFace.bottom) &&
+                                                    frameRect.contains(mappedFace.right, mappedFace.bottom) &&
+                                                    mappedFace.width() > frameRect.width() * 0.5f &&
+                                                    Math.abs(yaw) < 10 && Math.abs(pitch) < 10;
+                                        }
+
+                                        overlayView.setFrameValid(isValid);
+
+                                        long now = System.currentTimeMillis();
+
+                                        if (isValid) {
+                                            if (!lastFrameValid) firstValidTime = now; // chỉ reset khi frame trước invalid
+                                            lastFrameValid = true;
+
+                                            if (now - firstValidTime >= 1500) {
+                                                viewModel.setFaceInFrame(true);
+                                            } else {
+                                                viewModel.setFaceInFrame(false);
+                                            }
+
+                                        } else {
+                                            lastFrameValid = false;
+                                            firstValidTime = 0;
+                                            viewModel.setFaceInFrame(false);
+                                        }
+
+                                    })
+                                    .addOnCompleteListener(t -> imageProxy.close());
+
+                        }
+                );
+
+                cameraProvider.unbindAll();
+                cameraProvider.bindToLifecycle(
+                        owner,
+                        CameraSelector.DEFAULT_FRONT_CAMERA,
+                        preview,
+                        imageCapture,
+                        imageAnalysis
+                );
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }, ContextCompat.getMainExecutor(context));
+    }
+
+
+    private Rect mapFaceRectToView(
+            Rect faceBox,
+            int imageWidth,
+            int imageHeight,
+            PreviewView previewView
+    ) {
+        float scaleX =
+                (float) previewView.getWidth() / imageHeight; // xoay 90°
+        float scaleY =
+                (float) previewView.getHeight() / imageWidth;
+
+        return new Rect(
+                (int) (faceBox.left * scaleX),
+                (int) (faceBox.top * scaleY),
+                (int) (faceBox.right * scaleX),
+                (int) (faceBox.bottom * scaleY)
+        );
+    }
+
+
+    public void captureAndUpload(
+            Context context,
+            Runnable onSuccess,
+            Consumer<String> onError) {
+        File file = new File(
+                context.getCacheDir(),
+                "face_" + System.currentTimeMillis() + ".jpg"
+        );
+
+        ImageCapture.OutputFileOptions options =
+                new ImageCapture.OutputFileOptions
+                        .Builder(file).build();
+
+        imageCapture.takePicture(
+                options,
+                ContextCompat.getMainExecutor(context),
+                new ImageCapture.OnImageSavedCallback() {
+
+                    @Override
+                    public void onImageSaved(
+                            @NonNull ImageCapture.OutputFileResults output) {
+
+                        Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+                        detectFace(bitmap, onSuccess, onError);
+                    }
+
+
+                    @Override
+                    public void onError(
+                            @NonNull ImageCaptureException exception) {
+                        onError.accept("Capture failed");
+                    }
+                }
+        );
+    }
+
+    private void saveToFirestore(
+            String uid,
+            String url,
+            Runnable onSuccess) {
+        FirebaseFirestore.getInstance()
+                .collection("users")
+                .document(uid)
+                .update("faceImageUrl", url)
+                .addOnSuccessListener(v -> onSuccess.run());
+    }
+
+    private FaceDetector faceDetector;
+
+    private void initFaceDetector() {
+        if (faceDetector != null) return;
+
+        FaceDetectorOptions options =
+                new FaceDetectorOptions.Builder()
+                        .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+                        .enableTracking()
+                        .build();
+
+        faceDetector = FaceDetection.getClient(options);
+
+        ImageAnalysis imageAnalysis =
+                new ImageAnalysis.Builder()
+                        .setBackpressureStrategy(
+                                ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
+                        )
+                        .build();
+
+    }
+
+    private void detectFace(
+            Bitmap bitmap,
+            Runnable onSuccess,
+            Consumer<String> onError) {
+        initFaceDetector();
+        InputImage image = InputImage.fromBitmap(bitmap, 0);
+
+        faceDetector.process(image)
+                .addOnSuccessListener(faces -> {
+
+                    if (faces.isEmpty()) {
+                        onError.accept("No face detected");
+                        return;
+                    }
+
+                    // Lấy khuôn mặt đầu tiên
+                    Face face = faces.get(0);
+                    Bitmap faceBitmap = cropFace(bitmap, face);
+
+                    uploadFaceBitmap(faceBitmap, onSuccess, onError);
+                })
+                .addOnFailureListener(e ->
+                        onError.accept("Face detection failed"));
+    }
+    private Bitmap cropFace(Bitmap bitmap, Face face) {
+        Rect box = face.getBoundingBox();
+
+        int x = Math.max(box.left, 0);
+        int y = Math.max(box.top, 0);
+        int width = Math.min(box.width(), bitmap.getWidth() - x);
+        int height = Math.min(box.height(), bitmap.getHeight() - y);
+
+        return Bitmap.createBitmap(bitmap, x, y, width, height);
+    }
+    private void uploadFaceBitmap(
+            Bitmap faceBitmap,
+            Runnable onSuccess,
+            Consumer<String> onError
+    ) {
+        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+        faceBitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos);
+        byte[] data = baos.toByteArray();
+
+        String uid = FirebaseAuth.getInstance().getUid();
+
+        StorageReference ref =
+                FirebaseStorage.getInstance()
+                        .getReference("faces/" + uid + "_face.jpg");
+
+        ref.putBytes(data)
+                .continueWithTask(task -> ref.getDownloadUrl())
+                .addOnSuccessListener(uri ->
+                        saveToFirestore(uid, uri.toString(), onSuccess))
+                .addOnFailureListener(e ->
+                        onError.accept("Upload face failed"));
+    }
+
+
 }

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:text="Nhập mã PIN"
+        android:textSize="18sp"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"/>
+
+    <TextView
+        android:text="Để xác nhận giao dịch"
+        android:textColor="#777777"
+        android:gravity="center"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"/>
+
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="15dp">
+
+        <com.chaos.view.PinView
+            android:id="@+id/pinView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:clickable="true"
+            android:inputType="numberPassword"
+            android:cursorVisible="false"
+            android:textSize="20sp"
+            android:textColor="#000000"
+
+            app:itemCount="6"
+            app:itemSpacing="6dp"
+            app:itemRadius="8dp"
+            app:itemBackground="@drawable/pin_item_bg"/>
+    </LinearLayout>
+
+    <!-- Submit -->
+    <Button
+        android:id="@+id/btnConfirm"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Submit"
+        android:textStyle="bold"
+        android:backgroundTint="@color/coral"
+        android:textColor="@color/white"
+        android:layout_marginTop="16dp"
+        app:cornerRadius = "12dp" />
+
+</LinearLayout>

@@ -55,21 +55,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:stretchColumns="1">
-                <TableRow android:paddingVertical="4dp">
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="ID:"
-                        android:textStyle="bold"
-                        android:textSize="16sp"
-                        android:paddingEnd="8dp"/>
-                    <TextView
-                        android:id="@+id/tvCustomerID"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="CUS12345"
-                        android:textSize="16sp"/>
-                </TableRow>
 
                 <TableRow android:paddingVertical="4dp">
                     <TextView

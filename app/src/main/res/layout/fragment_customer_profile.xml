@@ -48,6 +48,7 @@
                 android:layout_marginTop="20dp"/>
 
             <ImageView
+                android:id="@+id/btnChangeAvatar"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
                 android:src="@drawable/camera"
@@ -167,6 +168,7 @@
                 android:gravity="center">
 
                 <ImageView
+                    android:id="@+id/btnFaceScan"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:src="@drawable/face_scan"/>
@@ -211,6 +213,7 @@
                 android:gravity="center">
 
                 <ImageView
+                    android:id="@+id/btnPIN"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
                     android:src="@drawable/pin_code"/>

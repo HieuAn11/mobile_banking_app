@@ -8,6 +8,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -86,6 +87,17 @@ public class RequestRepository {
                                     req.setCustomerEmail(userEmailMap.getOrDefault(uid, "N/A"));
                                     req.setCustomerCCCD(userIDMap.getOrDefault(uid, "N/A"));
                                 }
+                                // Sắp xếp sao cho pending lên đầu
+                                Collections.sort(requestList, (r1, r2) -> {
+                                    if ("pending".equals(r1.getStatus()) && !"pending".equals(r2.getStatus())) {
+                                        return -1; // r1 lên trước
+                                    } else if (!"pending".equals(r1.getStatus()) && "pending".equals(r2.getStatus())) {
+                                        return 1;  // r2 lên trước
+                                    } else {
+                                        // Nếu cùng trạng thái, giữ nguyên thứ tự theo createAt
+                                        return r1.getCreateAt().compareTo(r2.getCreateAt());
+                                    }
+                                });
 
                                 callback.onSuccess(requestList);
 
