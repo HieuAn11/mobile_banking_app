@@ -2,6 +2,7 @@ package com.example.a52300005_52300286.activity;
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 
@@ -71,6 +72,9 @@ public class BankOfficersActivity extends AppCompatActivity {
                         .setPositiveButton("Yes", (dialog, which) -> {
                             FirebaseAuth.getInstance().signOut();
                             userViewModel.clearCurrentUser();
+
+                            SharedPreferences prefs = getSharedPreferences("login_prefs", MODE_PRIVATE);
+                            prefs.edit().clear().apply();
 
                             Intent intent = new Intent(BankOfficersActivity.this, LoginActivity.class);
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

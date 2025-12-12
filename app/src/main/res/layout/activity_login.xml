@@ -8,15 +8,12 @@
     android:id="@+id/main"
     tools:context=".activity.LoginActivity">
 
-
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/layoutTopBar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="16dp"
         android:paddingBottom="8dp"
         tools:ignore="MissingConstraints">
 
@@ -96,29 +93,29 @@
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
         android:layout_marginHorizontal="22dp"
-        app:startIconDrawable="@drawable/lock"
-        app:startIconTint="@color/white"
-        app:endIconMode="password_toggle"
-        app:hintEnabled="false"
-        app:endIconTint="@color/white"
+        android:layout_marginTop="16dp"
         app:boxBackgroundColor="#91161D4D"
-        app:boxCornerRadiusTopStart="12dp"
-        app:boxCornerRadiusTopEnd="12dp"
-        app:boxCornerRadiusBottomStart="12dp"
         app:boxCornerRadiusBottomEnd="12dp"
+        app:boxCornerRadiusBottomStart="12dp"
+        app:boxCornerRadiusTopEnd="12dp"
+        app:boxCornerRadiusTopStart="12dp"
+        app:endIconMode="password_toggle"
+        app:endIconTint="@color/white"
+        app:hintEnabled="false"
         app:hintTextColor="@color/white"
-        app:layout_constraintTop_toBottomOf="@id/emailLayout"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent">
+        app:layout_constraintTop_toBottomOf="@id/emailLayout"
+        app:startIconDrawable="@drawable/lock"
+        app:startIconTint="@color/white">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/edtPassword"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="textPassword"
             android:hint="Enter your password"
+            android:inputType="textPassword"
             android:textColor="@color/white"
             android:textColorHint="@color/white" />
     </com.google.android.material.textfield.TextInputLayout>
@@ -129,18 +126,34 @@
         android:id="@+id/btnLogin"
         android:layout_width="0dp"
         android:layout_height="56dp"
-        android:text="Login"
-        android:textStyle="bold"
-        android:textColor="@color/coral"
-        android:backgroundTint="#033155"
-        app:cornerRadius="8dp"
-        android:layout_marginTop="24dp"
         android:layout_marginHorizontal="22dp"
-        app:layout_constraintTop_toBottomOf="@id/passwordLayout"
+        android:layout_marginTop="24dp"
+        android:backgroundTint="#033155"
+        android:text="Login"
+        android:textColor="@color/coral"
+        android:textStyle="bold"
+        app:cornerRadius="8dp"
+        app:layout_constraintEnd_toStartOf="@+id/btnFingerprintLogin"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintTop_toBottomOf="@id/passwordLayout" />
 
-    <!-- Menu dưới cùng -->
+
+    <ImageView
+        android:id="@+id/btnFingerprintLogin"
+        android:layout_width="52dp"
+        android:layout_height="50dp"
+        android:layout_marginTop="28dp"
+        android:layout_marginEnd="28dp"
+        android:backgroundTint="#033155"
+        android:src="@drawable/fingerprint"
+        android:textColor="@color/coral"
+        android:textStyle="bold"
+        android:visibility="gone"
+        app:cornerRadius="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/passwordLayout"
+        app:tint="@color/deepblue" />
+
     <TextView
         android:id="@+id/tvForgot"
         android:layout_width="wrap_content"

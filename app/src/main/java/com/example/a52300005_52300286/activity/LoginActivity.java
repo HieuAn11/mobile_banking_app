@@ -1,13 +1,21 @@
 package com.example.a52300005_52300286.activity;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.biometric.BiometricManager;
+import androidx.biometric.BiometricPrompt;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -16,12 +24,16 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
+import com.google.android.material.textfield.TextInputLayout;
+
+import java.util.concurrent.Executor;
 
 public class LoginActivity extends AppCompatActivity {
 
     Button btnLogin;
     private EditText edtPhone, edtPassword;
 
+    private TextView tvWelcome;
     private UserViewModel userViewModel;
 
     @Override
@@ -34,17 +46,34 @@ public class LoginActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        ImageView btnFingerprintLogin = findViewById(R.id.btnFingerprintLogin);
+        btnFingerprintLogin.setOnClickListener(v -> showFingerprintPrompt());
         btnLogin = findViewById(R.id.btnLogin);
         edtPhone = findViewById(R.id.edtPhone);
         edtPassword = findViewById(R.id.edtPassword);
-
+        tvWelcome = findViewById(R.id.tvWelcome);
 
         userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+
+        SharedPreferences prefs = getSharedPreferences("login_prefs", MODE_PRIVATE);
+        String savedName = prefs.getString("fullname", null);
+        String savedPhone = prefs.getString("phone", null);
+        String savedPassword = prefs.getString("password", null);
+        boolean isFingerprintEnabled = prefs.getBoolean("fingerprint_enabled", false);
+
+        if (savedPhone != null && savedPassword != null && isFingerprintEnabled) {
+            tvWelcome.setText(String.format("Welcome, %s", savedName != null ? savedName : ""));
+            btnFingerprintLogin.setVisibility(View.VISIBLE);
+            btnFingerprintLogin.setOnClickListener(v -> showFingerprintPrompt());
+        } else {
+            btnFingerprintLogin.setVisibility(View.GONE);
+        }
 
         // Lắng nghe kết quả đăng nhập
         userViewModel.getUserLiveData().observe(this, user -> {
             if (user != null) {
-                SessionManager.getInstance().setUser(user);
+                SessionManager.getInstance(this).setUser(user);
 
                 Intent intent;
                 if ("bankofficer".equals(user.getRole())) {
@@ -52,7 +81,6 @@ public class LoginActivity extends AppCompatActivity {
                 } else {
                     intent = new Intent(this, MainActivity.class);
                 }
-
 
                 startActivity(intent);
                 finish();
@@ -79,6 +107,54 @@ public class LoginActivity extends AppCompatActivity {
         });
 
     }
+    // Hàm setup Fingerprint
+    private void showFingerprintPrompt() {
+        SharedPreferences prefs = getSharedPreferences("login_prefs", MODE_PRIVATE);
+        String phone = prefs.getString("phone", null);
+        String password = prefs.getString("password", null);
+
+        if (phone == null || password == null) {
+            Toast.makeText(this, "No saved credentials for fingerprint login", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        BiometricManager biometricManager = BiometricManager.from(this);
+        if (biometricManager.canAuthenticate() != BiometricManager.BIOMETRIC_SUCCESS) {
+            Toast.makeText(this, "Device does not support fingerprint", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Executor executor = ContextCompat.getMainExecutor(this);
+        BiometricPrompt biometricPrompt = new BiometricPrompt(this, executor, new BiometricPrompt.AuthenticationCallback() {
+            @Override
+            public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
+                super.onAuthenticationSucceeded(result);
+                Toast.makeText(LoginActivity.this, "Fingerprint success!", Toast.LENGTH_SHORT).show();
+                userViewModel.login(phone, password);
+            }
+
+            @Override
+            public void onAuthenticationError(int errorCode, @NonNull CharSequence errString) {
+                super.onAuthenticationError(errorCode, errString);
+                Toast.makeText(LoginActivity.this, "Authentication error: " + errString, Toast.LENGTH_SHORT).show();
+            }
+
+            @Override
+            public void onAuthenticationFailed() {
+                super.onAuthenticationFailed();
+                Toast.makeText(LoginActivity.this, "Fingerprint failed", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        BiometricPrompt.PromptInfo promptInfo = new BiometricPrompt.PromptInfo.Builder()
+                .setTitle("Login with Fingerprint")
+                .setSubtitle("Authenticate to login")
+                .setNegativeButtonText("Cancel")
+                .build();
+
+        biometricPrompt.authenticate(promptInfo);
+    }
+
 //    public class UserData {
 //        public String email;
 //        public String password;

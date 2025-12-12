@@ -12,16 +12,22 @@
         android:supportsRtl="true"
         android:theme="@style/Theme._52300005_52300286">
         <activity
+            android:name=".activity.ManagePINActivity"
+            android:exported="false" />
+        <activity
             android:name=".activity.BankOfficersActivity"
             android:exported="false" />
-        <activity android:name=".activity.SendRequestActivity"
-            android:exported="false"/>
-        <activity android:name=".activity.ChangePasswordActivity"
-            android:exported="false"/>
-
+        <activity
+            android:name=".activity.SendRequestActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ChangePasswordActivity"
+            android:exported="false" />
+        <activity
+            android:name=".activity.ManageEmailActivity"
+            android:exported="false" />
         <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
         <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />
-
         <activity
             android:name=".activity.LoginActivity"
             android:exported="true">
@@ -33,7 +39,7 @@
         </activity>
         <activity
             android:name=".activity.MainActivity"
-            android:exported="false"></activity>
+            android:exported="false" />
     </application>
 
 </manifest>
