@@ -12,12 +12,12 @@ import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragme
 import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;
 import com.example.a52300005_52300286.fragment.customers.LocationFragment;
 import com.example.a52300005_52300286.fragment.customers.TransactionHistoryFragment;
+import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
     //variable declaration
-
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

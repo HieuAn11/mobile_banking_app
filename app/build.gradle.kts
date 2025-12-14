@@ -62,5 +62,6 @@ dependencies {
     implementation("com.google.guava:guava:31.1-android")
 
     implementation("com.google.mlkit:face-detection:16.1.6")
+//    implementation("com.google.firebase:firebase-appcheck-playintegrity:16.0.0")
 
 }

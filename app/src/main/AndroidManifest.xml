@@ -17,7 +17,9 @@
             android:exported="false" />
         <activity
             android:name=".activity.BankOfficersActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:screenOrientation="portrait"
+            />
         <activity
             android:name=".activity.SendRequestActivity"
             android:exported="false" />
@@ -32,6 +34,9 @@
             android:exported="false"
             android:screenOrientation="portrait"
             />
+        <activity
+            android:name=".fragment.customers.TransferConfirmationActivity"
+            android:exported="true" />
 
         <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
         <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />

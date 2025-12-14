@@ -23,6 +23,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.utils.SessionManager;
+import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.textfield.TextInputLayout;
 
@@ -48,7 +49,7 @@ public class LoginActivity extends AppCompatActivity {
         });
 
         ImageView btnFingerprintLogin = findViewById(R.id.btnFingerprintLogin);
-        btnFingerprintLogin.setOnClickListener(v -> showFingerprintPrompt());
+
         btnLogin = findViewById(R.id.btnLogin);
         edtPhone = findViewById(R.id.edtPhone);
         edtPassword = findViewById(R.id.edtPassword);
@@ -70,22 +71,36 @@ public class LoginActivity extends AppCompatActivity {
             btnFingerprintLogin.setVisibility(View.GONE);
         }
 
-        // Lắng nghe kết quả đăng nhập
+        AccountViewModel accountViewModel = new ViewModelProvider(this).get(AccountViewModel.class);
+
         userViewModel.getUserLiveData().observe(this, user -> {
             if (user != null) {
+
+                // Lưu tạm user vào session
                 SessionManager.getInstance(this).setUser(user);
 
-                Intent intent;
-                if ("bankofficer".equals(user.getRole())) {
-                    intent = new Intent(this, BankOfficersActivity.class);
-                } else {
-                    intent = new Intent(this, MainActivity.class);
-                }
+                // Load accounts
+                accountViewModel.loadAccounts(user.getUid());
 
-                startActivity(intent);
-                finish();
+                // Quan sát account load xong
+                accountViewModel.getAccounts().observe(this, accounts -> {
+                    if (accounts != null) {
+                        // Gán luôn vào user và session
+                        user.setAccounts(accounts);
+
+                        // Chuyển màn hình
+                        Intent intent;
+                        if ("bankofficer".equals(user.getRole())) {
+                            intent = new Intent(this, BankOfficersActivity.class);
+                        } else {
+                            intent = new Intent(this, MainActivity.class);
+                        }
+
+                        startActivity(intent);
+                        finish();
+                    }
+                });
             }
-
         });
 
         userViewModel.getErrorLiveData().observe(this, error -> {
@@ -102,6 +117,7 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(this, "Please enter your phone number and password", Toast.LENGTH_SHORT).show();
                 return;
             }
+            Toast.makeText(LoginActivity.this, "Login bth!", Toast.LENGTH_SHORT).show();
 
             userViewModel.login(phone, password);
         });
