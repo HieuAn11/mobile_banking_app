@@ -34,7 +34,6 @@ public class FaceScanActivity extends AppCompatActivity {
 
     private UserViewModel viewModel;
     private PreviewView previewView;
-    private ImageCapture imageCapture;
     private Button btnCapture;
     FaceOverlayView overlayView;
 
@@ -53,6 +52,10 @@ public class FaceScanActivity extends AppCompatActivity {
         previewView = findViewById(R.id.previewView);
         btnCapture = findViewById(R.id.btnCapture);
         overlayView = findViewById(R.id.faceOverlay);
+        String uid = getIntent().getStringExtra("uid");
+        boolean isTransaction =
+                getIntent().getBooleanExtra("isTransaction", false);
+
 
         viewModel = new ViewModelProvider(this).get(UserViewModel.class);
 
@@ -70,7 +73,7 @@ public class FaceScanActivity extends AppCompatActivity {
 
 
         btnCapture.setOnClickListener(v ->
-                viewModel.captureFace(this)
+                viewModel.captureFace(this, uid)
         );
 
         viewModel.getFaceUploadSuccess().observe(this, success -> {

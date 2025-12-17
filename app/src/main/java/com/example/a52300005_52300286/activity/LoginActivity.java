@@ -1,9 +1,13 @@
 package com.example.a52300005_52300286.activity;
 
+import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -12,6 +16,7 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.biometric.BiometricManager;
 import androidx.biometric.BiometricPrompt;
@@ -25,6 +30,7 @@ import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.concurrent.Executor;
@@ -117,9 +123,10 @@ public class LoginActivity extends AppCompatActivity {
                 Toast.makeText(this, "Please enter your phone number and password", Toast.LENGTH_SHORT).show();
                 return;
             }
-            Toast.makeText(LoginActivity.this, "Login bth!", Toast.LENGTH_SHORT).show();
 
             userViewModel.login(phone, password);
+
+
         });
 
     }
@@ -145,7 +152,7 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onAuthenticationSucceeded(@NonNull BiometricPrompt.AuthenticationResult result) {
                 super.onAuthenticationSucceeded(result);
-                Toast.makeText(LoginActivity.this, "Fingerprint success!", Toast.LENGTH_SHORT).show();
+//                Toast.makeText(LoginActivity.this, "Fingerprint success!", Toast.LENGTH_SHORT).show();
                 userViewModel.login(phone, password);
             }
 
@@ -171,26 +178,6 @@ public class LoginActivity extends AppCompatActivity {
         biometricPrompt.authenticate(promptInfo);
     }
 
-//    public class UserData {
-//        public String email;
-//        public String password;
-//        public String fullName;
-//        public String phone;
-//        public String address;
-//        public String CCCD;
-//        public String role;
-//
-//        public UserData(String email, String password, String fullName, String phone,
-//                        String address, String CCCD, String role) {
-//            this.email = email;
-//            this.password = password;
-//            this.fullName = fullName;
-//            this.phone = phone;
-//            this.address = address;
-//            this.CCCD = CCCD;
-//            this.role = role;
-//        }
-//    }
 //    List<UserData> sampleAccounts = Arrays.asList(
 //            new UserData(
 //                    "trleehan02@gmail.com", "user123", "Trương Lê Hiếu An",

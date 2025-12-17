@@ -15,14 +15,6 @@
         android:layout_height="wrap_content"
         android:textStyle="bold"/>
 
-    <TextView
-        android:text="Để xác nhận giao dịch"
-        android:textColor="#777777"
-        android:gravity="center"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"/>
-
 
 
     <LinearLayout

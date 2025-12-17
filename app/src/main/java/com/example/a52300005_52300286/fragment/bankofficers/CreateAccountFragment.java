@@ -4,6 +4,7 @@ import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -18,7 +19,9 @@ import android.widget.Toast;
 import android.widget.ArrayAdapter;
 
 import com.example.a52300005_52300286.R;
+import com.example.a52300005_52300286.activity.FaceScanActivity;
 import com.example.a52300005_52300286.adapter.OfficerAccountAdapter;
+import com.example.a52300005_52300286.fragment.customers.TransferConfirmationActivity;
 import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.CheckingAccount;
 import com.example.a52300005_52300286.models.MortgageAccount;
@@ -29,7 +32,9 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 
 public class CreateAccountFragment extends Fragment {
@@ -38,7 +43,7 @@ public class CreateAccountFragment extends Fragment {
     private TextView tvCustomerName, tvCustomerPhone, tvCustomerCCCD, tvCustomerEmail;
     private Spinner spinnerAccountType;
     private ImageView btnBack;
-    private Button btnCreateAccount;
+    private Button btnCreateAccount, btnFaceScan;
     private RecyclerView rvAccounts;
     private List<Account> accountList = new ArrayList<>();
     private ArrayAdapter<String> accountTypeAdapter;
@@ -49,6 +54,9 @@ public class CreateAccountFragment extends Fragment {
     private FirebaseFirestore db;
 
     private OfficerAccountAdapter adapter;
+
+    private static final String INTERNAL_BANK_CODE = "CoralBank";
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -66,6 +74,7 @@ public class CreateAccountFragment extends Fragment {
 
         spinnerAccountType = view.findViewById(R.id.spinnerAccountType);
         btnCreateAccount = view.findViewById(R.id.btnCreateAccount);
+        btnFaceScan = view.findViewById(R.id.btnFaceRecognition);
         btnBack = view.findViewById(R.id.btnBack_create);
         rvAccounts = view.findViewById(R.id.rvAccounts);
         rvAccounts.setLayoutManager(new LinearLayoutManager(getContext()));
@@ -80,6 +89,7 @@ public class CreateAccountFragment extends Fragment {
             // Quay lại fragment trước trong back stack
             getParentFragmentManager().popBackStack();
         });
+
         if (getArguments() != null) {
             user = (User) getArguments().getSerializable("user");
 
@@ -89,12 +99,19 @@ public class CreateAccountFragment extends Fragment {
             tvCustomerEmail.setText(user.getEmail());
             fetchCustomerAccounts(user.getUid());
         }
-
+        btnFaceScan.setOnClickListener(v -> openFaceScan());
         // Nhấn tạo account
         btnCreateAccount.setOnClickListener(v -> createAccountAndSaveToFirestore());
         return view;
     }
 
+    private void openFaceScan(){
+        Intent intent = new Intent(getContext(), FaceScanActivity.class);
+        intent.putExtra("uid", user.getUid());
+//        intent.putExtra("isTransaction", false);
+
+        startActivity(intent);
+    }
     private void fetchCustomerAccounts(String userId) {
         if (userId == null) return;
 
@@ -203,29 +220,49 @@ public class CreateAccountFragment extends Fragment {
         }
     }
 
-    /**
-     * Lưu đối tượng Account đã tạo vào collection "accounts" trên Firestore.
-     * @param account Đối tượng Account cần lưu.
-     */
+
     private void saveAccountToFirestore(Account account) {
 
-        // Sử dụng accountId làm document ID để dễ dàng truy vấn sau này
         String documentId = account.getAccountId();
 
         db.collection("accounts")
                 .document(documentId)
                 .set(account)
                 .addOnSuccessListener(aVoid -> {
-                    // Thành công
-                    Toast.makeText(getContext(), "Account created successfully.", Toast.LENGTH_LONG).show();
-                    Log.d(TAG, "DocumentSnapshot added with ID: " + documentId);
 
+                    // ✅ Nếu là CHECKING → add vào banks
+                    if (account instanceof CheckingAccount) {
+                        addCheckingAccountToBanks((CheckingAccount) account);
+                    }
+
+                    Toast.makeText(getContext(), "Account created successfully.", Toast.LENGTH_LONG).show();
                     fetchCustomerAccounts(user.getUid());
+
                 })
                 .addOnFailureListener(e -> {
-                    // Thất bại
-                    Toast.makeText(getContext(), "Error: Không thể lưu tài khoản vào Firestore.", Toast.LENGTH_LONG).show();
+                    Toast.makeText(getContext(), "Error: Không thể lưu tài khoản.", Toast.LENGTH_LONG).show();
                     Log.w(TAG, "Error adding document", e);
                 });
+    }
+    private void addCheckingAccountToBanks(CheckingAccount account) {
+
+        if (user == null) return;
+
+        // Data lưu cho liên ngân hàng
+        Map<String, Object> bankAccount = new HashMap<>();
+        bankAccount.put("accountNumber", account.getAccountId());
+        bankAccount.put("ownerName", user.getFullName());
+        bankAccount.put("userId", user.getUid());
+        bankAccount.put("bankCode", INTERNAL_BANK_CODE);
+
+        db.collection("banks")
+                .document(INTERNAL_BANK_CODE)
+                .collection("accounts")
+                .document(account.getAccountId())
+                .set(bankAccount)
+                .addOnSuccessListener(aVoid ->
+                        Log.d(TAG, "Added checking account to banks"))
+                .addOnFailureListener(e ->
+                        Log.e(TAG, "Failed to add account to banks", e));
     }
 }

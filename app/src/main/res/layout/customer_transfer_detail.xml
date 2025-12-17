@@ -153,7 +153,9 @@
                 android:orientation="vertical"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:id="@+id/btnBeneficiaryBank"
+                >
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -161,14 +163,34 @@
                     android:text="Beneficiary bank"
                     android:textColor="#808B96"/>
 
-                <TextView
-                    android:id="@+id/txtBeneficiaryBank"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:hint="Select beneficiary bank"
-                    android:textColor="#495057"
-                    android:textSize="12sp"
-                    android:layout_marginTop="8dp"/>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+                        <ImageView
+                            android:id="@+id/imgBankLogo"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
+                            android:layout_marginEnd="8dp"
+                            android:visibility="gone"/>
+
+                        <TextView
+                            android:id="@+id/txtBeneficiaryBankName"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:textColor="#495057"
+                            android:textSize="12sp"
+                            android:hint="Select beneficiary bank"
+                            android:layout_marginTop="8dp"/>
+                        <TextView
+                            android:id="@+id/txtBeneficiaryBankCode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#495057"
+                            android:textSize="12sp"
+                            android:layout_marginTop="8dp"/>
+                </LinearLayout>
             </LinearLayout>
 
             <ImageView
@@ -202,26 +224,54 @@
                     android:text="Beneficiary account/card"
                     android:textColor="#808B96"/>
 
-                <TextView
-                    android:id="@+id/txtBeneficiaryAccount"
+                <EditText
+                    android:id="@+id/edtBeneficiaryAccount"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:hint="Select/enter beneficiary account/card number"
                     android:textColor="#495057"
                     android:textSize="12sp"
+                    android:background="@android:color/transparent"
                     android:layout_marginTop="8dp"/>
             </LinearLayout>
+
         </LinearLayout>
 
 
+        <LinearLayout
+            android:id="@+id/layoutReceipent"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:orientation="vertical"
+            android:background="@drawable/bg_border_gray"
+            android:paddingHorizontal="16dp"
+            android:gravity="center_vertical"
+            android:visibility="gone"
+            android:layout_marginTop="10dp">
 
+            <TextView
+                android:layout_height="wrap_content"
+                android:text="Beneficiary name"
+                android:layout_width="match_parent"
+                android:textColor="#444444"/>
+
+            <EditText
+                android:id="@+id/tvReceipentName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:hint="Truong Le Hieu An"
+                android:textColor="#495057"
+                android:textSize="12sp"
+                android:background="@android:color/transparent"
+                android:layout_marginTop="6dp"/>
+        </LinearLayout>
         <!-- ============ Transaction Information Title ============ -->
         <LinearLayout
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp">
+            android:layout_marginTop="20dp">
 
             <TextView
                 android:layout_width="wrap_content"

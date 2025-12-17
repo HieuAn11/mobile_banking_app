@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_white_rounded">
+
+    <!-- Header với nút X -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Smart OTP"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="8dp"/>
+
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="end"
+            android:src="@drawable/close"
+            android:padding="4dp"/>
+    </FrameLayout>
+
+    <!-- Thông báo OTP -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="The OTP will expire in 5 seconds"
+        android:textSize="14sp"
+        android:gravity="center"
+        android:paddingBottom="12dp"
+        android:id="@+id/tvCountdown"/>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="15dp"
+        android:gravity="center">
+
+        <com.chaos.view.PinView
+            android:id="@+id/pinOtp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+
+            android:focusable="false"
+            android:focusableInTouchMode="false"
+            android:clickable="true"
+            android:inputType="number"
+            android:cursorVisible="false"
+            android:textSize="12sp"
+            android:textColor="#000000"
+
+            app:itemHeight="40dp"
+            app:itemWidth="38dp"
+            app:itemCount="6"
+            app:itemSpacing="6dp"
+            app:itemRadius="8dp"
+            app:itemBackground="@drawable/pin_item_bg"/>
+    </LinearLayout>
+
+    <!-- Nút Submit -->
+    <Button
+        android:id="@+id/btnVerifyOtp"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Submit"
+        android:textStyle="bold"
+        android:backgroundTint="@color/coral"
+        android:textColor="@color/white"
+        android:layout_marginTop="16dp"
+        app:cornerRadius="12dp"/>
+</LinearLayout>

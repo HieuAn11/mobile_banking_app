@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="8dp"
+    android:background="@drawable/bg_white_rounded">
+
+    <!-- Header -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Verify OTP"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:paddingBottom="10dp"/>
+
+        <!-- Nút X -->
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="end"
+            android:src="@drawable/close"
+            android:padding="4dp"/>
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Enter the OTP code that was sent to your phone."
+        android:textSize="14sp"
+        android:gravity="center"
+        android:paddingBottom="16dp"/>
+    <!-- Countdown -->
+    <TextView
+        android:id="@+id/tvCountdown"
+        android:text="Hết hạn sau: 5s"
+        android:textSize="14sp"
+        android:textColor="@color/coral"
+        android:layout_gravity="center"
+        android:layout_marginBottom="12dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="15dp"
+        android:gravity="center">
+
+        <com.chaos.view.PinView
+            android:id="@+id/pinOtp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+
+            android:focusable="true"
+            android:focusableInTouchMode="true"
+            android:clickable="true"
+            android:inputType="numberPassword"
+            android:cursorVisible="false"
+            android:textSize="12sp"
+            android:textColor="#000000"
+
+            app:itemHeight="40dp"
+            app:itemWidth="38dp"
+            app:itemCount="6"
+            app:itemSpacing="6dp"
+            app:itemRadius="8dp"
+            app:itemBackground="@drawable/pin_item_bg"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnVerifyOtp"
+        android:layout_width="match_parent"
+        android:layout_height="55dp"
+        android:text="Submit"
+        android:textStyle="bold"
+        android:backgroundTint="@color/coral"
+        android:textColor="@color/white"
+        android:layout_marginTop="16dp"
+        app:cornerRadius = "12dp" />
+
+</LinearLayout>

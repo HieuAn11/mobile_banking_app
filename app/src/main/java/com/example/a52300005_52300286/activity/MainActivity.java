@@ -5,6 +5,7 @@ import android.os.Bundle;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.fragment.customers.AccountListFragment;
@@ -12,12 +13,15 @@ import com.example.a52300005_52300286.fragment.customers.CustomerDashboardFragme
 import com.example.a52300005_52300286.fragment.customers.CustomerProfileFragment;
 import com.example.a52300005_52300286.fragment.customers.LocationFragment;
 import com.example.a52300005_52300286.fragment.customers.TransactionHistoryFragment;
+import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
     //variable declaration
+    AccountViewModel accountViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +33,7 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
         // Default Dashboard
         loadFragment(new CustomerDashboardFragment());
+        accountViewModel = new ViewModelProvider(this).get(AccountViewModel.class);
 
         bottomNavigationView.setOnItemSelectedListener(item -> {
             Fragment fragment = null;
@@ -60,6 +65,15 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
         return false;
+    }
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        User user = SessionManager.getInstance().getUser();
+        if (user != null) {
+            accountViewModel.loadAccounts(user.getUid());
+        }
     }
 
 }

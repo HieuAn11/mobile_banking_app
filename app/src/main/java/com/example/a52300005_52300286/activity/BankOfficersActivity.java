@@ -40,9 +40,6 @@ public class BankOfficersActivity extends AppCompatActivity {
         BottomNavigationView bottomNavigationView = findViewById(R.id.officerBottomNav);
 
         userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
-        User currentUser = userViewModel.getCurrentUser();
-
-
 
         View bottomNav = findViewById(R.id.officerBottomNav);
 
@@ -71,7 +68,6 @@ public class BankOfficersActivity extends AppCompatActivity {
                         .setMessage("Are you sure you want to log out?")
                         .setPositiveButton("Yes", (dialog, which) -> {
                             FirebaseAuth.getInstance().signOut();
-                            userViewModel.clearCurrentUser();
 
                             SharedPreferences prefs = getSharedPreferences("login_prefs", MODE_PRIVATE);
                             prefs.edit().clear().apply();

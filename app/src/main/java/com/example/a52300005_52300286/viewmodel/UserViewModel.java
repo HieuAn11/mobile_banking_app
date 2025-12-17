@@ -1,7 +1,5 @@
 package com.example.a52300005_52300286.viewmodel;
 
-import static android.content.Context.MODE_PRIVATE;
-
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -15,7 +13,6 @@ import androidx.lifecycle.AndroidViewModel;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
-import androidx.lifecycle.ViewModel;
 
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.repository.UserRepository;
@@ -28,8 +25,6 @@ public class UserViewModel extends AndroidViewModel {
     private final UserRepository repository;
     private final MutableLiveData<User> userLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
-    private String userId;
-    private User currentUser;
     private final MutableLiveData<List<User>> usersLiveData = new MutableLiveData<>();
 
     public LiveData<List<User>> getUsersLiveData() {
@@ -38,24 +33,6 @@ public class UserViewModel extends AndroidViewModel {
 
     public void loadUsers() {
         repository.getAllUsers(usersLiveData);
-    }
-    public void setCurrentUser(User user) {
-        this.currentUser = user;
-    }
-
-    public User getCurrentUser() {
-        return currentUser;
-    }
-    public void clearCurrentUser() {
-        currentUser = null;
-    }
-
-    public void setUserId(String id) {
-        this.userId = id;
-    }
-
-    public String getUserId() {
-        return this.userId;
     }
 
     public UserViewModel(@NonNull Application application) {
@@ -116,22 +93,6 @@ public class UserViewModel extends AndroidViewModel {
             @Override
             public void onFailure(String message) {
                 changeEmailStatus.postValue(message);
-            }
-        });
-    }
-    private final MutableLiveData<String> avatarStatus = new MutableLiveData<>();
-    public LiveData<String> getAvatarStatus() { return avatarStatus; }
-
-    public void changeAvatar(Uri imageUri) {
-        repository.updateAvatar(imageUri, new UserRepository.OnAvatarChangeListener() {
-            @Override
-            public void onSuccess(String url) {
-                avatarStatus.postValue(url);
-            }
-
-            @Override
-            public void onFailure(String message) {
-                avatarStatus.postValue("error:" + message);
             }
         });
     }
@@ -208,13 +169,14 @@ public class UserViewModel extends AndroidViewModel {
             repository.startCamera(context, owner, previewView, overlayView, viewModel);
         }
 
-        public void captureFace(Context context) {
-            repository.captureAndUpload(
-                    context,
-                    () -> faceUploadSuccess.postValue(true),
-                    error -> faceError.postValue(error)
-            );
-        }
+    public void captureFace(Context context, String userId) {
+        repository.captureAndUpload(
+                context,
+                userId,
+                () -> faceUploadSuccess.postValue(true),
+                error -> faceError.postValue(error)
+        );
+    }
 
     private final MutableLiveData<Boolean> faceInFrame =
             new MutableLiveData<>(false);

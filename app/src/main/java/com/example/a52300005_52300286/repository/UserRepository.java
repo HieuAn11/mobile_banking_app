@@ -434,6 +434,7 @@ public class UserRepository {
 
     public void captureAndUpload(
             Context context,
+            String uid,
             Runnable onSuccess,
             Consumer<String> onError) {
         File file = new File(
@@ -455,7 +456,7 @@ public class UserRepository {
                             @NonNull ImageCapture.OutputFileResults output) {
 
                         Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
-                        detectFace(bitmap, onSuccess, onError);
+                        detectFace(bitmap, uid, onSuccess, onError);
                     }
 
 
@@ -503,6 +504,7 @@ public class UserRepository {
 
     private void detectFace(
             Bitmap bitmap,
+            String uid,
             Runnable onSuccess,
             Consumer<String> onError) {
         initFaceDetector();
@@ -520,7 +522,7 @@ public class UserRepository {
                     Face face = faces.get(0);
                     Bitmap faceBitmap = cropFace(bitmap, face);
 
-                    uploadFaceBitmap(faceBitmap, onSuccess, onError);
+                    uploadFaceBitmap(uid, faceBitmap, onSuccess, onError);
                 })
                 .addOnFailureListener(e ->
                         onError.accept("Face detection failed"));
@@ -536,6 +538,7 @@ public class UserRepository {
         return Bitmap.createBitmap(bitmap, x, y, width, height);
     }
     private void uploadFaceBitmap(
+            String uid,
             Bitmap faceBitmap,
             Runnable onSuccess,
             Consumer<String> onError
@@ -543,8 +546,6 @@ public class UserRepository {
         ByteArrayOutputStream baos = new ByteArrayOutputStream();
         faceBitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos);
         byte[] data = baos.toByteArray();
-
-        String uid = FirebaseAuth.getInstance().getUid();
 
         StorageReference ref =
                 FirebaseStorage.getInstance()
@@ -557,6 +558,5 @@ public class UserRepository {
                 .addOnFailureListener(e ->
                         onError.accept("Upload face failed"));
     }
-
 
 }

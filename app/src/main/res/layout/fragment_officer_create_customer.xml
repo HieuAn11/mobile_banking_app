@@ -132,17 +132,6 @@
             android:layout_marginTop="10dp">
 
             <Button
-                android:id="@+id/btnScanFingerprint"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Scan Fingerprint"
-                android:padding="12dp"
-                android:backgroundTint="@color/deepblue"
-                android:textColor="@android:color/white"
-                android:layout_marginEnd="6dp"/>
-
-            <Button
                 android:id="@+id/btnFaceRecognition"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

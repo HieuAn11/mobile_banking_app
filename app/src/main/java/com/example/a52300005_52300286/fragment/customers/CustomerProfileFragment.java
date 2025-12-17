@@ -156,7 +156,6 @@ public class CustomerProfileFragment extends Fragment {
                 .setMessage("Are you sure you want to log out?")
                 .setPositiveButton("Yes", (dialog, which) -> {
                     FirebaseAuth.getInstance().signOut();
-                    userViewModel.clearCurrentUser();
                     prefs.edit().clear().apply();
                     startActivity(new Intent(requireActivity(), LoginActivity.class));
                     requireActivity().finish();
@@ -200,7 +199,12 @@ public class CustomerProfileFragment extends Fragment {
         userViewModel.getPinValid().observe(getViewLifecycleOwner(), isValid -> {
             if (Boolean.TRUE.equals(isValid)) {
                 dialog.dismiss();
-                startActivity(new Intent(getActivity(), FaceScanActivity.class));
+
+                Intent intent = new Intent(getActivity(), FaceScanActivity.class);
+                intent.putExtra("uid", user.getUid());
+//                intent.putExtra("isTransaction", false);
+
+                startActivity(intent);
             }
         });
 
