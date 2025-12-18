@@ -1,6 +1,248 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/white">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+
+        <!-- ========== HEADER ========== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="26dp"
+                android:layout_height="26dp"
+                android:src="@drawable/back" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Topup"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginStart="14dp" />
+        </LinearLayout>
+
+
+
+        <!-- ========== PAYMENT SOURCE ========== -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Payment source"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="#14213D"
+                android:layout_marginTop="10dp" />
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:paddingVertical="8dp">
+
+                <TextView
+                    android:id="@+id/tvDebitCard"
+                    android:text="Debit card 970415******9688"
+                    android:textSize="17sp"
+                    android:textColor="#0A2A43"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content" />
+
+                <ImageView
+                    android:src="@drawable/dropdown"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/tvBalance"
+                android:text="9,021 VND"
+                android:textSize="15sp"
+                android:textColor="#6A7B8C" />
+        </LinearLayout>
+
+
+
+        <!-- ========== MOBILE PHONE INPUT ========== -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="To the mobile phone"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="#14213D"
+                android:layout_marginBottom="8dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_white_rounded"
+                android:paddingHorizontal="16dp"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/edtPhoneNumber"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:layout_height="wrap_content"
+                    android:hint="Give blank to topup to your own mobile"
+                    android:textColorHint="#A3ACB5"
+                    android:textSize="15sp"
+                    android:background="@android:color/transparent"/>
+            </LinearLayout>
+        </LinearLayout>
+
+
+
+        <!-- ========== AMOUNT GRID ========== -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingHorizontal="20dp">
+
+            <GridLayout
+                android:id="@+id/gridAmounts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="3"
+                android:rowCount="3"
+                android:alignmentMode="alignMargins"
+                android:useDefaultMargins="true">
+
+                <!-- BUTTON TEMPLATE -->
+                <!-- You can duplicate for each amount -->
+
+                <Button
+                    android:id="@+id/btn10000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="10,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#FFF2F2"/>
+
+                <Button
+                    android:id="@+id/btn20000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="20,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:backgroundTint="@color/coral" />
+
+                <Button
+                    android:id="@+id/btn30000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="30,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#FFF2F2"/>
+
+                <Button
+                    android:id="@+id/btn50000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="50,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#FFF2F2" />
+
+                <Button
+                    android:id="@+id/btn100000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="100,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#FFF2F2"/>
+
+                <Button
+                    android:id="@+id/btn200000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="200,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#FFF2F2"/>
+
+                <Button
+                    android:id="@+id/btn300000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="300,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#FFF2F2"/>
+
+                <Button
+                    android:id="@+id/btn500000"
+                    android:layout_width="0dp"
+                    android:layout_height="60dp"
+                    android:layout_columnWeight="1"
+                    android:text="500,000"
+                    android:textSize="16sp"
+                    app:cornerRadius = "10dp"
+                    android:textColor="@color/black"
+                    android:backgroundTint="#FFF2F2" />
+
+            </GridLayout>
+
+        </LinearLayout>
+
+
+
+        <!-- ========== CONTINUE BUTTON ========== -->
+        <Button
+            android:id="@+id/btnContinue"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="Continue"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:backgroundTint="@color/coral"
+            android:layout_margin="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>
