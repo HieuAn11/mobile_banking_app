@@ -30,6 +30,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
+    buildFeatures {
+        mlModelBinding = true
+    }
 }
 
 dependencies {
@@ -43,6 +46,7 @@ dependencies {
     implementation(libs.firebase.storage)
     implementation(libs.biometric)
     implementation(libs.firebase.crashlytics.buildtools)
+    implementation(libs.tensorflow.lite.metadata)
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
@@ -61,6 +65,7 @@ dependencies {
     implementation("com.google.guava:guava:31.1-android")
 
     implementation("com.google.mlkit:face-detection:16.1.6")
-//    implementation("com.google.firebase:firebase-appcheck-playintegrity:16.0.0")
-
+    // TensorFlow Lite
+    implementation("org.tensorflow:tensorflow-lite:2.14.0")
+    implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
 }

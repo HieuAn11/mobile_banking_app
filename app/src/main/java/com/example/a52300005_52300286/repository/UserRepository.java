@@ -18,6 +18,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.utils.FaceEmbeddingExtractor;
 import com.example.a52300005_52300286.view.FaceOverlayView;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.firebase.auth.AuthCredential;
@@ -36,13 +37,17 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
 import java.util.function.Consumer;
 import com.google.common.util.concurrent.ListenableFuture;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Rect;
-import android.util.Log;
+import android.os.Handler;
+import android.os.Looper;
+
 
 import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.face.Face;
@@ -176,31 +181,9 @@ public class UserRepository {
         void onSuccess();
         void onFailure(String message);
     }
-    public void updateAvatar(Uri imageUri, OnAvatarChangeListener listener) {
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
 
-        StorageReference storageRef = FirebaseStorage.getInstance()
-                .getReference("avatars/" + uid + ".jpg");
 
-        storageRef.putFile(imageUri)
-                .addOnSuccessListener(taskSnapshot ->
-                        storageRef.getDownloadUrl().addOnSuccessListener(url -> {
 
-                            FirebaseFirestore.getInstance()
-                                    .collection("users")
-                                    .document(uid)
-                                    .update("avatar", url.toString())
-                                    .addOnSuccessListener(unused -> listener.onSuccess(url.toString()))
-                                    .addOnFailureListener(e -> listener.onFailure(e.getMessage()));
-
-                        }))
-                .addOnFailureListener(e -> listener.onFailure(e.getMessage()));
-    }
-
-    public interface OnAvatarChangeListener {
-        void onSuccess(String url);
-        void onFailure(String message);
-    }
 
     public interface PinCallback {
         void onResult(boolean success, String message);
@@ -456,7 +439,7 @@ public class UserRepository {
                             @NonNull ImageCapture.OutputFileResults output) {
 
                         Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
-                        detectFace(bitmap, uid, onSuccess, onError);
+                        detectFace(context, bitmap, uid, onSuccess, onError);
                     }
 
 
@@ -493,20 +476,21 @@ public class UserRepository {
 
         faceDetector = FaceDetection.getClient(options);
 
-        ImageAnalysis imageAnalysis =
-                new ImageAnalysis.Builder()
-                        .setBackpressureStrategy(
-                                ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
-                        )
-                        .build();
+//        ImageAnalysis imageAnalysis =
+//                new ImageAnalysis.Builder()
+//                        .setBackpressureStrategy(
+//                                ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
+//                        )
+//                        .build();
 
     }
-
     private void detectFace(
+            Context context,
             Bitmap bitmap,
             String uid,
             Runnable onSuccess,
-            Consumer<String> onError) {
+            Consumer<String> onError)
+    {
         initFaceDetector();
         InputImage image = InputImage.fromBitmap(bitmap, 0);
 
@@ -522,7 +506,9 @@ public class UserRepository {
                     Face face = faces.get(0);
                     Bitmap faceBitmap = cropFace(bitmap, face);
 
-                    uploadFaceBitmap(uid, faceBitmap, onSuccess, onError);
+//                    uploadFaceBitmap(uid, faceBitmap, onSuccess, onError);
+                    saveFaceEmbedding(context, uid, faceBitmap, onSuccess, onError);
+
                 })
                 .addOnFailureListener(e ->
                         onError.accept("Face detection failed"));
@@ -537,26 +523,227 @@ public class UserRepository {
 
         return Bitmap.createBitmap(bitmap, x, y, width, height);
     }
-    private void uploadFaceBitmap(
+//    private void uploadFaceBitmap(
+//            String uid,
+//            Bitmap faceBitmap,
+//            Runnable onSuccess,
+//            Consumer<String> onError
+//    ) {
+//        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+//        faceBitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos);
+//        byte[] data = baos.toByteArray();
+//
+//        StorageReference ref =
+//                FirebaseStorage.getInstance()
+//                        .getReference("faces/" + uid + "_face.jpg");
+//
+//        ref.putBytes(data)
+//                .continueWithTask(task -> ref.getDownloadUrl())
+//                .addOnSuccessListener(uri ->
+//                        saveToFirestore(uid, uri.toString(), onSuccess))
+//                .addOnFailureListener(e ->
+//                        onError.accept("Upload face failed"));
+//    }
+    private FaceEmbeddingExtractor embeddingExtractor;
+
+    public void saveFaceEmbedding(
+            Context context,
             String uid,
             Bitmap faceBitmap,
             Runnable onSuccess,
             Consumer<String> onError
     ) {
-        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-        faceBitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos);
-        byte[] data = baos.toByteArray();
+        Executor executor = Executors.newSingleThreadExecutor();
+        Handler mainHandler = new Handler(Looper.getMainLooper());
 
-        StorageReference ref =
-                FirebaseStorage.getInstance()
-                        .getReference("faces/" + uid + "_face.jpg");
+        executor.execute(() -> {
+            try {
+                if (faceBitmap == null || faceBitmap.getWidth() == 0) {
+                    mainHandler.post(() ->
+                            onError.accept("Invalid face image"));
+                    return;
+                }
 
-        ref.putBytes(data)
-                .continueWithTask(task -> ref.getDownloadUrl())
-                .addOnSuccessListener(uri ->
-                        saveToFirestore(uid, uri.toString(), onSuccess))
+                if (embeddingExtractor == null) {
+                    embeddingExtractor =
+                            new FaceEmbeddingExtractor(
+                                    context.getApplicationContext()
+                            );
+                }
+
+                float[] embedding =
+                        embeddingExtractor.extract(faceBitmap);
+
+                List<Float> embeddingList = new ArrayList<>();
+                for (float f : embedding) {
+                    embeddingList.add(f);
+                }
+
+                FirebaseFirestore.getInstance()
+                        .collection("users")
+                        .document(uid)
+                        .update("faceEmbedding", embeddingList)
+                        .addOnSuccessListener(v ->
+                                mainHandler.post(onSuccess))
+                        .addOnFailureListener(e ->
+                                mainHandler.post(() ->
+                                        onError.accept("Save embedding failed")));
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                mainHandler.post(() ->
+                        onError.accept(e.getMessage()));
+            }
+        });
+    }
+
+
+    //Verify
+    public void captureAndVerifyFace(
+            Context context,
+            String uid,
+            Runnable onSuccess,
+            Consumer<String> onError
+    ) {
+        File file = new File(
+                context.getCacheDir(),
+                "face_verify_" + System.currentTimeMillis() + ".jpg"
+        );
+
+        ImageCapture.OutputFileOptions options =
+                new ImageCapture.OutputFileOptions.Builder(file).build();
+
+        imageCapture.takePicture(
+                options,
+                ContextCompat.getMainExecutor(context),
+                new ImageCapture.OnImageSavedCallback() {
+
+                    @Override
+                    public void onImageSaved(
+                            @NonNull ImageCapture.OutputFileResults output) {
+
+                        Bitmap bitmap =
+                                BitmapFactory.decodeFile(file.getAbsolutePath());
+
+                        detectFaceForVerify(
+                                context,
+                                bitmap,
+                                uid,
+                                onSuccess,
+                                onError
+                        );
+                    }
+
+                    @Override
+                    public void onError(
+                            @NonNull ImageCaptureException exception) {
+                        onError.accept("Capture failed");
+                    }
+                }
+        );
+    }
+
+    private void detectFaceForVerify(
+            Context context,
+            Bitmap bitmap,
+            String uid,
+            Runnable onSuccess,
+            Consumer<String> onError
+    ) {
+        initFaceDetector();
+        InputImage image = InputImage.fromBitmap(bitmap, 0);
+
+        faceDetector.process(image)
+                .addOnSuccessListener(faces -> {
+
+                    if (faces.isEmpty()) {
+                        onError.accept("No face detected");
+                        return;
+                    }
+
+                    Bitmap faceBitmap =
+                            cropFace(bitmap, faces.get(0));
+
+                    verifyFaceEmbedding(
+                            context,
+                            uid,
+                            faceBitmap,
+                            onSuccess,
+                            onError
+                    );
+                })
                 .addOnFailureListener(e ->
-                        onError.accept("Upload face failed"));
+                        onError.accept("Face detection failed"));
+    }
+
+    private void verifyFaceEmbedding(
+            Context context,
+            String uid,
+            Bitmap faceBitmap,
+            Runnable onSuccess,
+            Consumer<String> onError
+    ) {
+        Executors.newSingleThreadExecutor().execute(() -> {
+            try {
+                if (embeddingExtractor == null) {
+                    embeddingExtractor =
+                            new FaceEmbeddingExtractor(
+                                    context.getApplicationContext()
+                            );
+                }
+
+                float[] currentEmbedding =
+                        embeddingExtractor.extract(faceBitmap);
+
+                FirebaseFirestore.getInstance()
+                        .collection("users")
+                        .document(uid)
+                        .get()
+                        .addOnSuccessListener(doc -> {
+
+                            List<Double> storedList =
+                                    (List<Double>) doc.get("faceEmbedding");
+
+                            if (storedList == null) {
+                                onError.accept("No face registered");
+                                return;
+                            }
+
+                            float[] storedEmbedding =
+                                    new float[storedList.size()];
+                            for (int i = 0; i < storedList.size(); i++) {
+                                storedEmbedding[i] =
+                                        storedList.get(i).floatValue();
+                            }
+
+                            float similarity =
+                                    cosineSimilarity(
+                                            storedEmbedding,
+                                            currentEmbedding
+                                    );
+
+                            if (similarity >= 0.75f) {
+                                onSuccess.run();
+                            } else {
+                                onError.accept("Face verification failed");
+                            }
+                        });
+
+            } catch (Exception e) {
+                onError.accept("Verify failed");
+            }
+        });
+    }
+
+    private float cosineSimilarity(float[] v1, float[] v2) {
+        float dot = 0, norm1 = 0, norm2 = 0;
+        for (int i = 0; i < v1.length; i++) {
+            dot += v1[i] * v2[i];
+            norm1 += v1[i] * v1[i];
+            norm2 += v2[i] * v2[i];
+        }
+        return (float)
+                (dot / (Math.sqrt(norm1) * Math.sqrt(norm2)));
     }
 
 }

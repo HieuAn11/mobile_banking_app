@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <uses-permission android:name="android.permission.CAMERA" />
 
     <application
@@ -36,9 +40,11 @@
             />
         <activity
             android:name=".fragment.customers.TransferConfirmationActivity"
-            android:exported="true" />
+            android:exported="false" />
 
-        <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
+        <activity android:name=".fragment.customers.CustomerTransferDetailActivity"
+            android:windowSoftInputMode="adjustResize"
+            />
         <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />
         <activity
             android:name=".activity.LoginActivity"
