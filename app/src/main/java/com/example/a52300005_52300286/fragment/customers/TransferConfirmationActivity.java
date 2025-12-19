@@ -19,6 +19,8 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -201,7 +203,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
                             intent.putExtra("uid", user.getUid());
                             intent.putExtra("isTransaction", true);
 
-                            startActivity(intent);
+                            faceVerifyLauncher.launch(intent);
                         }else{
                             createTransaction();
                         }
@@ -278,7 +280,8 @@ public class TransferConfirmationActivity extends AppCompatActivity {
                 intent.putExtra("uid", user.getUid());
                 intent.putExtra("isTransaction", true);
 
-                startActivity(intent);
+                faceVerifyLauncher.launch(intent);
+
             }else{
                 createTransaction();
                 finish();
@@ -422,6 +425,24 @@ public class TransferConfirmationActivity extends AppCompatActivity {
             dialog.dismiss();
         });
     }
+    private ActivityResultLauncher<Intent> faceVerifyLauncher =
+            registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+                        if (result.getResultCode() == RESULT_OK) {
+                            // FACE VERIFY OK → TẠO TRANSACTION
+                            createTransaction();
+                        } else {
+                            Toast.makeText(
+                                    this,
+                                    "Face verification failed",
+                                    Toast.LENGTH_SHORT
+                            ).show();
+                            finish();
+                        }
+                    }
+            );
+
     private void createTransaction() {
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();

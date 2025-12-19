@@ -15,6 +15,7 @@ firebaseAuthVersion = "24.0.1"
 firebaseStorage = "22.0.1"
 biometric = "1.1.0"
 firebaseCrashlyticsBuildtools = "3.0.6"
+tensorflowLiteMetadata = "0.2.0"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -30,6 +31,7 @@ firebase-auth = { group = "com.google.firebase", name = "firebase-auth", version
 firebase-storage = { group = "com.google.firebase", name = "firebase-storage", version.ref = "firebaseStorage" }
 biometric = { group = "androidx.biometric", name = "biometric", version.ref = "biometric" }
 firebase-crashlytics-buildtools = { group = "com.google.firebase", name = "firebase-crashlytics-buildtools", version.ref = "firebaseCrashlyticsBuildtools" }
+tensorflow-lite-metadata = { group = "org.tensorflow", name = "tensorflow-lite-metadata", version.ref = "tensorflowLiteMetadata" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

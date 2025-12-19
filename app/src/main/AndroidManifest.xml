@@ -3,6 +3,9 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.CAMERA" />
 
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -34,29 +37,12 @@
             android:exported="false"
             android:screenOrientation="portrait"
             />
-
-
         <activity
             android:name=".fragment.customers.TransferConfirmationActivity"
             android:exported="true" />
 
-
         <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
         <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />
-        <activity android:name=".fragment.customers.CustomerTopupDetailsActivity" />
-        <activity android:name=".fragment.customers.CustomerElectricityActivity" />
-        <activity android:name=".fragment.customers.CustomerWaterActivity" />
-        <activity android:name=".fragment.customers.CustomerFlightTicketActivity" />
-        <activity android:name=".fragment.customers.CustomerBusTicketActivity" />
-        <activity android:name=".fragment.customers.CustomerTrainTicketActivity" />
-        <activity android:name=".fragment.customers.CustomerMovieListActivity"/>
-        <activity android:name=".fragment.customers.CustomerMovieBookingActivity"/>
-        <activity android:name=".fragment.customers.CustomerSeatSelectionActivity"/>
-        <activity android:name=".fragment.customers.CustomerMovieConfirmActivity"/>
-        <activity android:name=".fragment.customers.CustomerHotelListActivity"/>
-        <activity android:name=".fragment.customers.CustomerHotelConfirmActivity"/>
-
-
         <activity
             android:name=".activity.LoginActivity"
             android:exported="true"

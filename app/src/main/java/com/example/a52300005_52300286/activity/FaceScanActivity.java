@@ -36,6 +36,9 @@ public class FaceScanActivity extends AppCompatActivity {
     private PreviewView previewView;
     private Button btnCapture;
     FaceOverlayView overlayView;
+    private int faceErrorCount = 0;
+    private static final int MAX_FACE_ERROR = 3;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,9 +75,14 @@ public class FaceScanActivity extends AppCompatActivity {
         }
 
 
-        btnCapture.setOnClickListener(v ->
-                viewModel.captureFace(this, uid)
-        );
+        btnCapture.setOnClickListener(v -> {
+            if (isTransaction) {
+                viewModel.verifyFace(this, uid);
+            } else {
+                viewModel.captureFace(this, uid);
+            }
+        });
+
 
         viewModel.getFaceUploadSuccess().observe(this, success -> {
             if (success) {
@@ -85,9 +93,36 @@ public class FaceScanActivity extends AppCompatActivity {
             }
         });
 
-        viewModel.getFaceError().observe(this, msg -> {
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        viewModel.getFaceVerifySuccess().observe(this, success -> {
+            if (success) {
+                Toast.makeText(this,
+                        "Face verified successfully",
+                        Toast.LENGTH_SHORT).show();
+
+                setResult(RESULT_OK); // 🔥 QUAN TRỌNG
+                finish();
+            }
         });
+
+
+        viewModel.getFaceError().observe(this, msg -> {
+            faceErrorCount++;
+
+            Toast.makeText(this,
+                    msg + " (" + faceErrorCount + "/3)",
+                    Toast.LENGTH_SHORT).show();
+
+            if (faceErrorCount >= MAX_FACE_ERROR) {
+                Toast.makeText(this,
+                        "Too many failed attempts. Transaction canceled.",
+                        Toast.LENGTH_LONG).show();
+
+                setResult(RESULT_CANCELED);
+                finish(); // 👈 tự out
+            }
+        });
+
+
         viewModel.isFaceInFrame().observe(this, isValid -> {
 
             if (Boolean.TRUE.equals(isValid)) {

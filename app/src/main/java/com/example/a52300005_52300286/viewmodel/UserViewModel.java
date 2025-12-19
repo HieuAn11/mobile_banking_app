@@ -115,47 +115,54 @@ public class UserViewModel extends AndroidViewModel {
     }
 
 
-        // PIN
-        private final MutableLiveData<Boolean> pinValid = new MutableLiveData<>();
-        private final MutableLiveData<String> pinError = new MutableLiveData<>();
+    // PIN
+    private final MutableLiveData<Boolean> pinValid = new MutableLiveData<>();
+    private final MutableLiveData<String> pinError = new MutableLiveData<>();
 
-        // FACE UPLOAD
-        private final MutableLiveData<Boolean> faceUploadSuccess = new MutableLiveData<>();
-        private final MutableLiveData<String> faceError = new MutableLiveData<>();
+    // FACE UPLOAD
+    private final MutableLiveData<Boolean> faceUploadSuccess = new MutableLiveData<>();
+    private final MutableLiveData<String> faceError = new MutableLiveData<>();
 
-        /* ================= PIN ================= */
+    // FACE VERIFY
+    private final MutableLiveData<Boolean> faceVerifySuccess = new MutableLiveData<>();
 
-        public LiveData<Boolean> getPinValid() {
-            return pinValid;
-        }
+    /* ================= PIN ================= */
 
-        public LiveData<String> getPinError() {
-            return pinError;
-        }
+    public LiveData<Boolean> getPinValid() {
+        return pinValid;
+    }
 
-        public void resetPinState() {
-            pinValid.setValue(null);
-        }
+    public LiveData<String> getPinError() {
+        return pinError;
+    }
 
-        public void checkPin(String uid, String inputPin) {
-            repository.checkPin(uid, inputPin, (success, message) -> {
-                if (success) {
-                    pinValid.postValue(true);
-                } else {
-                    pinError.postValue(message);
-                }
-            });
-        }
+    public void resetPinState() {
+        pinValid.setValue(null);
+    }
 
-        /* ================= FACE ================= */
+    public void checkPin(String uid, String inputPin) {
+        repository.checkPin(uid, inputPin, (success, message) -> {
+            if (success) {
+                pinValid.postValue(true);
+            } else {
+                pinError.postValue(message);
+            }
+        });
+    }
 
-        public LiveData<Boolean> getFaceUploadSuccess() {
-            return faceUploadSuccess;
-        }
+    /* ================= FACE ================= */
 
-        public LiveData<String> getFaceError() {
+    public LiveData<Boolean> getFaceUploadSuccess() {
+        return faceUploadSuccess;
+    }
+
+    public LiveData<String> getFaceError() {
             return faceError;
         }
+    public LiveData<Boolean> getFaceVerifySuccess() {
+        return faceVerifySuccess;
+    }
+
 
 
     @OptIn(markerClass = ExperimentalGetImage.class)
@@ -187,6 +194,15 @@ public class UserViewModel extends AndroidViewModel {
 
     public void setFaceInFrame(boolean value) {
         faceInFrame.postValue(value);
+    }
+
+    public void verifyFace(Context context, String uid) {
+        repository.captureAndVerifyFace(
+                context,
+                uid,
+                () -> faceVerifySuccess.postValue(true),
+                error -> faceError.postValue(error)
+        );
     }
 
 }
