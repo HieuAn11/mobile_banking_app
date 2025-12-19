@@ -1,121 +1,232 @@
 package com.example.a52300005_52300286.fragment.customers;
 
 import android.app.AlertDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.a52300005_52300286.R;
+import com.example.a52300005_52300286.models.Account;
+import com.example.a52300005_52300286.models.CheckingAccount;
+import com.example.a52300005_52300286.models.MortgageAccount;
+import com.example.a52300005_52300286.models.SavingAccount;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FirebaseFirestore;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class CustomerDashboardFragment extends Fragment {
 
-    TextView tvUsername;
+    // UI
+    private TextView tvUsername;
+    private TextView tvBalance, tvSeeAllUtilities;
+    private TextView tvAccountNumber, btnTransactionHistory, btnAccountCards;
+    private ImageView btnTopup, btnTransfer, btnWithdraw, btnBookFlight, btnBookHotel, btnBookMovie, btnShopping, btnECbill, btnWaterbill, btnToggle;
+
+    // Firebase
+    private FirebaseAuth auth;
+    private FirebaseFirestore db;
+
+    // State
+    private boolean isBalanceVisible = false;
+    private Account primaryAccount;
 
     @Nullable
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            @Nullable ViewGroup container,
+            @Nullable Bundle savedInstanceState
+    ) {
         View view = inflater.inflate(R.layout.fragment_customer_dashboard, container, false);
 
+        // ===== UI INIT =====
         tvUsername = view.findViewById(R.id.tvUserName);
+        tvBalance = view.findViewById(R.id.tvBalance);
+        tvAccountNumber = view.findViewById(R.id.tvAccountNumber);
+        btnToggle = view.findViewById(R.id.btnToggleBalance);
+        btnTransactionHistory = view.findViewById(R.id.btnTransactionHistory);
+        btnAccountCards = view.findViewById(R.id.btnAccountsCards);
+        tvSeeAllUtilities = view.findViewById(R.id.tvSeeUtilities);
+        btnTopup = view.findViewById(R.id.btnTopup);
+        btnTransfer = view.findViewById(R.id.btnTransfer);
+        btnWithdraw = view.findViewById(R.id.btnWithdraw);
+        btnECbill = view.findViewById(R.id.btnECBill);
+        btnWaterbill = view.findViewById(R.id.btnWaterBill);
+        btnBookFlight = view.findViewById(R.id.btnBookFlight);
+        btnBookHotel = view.findViewById(R.id.btnBookHotel);
+        btnBookMovie = view.findViewById(R.id.btnBookMovie);
+        btnShopping = view.findViewById(R.id.btnShopping);
 
-        SharedPreferences prefs = requireContext().getSharedPreferences("login_prefs", getContext().MODE_PRIVATE);
-        String savedName = prefs.getString("fullname", null);
-        tvUsername.setText(savedName);
-        //open transaction history link
-        TextView btnTransactionHistory = view.findViewById(R.id.btnTransactionHistory);
-        btnTransactionHistory.setOnClickListener(v -> {
-            getParentFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.fragment_customer_container, new TransactionHistoryFragment())
-                    .addToBackStack(null)
-                    .commit();
 
-        });
+        // Default state
+        tvBalance.setText("************");
+        btnToggle.setImageResource(R.drawable.icon_openeyes_white);
 
-        //open accounts and cards link
-        TextView btnAccountsAndCards = view.findViewById(R.id.btnAccountsCards);
-        btnAccountsAndCards.setOnClickListener(v -> {
-            getParentFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.fragment_customer_container, new AccountListFragment())
-                    .addToBackStack(null)
-                    .commit();
+        // ===== USER NAME =====
+        SharedPreferences prefs = requireContext()
+                .getSharedPreferences("login_prefs", Context.MODE_PRIVATE);
+        String fullName = prefs.getString("fullname", "Customer");
+        tvUsername.setText(fullName);
 
-        });
+        // ===== FIREBASE =====
+        auth = FirebaseAuth.getInstance();
+        db = FirebaseFirestore.getInstance();
 
-        // OPEN TRANSFER DETAIL PAGE
-        ImageView btnTransfer = view.findViewById(R.id.btnTransfer);
-        btnTransfer.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerTransferDetailActivity.class);
-            startActivity(intent);
-        });
+        // ===== SET TOGGLE LISTENER (ONCE) =====
+        setupBalanceToggle();
 
-        //open utilities list page
-        TextView tvSeeAllUtilities = view.findViewById(R.id.tvSeeUtilities);
-        tvSeeAllUtilities.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerUtilitiesListActivity.class);
-            startActivity(intent);
-        });
+        // ===== LOAD DATA =====
+        loadUserAccounts();
 
-        //open topup mobile page
-        ImageView btnTopup = view.findViewById(R.id.btnTopup);
-        btnTopup.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerTopupDetailsActivity.class);
-            startActivity(intent);
-        });
+        //navigation
+        btnTransactionHistory.setOnClickListener(v ->
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_customer_container, new TransactionHistoryFragment())
+                        .addToBackStack(null)
+                        .commit()
+        );
 
-        //open electricity page
-        ImageView btnECBill = view.findViewById(R.id.btnECBill);
-        btnECBill.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerElectricityActivity.class);
-            startActivity(intent);
-        });
+        btnAccountCards.setOnClickListener(v ->
+                getParentFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.fragment_customer_container, new AccountListFragment())
+                        .addToBackStack(null)
+                        .commit()
+        );
 
-        //open water bill page
-        ImageView btnWaterBill = view.findViewById(R.id.btnWaterBill);
-        btnWaterBill.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerWaterActivity.class);
-            startActivity(intent);
-        });
+        btnTransfer.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerTransferDetailActivity.class))
+        );
 
-        //open flight ticket page
-        ImageView btnBookFlight = view.findViewById(R.id.btnBookFlight);
-        btnBookFlight.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerFlightTicketActivity.class);
-            startActivity(intent);
-        });
+        tvSeeAllUtilities.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerUtilitiesListActivity.class))
+        );
 
-        //open movie ticket page
-        ImageView btnBookMovie = view.findViewById(R.id.btnBookMovie);
-        btnBookMovie.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerMovieListActivity.class);
-            startActivity(intent);
-        });
+        btnTopup.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerTopupDetailsActivity.class))
+        );
 
-        //open book hotel page
-        ImageView btnBookHotel = view.findViewById(R.id.btnBookHotel);
-        btnBookHotel.setOnClickListener(v -> {
-            Intent intent = new Intent(getActivity(), CustomerHotelListActivity.class);
-            startActivity(intent);
-        });
+        btnECbill.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerElectricityActivity.class))
+        );
 
-        ImageView btnShopping = view.findViewById(R.id.btnShopping);
+        btnWaterbill.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerWaterActivity.class))
+        );
+
+        btnBookFlight.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerFlightTicketActivity.class))
+        );
+
+        btnBookMovie.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerMovieListActivity.class))
+        );
+
+        btnBookHotel.setOnClickListener(v ->
+                startActivity(new Intent(getActivity(), CustomerHotelListActivity.class))
+        );
+
         btnShopping.setOnClickListener(v -> showShoppingInfo());
+        btnWithdraw.setOnClickListener(v -> showWithdrawInfo());
 
         return view;
     }
 
+    // ---------------------------------------------------------------------
+    // LOAD USER ACCOUNTS FROM FIRESTORE
+    // ---------------------------------------------------------------------
+    private void loadUserAccounts() {
+        if (auth.getCurrentUser() == null) return;
+
+        String uid = auth.getCurrentUser().getUid();
+
+        db.collection("accounts")
+                .whereEqualTo("userId", uid)
+                .get()
+                .addOnSuccessListener(query -> {
+                    List<Account> accounts = new ArrayList<>();
+
+                    for (DocumentSnapshot doc : query.getDocuments()) {
+                        String type = doc.getString("type");
+                        Account acc = null;
+
+                        if ("CHECKING".equalsIgnoreCase(type)) {
+                            acc = doc.toObject(CheckingAccount.class);
+                        } else if ("SAVING".equalsIgnoreCase(type)) {
+                            acc = doc.toObject(SavingAccount.class);
+                        } else if ("MORTGAGE".equalsIgnoreCase(type)) {
+                            acc = doc.toObject(MortgageAccount.class);
+                        }
+
+                        if (acc != null) {
+                            acc.setAccountId(doc.getId()); // document ID = account number
+                            accounts.add(acc);
+                        }
+                    }
+
+                    primaryAccount = choosePrimaryAccount(accounts);
+
+                    if (primaryAccount != null) {
+                        tvAccountNumber.setText(primaryAccount.getAccountId());
+                    }
+                });
+    }
+
+    // ---------------------------------------------------------------------
+    // SELECT PRIMARY ACCOUNT (CHECKING FIRST)
+    // ---------------------------------------------------------------------
+    private Account choosePrimaryAccount(List<Account> accounts) {
+        for (Account acc : accounts) {
+            if ("CHECKING".equalsIgnoreCase(acc.getType())) {
+                return acc;
+            }
+        }
+        return accounts.isEmpty() ? null : accounts.get(0);
+    }
+
+    // ---------------------------------------------------------------------
+    // BALANCE TOGGLE
+    // ---------------------------------------------------------------------
+    private void setupBalanceToggle() {
+        btnToggle.setOnClickListener(v -> {
+            if (primaryAccount == null) return;
+
+            if (isBalanceVisible) {
+                tvBalance.setText("************");
+                btnToggle.setImageResource(R.drawable.icon_openeyes_white);
+                isBalanceVisible = false;
+            } else {
+                tvBalance.setText(formatBalance(primaryAccount));
+                btnToggle.setImageResource(R.drawable.icon_closeeys_white);
+                isBalanceVisible = true;
+            }
+        });
+    }
+
+    // ---------------------------------------------------------------------
+    // FORMAT BALANCE
+    // ---------------------------------------------------------------------
+    private String formatBalance(Account account) {
+        return String.format("%,d VND", account.getBalance());
+    }
+
+    // ---------------------------------------------------------------------
+    // SHOPPING INFO
+    // ---------------------------------------------------------------------
     private void showShoppingInfo() {
         if (getActivity() == null) return;
 
@@ -123,11 +234,36 @@ public class CustomerDashboardFragment extends Fragment {
                 .setIcon(R.drawable.info)
                 .setTitle("Shopping service")
                 .setMessage(
-                        "Shopping services are provided by external platforms such as Shopee, Lazada, and TikTok Shop.\n\n" +
-                                "Coral Bank only provides payment methods and is not responsible for shopping-related issues.\n\n" +
-                                "Please contact the shopping platform for further support."
+                        "Shopping services are provided by external platforms.\n\n" +
+                                "Coral Bank only provides payment services.\n\n" +
+                                "Please contact the shopping platform for support."
                 )
                 .setNegativeButton("Close", (d, w) -> d.dismiss())
                 .show();
     }
+
+    //cash withdrawal
+    private void showWithdrawInfo() {
+        if (!isAdded()) return;
+
+        new AlertDialog.Builder(requireContext())
+                .setIcon(R.drawable.info)
+                .setTitle("Cash Withdrawal")
+                .setMessage(
+                        "Cash withdrawals are available through Coral Bank ATMs.\n\n" +
+                                "To withdraw physical cash, please visit the nearest Coral Bank ATM using the location service."
+                )
+                .setPositiveButton("Find nearest ATM", (dialog, which) -> {
+                    // Navigate to Location / Map Fragment
+                    requireActivity()
+                            .getSupportFragmentManager()
+                            .beginTransaction()
+                            .replace(R.id.fragment_customer_container, new LocationFragment())
+                            .addToBackStack(null)
+                            .commit();
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
 }
