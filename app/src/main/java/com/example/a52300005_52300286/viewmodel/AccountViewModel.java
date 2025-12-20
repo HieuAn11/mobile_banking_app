@@ -82,4 +82,24 @@ public class AccountViewModel extends AndroidViewModel {
         }
         return null;
     }
+
+    private final MutableLiveData<String> error = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> updateSuccess = new MutableLiveData<>();
+
+
+    public LiveData<String> getUpdateError() {
+        return error;
+    }
+
+    public LiveData<Boolean> getUpdateSuccess() {
+        return updateSuccess;
+    }
+
+    public void updateSavingRate(double newRate) {
+        accountRepository.updateSavingRateForAll(
+                newRate,
+                () -> updateSuccess.postValue(true),
+                msg -> error.postValue(msg)
+        );
+    }
 }

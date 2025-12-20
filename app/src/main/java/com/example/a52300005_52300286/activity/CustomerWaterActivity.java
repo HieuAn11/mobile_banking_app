@@ -1,4 +1,4 @@
-package com.example.a52300005_52300286.fragment.customers;
+package com.example.a52300005_52300286.activity;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -13,10 +13,12 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
-import com.example.a52300005_52300286.activity.MainActivity;
 import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.utils.SessionManager;
@@ -28,7 +30,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-public class CustomerElectricityActivity extends AppCompatActivity {
+public class CustomerWaterActivity extends AppCompatActivity {
 
     TextView tvDebitCard, tvBalance;
     Spinner spProvider;
@@ -43,7 +45,11 @@ public class CustomerElectricityActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.customer_bill_payment);
-
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
         initViews();
         loadAccountInfo();
         setupProviders();
@@ -76,7 +82,7 @@ public class CustomerElectricityActivity extends AppCompatActivity {
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
                 android.R.layout.simple_spinner_dropdown_item,
-                Arrays.asList("EVN Hanoi", "EVN HCMC", "EVN Central")
+                Arrays.asList("SAWACO", "Hanoi Water", "Da Nang Water")
         );
         spProvider.setAdapter(adapter);
     }
@@ -84,10 +90,10 @@ public class CustomerElectricityActivity extends AppCompatActivity {
     private void setupActions() {
         btnBack.setOnClickListener(v -> finish());
 
-        btnContinue.setOnClickListener(v -> processElectricityPayment());
+        btnContinue.setOnClickListener(v -> processWaterPayment());
     }
 
-    private void processElectricityPayment() {
+    private void processWaterPayment() {
 
         String amountStr = edtAmount.getText().toString().trim();
         if (amountStr.isEmpty()) {
@@ -115,13 +121,13 @@ public class CustomerElectricityActivity extends AppCompatActivity {
         data.put("accountNumber", checking.getAccountId());
         data.put("amount", amount);
         data.put("balanceAfter", balanceAfter);
-        data.put("content", "ELECTRICITY BILL PAYMENT");
+        data.put("content", "WATER BILL PAYMENT");
         data.put("counterAccount", spProvider.getSelectedItem().toString());
         data.put("createdAt", FieldValue.serverTimestamp());
         data.put("direction", "OUT");
         data.put("receiverExists", true);
         data.put("status", "SUCCESS");
-        data.put("type", "ELECTRICITY");
+        data.put("type", "WATER");
         data.put("uid", user.getUid());
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
@@ -142,7 +148,7 @@ public class CustomerElectricityActivity extends AppCompatActivity {
     private void showSuccess() {
         new AlertDialog.Builder(this)
                 .setTitle("Success")
-                .setMessage("Electricity bill payment is successful.")
+                .setMessage("Water bill payment is successful.")
                 .setPositiveButton("OK", (d, w) -> {
                     startActivity(new Intent(this, MainActivity.class));
                     finish();

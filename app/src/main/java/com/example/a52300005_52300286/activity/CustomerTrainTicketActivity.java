@@ -1,4 +1,4 @@
-package com.example.a52300005_52300286.fragment.customers;
+package com.example.a52300005_52300286.activity;
 
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
@@ -14,10 +14,12 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
-import com.example.a52300005_52300286.activity.MainActivity;
 import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.utils.SessionManager;
@@ -31,7 +33,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class CustomerBusTicketActivity extends AppCompatActivity {
+public class CustomerTrainTicketActivity extends AppCompatActivity {
 
     // UI
     TextView tvTitle, tvDebitCard, tvBalance, edtAmount, tvDate;
@@ -47,6 +49,11 @@ public class CustomerBusTicketActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.customer_transport_tickets);
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
         initViews();
         setupHeader();
@@ -98,9 +105,9 @@ public class CustomerBusTicketActivity extends AppCompatActivity {
 
     private void setupProviders() {
         List<String> providers = Arrays.asList(
-                "HK Buslines",
-                "Daichii Travel",
-                "New Way Travel"
+                "Train SE2",
+                "Train SE6",
+                "Train SE8"
         );
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
@@ -214,7 +221,7 @@ public class CustomerBusTicketActivity extends AppCompatActivity {
         data.put("balanceAfter", balanceAfter);
         data.put(
                 "content",
-                "BUS TICKET: " +
+                "TRAIN TICKET: " +
                         spFrom.getSelectedItem() + " → " +
                         spTo.getSelectedItem()
         );
@@ -246,7 +253,7 @@ public class CustomerBusTicketActivity extends AppCompatActivity {
     private void showSuccess() {
         new AlertDialog.Builder(this)
                 .setTitle("Success")
-                .setMessage("Bus ticket purchase is successful.")
+                .setMessage("Train ticket purchase is successful.")
                 .setPositiveButton("OK", (d, w) -> {
                     startActivity(new Intent(this, MainActivity.class));
                     finish();
@@ -282,4 +289,5 @@ public class CustomerBusTicketActivity extends AppCompatActivity {
             dialog.show();
         });
     }
+
 }

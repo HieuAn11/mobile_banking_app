@@ -3,9 +3,7 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string-array name="request_types">
-        <item>Change phone number</item>
-        <item>Change citizenID</item>
-        <item>Change email</item>
+        <item>Change Information</item>
         <item>Account issue</item>
         <item>Card issue</item>
         <item>Payment issue</item>

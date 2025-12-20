@@ -29,6 +29,7 @@ import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.textfield.TextInputEditText;
 
 import java.io.File;
+import java.io.IOException;
 
 public class FaceScanActivity extends AppCompatActivity {
 
@@ -61,7 +62,11 @@ public class FaceScanActivity extends AppCompatActivity {
 
 
         viewModel = new ViewModelProvider(this).get(UserViewModel.class);
-
+        try {
+            viewModel.initFaceService();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
                 == PackageManager.PERMISSION_GRANTED) {
 
@@ -73,6 +78,7 @@ public class FaceScanActivity extends AppCompatActivity {
                     1001
             );
         }
+
 
 
         btnCapture.setOnClickListener(v -> {

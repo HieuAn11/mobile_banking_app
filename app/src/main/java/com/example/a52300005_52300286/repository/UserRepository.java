@@ -183,8 +183,6 @@ public class UserRepository {
     }
 
 
-
-
     public interface PinCallback {
         void onResult(boolean success, String message);
     }
@@ -269,481 +267,470 @@ public class UserRepository {
         }
     }
 
-    private ImageCapture imageCapture;
-    private static final long HOLD_TIME = 1500; // 1.5s
-    private long firstValidTime = 0;
-    private boolean lastFrameValid = false;
-
-    @ExperimentalGetImage
-    public void startCamera(
-            Context context,
-            LifecycleOwner owner,
-            PreviewView previewView,
-            FaceOverlayView overlayView,
-            UserViewModel viewModel
-    ) {
-        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
-                ProcessCameraProvider.getInstance(context);
-
-        cameraProviderFuture.addListener(() -> {
-            try {
-                ProcessCameraProvider cameraProvider =
-                        cameraProviderFuture.get();
-
-                // Preview
-                Preview preview = new Preview.Builder().build();
-                preview.setSurfaceProvider(previewView.getSurfaceProvider());
-
-                // Capture
-                imageCapture = new ImageCapture.Builder().build();
-
-                // ImageAnalysis
-                ImageAnalysis imageAnalysis =
-                        new ImageAnalysis.Builder()
-                                .setBackpressureStrategy(
-                                        ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
-                                )
-                                .build();
-
-                // Face detector
-                FaceDetectorOptions options =
-                        new FaceDetectorOptions.Builder()
-                                .setPerformanceMode(
-                                        FaceDetectorOptions.PERFORMANCE_MODE_FAST
-                                )
-                                .build();
-
-                FaceDetector faceDetector =
-                        FaceDetection.getClient(options);
-
-                imageAnalysis.setAnalyzer(
-                        ContextCompat.getMainExecutor(context),
-                        imageProxy -> {
-
-                            if (imageProxy.getImage() == null) {
-                                imageProxy.close();
-                                return;
-                            }
-
-                            InputImage image =
-                                    InputImage.fromMediaImage(
-                                            imageProxy.getImage(),
-                                            imageProxy.getImageInfo()
-                                                    .getRotationDegrees()
-                                    );
-
-                            faceDetector.process(image)
-                                    .addOnSuccessListener(faces -> {
-                                        boolean isValid = false;
-
-                                        if (!faces.isEmpty()) {
-                                            Face face = faces.get(0);
-                                            Rect mappedFace = mapFaceRectToView(face.getBoundingBox(),
-                                                    image.getWidth(), image.getHeight(), previewView);
-                                            Rect frameRect = overlayView.getFrameRect();
-
-                                            float yaw = face.getHeadEulerAngleY();
-                                            float pitch = face.getHeadEulerAngleX();
-
-                                            isValid = frameRect.contains(mappedFace.left, mappedFace.top) &&
-                                                    frameRect.contains(mappedFace.right, mappedFace.top) &&
-                                                    frameRect.contains(mappedFace.left, mappedFace.bottom) &&
-                                                    frameRect.contains(mappedFace.right, mappedFace.bottom) &&
-                                                    mappedFace.width() > frameRect.width() * 0.5f &&
-                                                    Math.abs(yaw) < 10 && Math.abs(pitch) < 10;
-                                        }
-
-                                        overlayView.setFrameValid(isValid);
-
-                                        long now = System.currentTimeMillis();
-
-                                        if (isValid) {
-                                            if (!lastFrameValid) firstValidTime = now; // chỉ reset khi frame trước invalid
-                                            lastFrameValid = true;
-
-                                            if (now - firstValidTime >= 1500) {
-                                                viewModel.setFaceInFrame(true);
-                                            } else {
-                                                viewModel.setFaceInFrame(false);
-                                            }
-
-                                        } else {
-                                            lastFrameValid = false;
-                                            firstValidTime = 0;
-                                            viewModel.setFaceInFrame(false);
-                                        }
-
-                                    })
-                                    .addOnCompleteListener(t -> imageProxy.close());
-
-                        }
-                );
-
-                cameraProvider.unbindAll();
-                cameraProvider.bindToLifecycle(
-                        owner,
-                        CameraSelector.DEFAULT_FRONT_CAMERA,
-                        preview,
-                        imageCapture,
-                        imageAnalysis
-                );
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-        }, ContextCompat.getMainExecutor(context));
-    }
-
-
-    private Rect mapFaceRectToView(
-            Rect faceBox,
-            int imageWidth,
-            int imageHeight,
-            PreviewView previewView
-    ) {
-        float scaleX =
-                (float) previewView.getWidth() / imageHeight; // xoay 90°
-        float scaleY =
-                (float) previewView.getHeight() / imageWidth;
-
-        return new Rect(
-                (int) (faceBox.left * scaleX),
-                (int) (faceBox.top * scaleY),
-                (int) (faceBox.right * scaleX),
-                (int) (faceBox.bottom * scaleY)
-        );
-    }
-
-
-    public void captureAndUpload(
-            Context context,
-            String uid,
-            Runnable onSuccess,
-            Consumer<String> onError) {
-        File file = new File(
-                context.getCacheDir(),
-                "face_" + System.currentTimeMillis() + ".jpg"
-        );
-
-        ImageCapture.OutputFileOptions options =
-                new ImageCapture.OutputFileOptions
-                        .Builder(file).build();
-
-        imageCapture.takePicture(
-                options,
-                ContextCompat.getMainExecutor(context),
-                new ImageCapture.OnImageSavedCallback() {
-
-                    @Override
-                    public void onImageSaved(
-                            @NonNull ImageCapture.OutputFileResults output) {
-
-                        Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
-                        detectFace(context, bitmap, uid, onSuccess, onError);
-                    }
-
-
-                    @Override
-                    public void onError(
-                            @NonNull ImageCaptureException exception) {
-                        onError.accept("Capture failed");
-                    }
-                }
-        );
-    }
-
-    private void saveToFirestore(
-            String uid,
-            String url,
-            Runnable onSuccess) {
-        FirebaseFirestore.getInstance()
-                .collection("users")
-                .document(uid)
-                .update("faceImageUrl", url)
-                .addOnSuccessListener(v -> onSuccess.run());
-    }
-
-    private FaceDetector faceDetector;
-
-    private void initFaceDetector() {
-        if (faceDetector != null) return;
-
-        FaceDetectorOptions options =
-                new FaceDetectorOptions.Builder()
-                        .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
-                        .enableTracking()
-                        .build();
-
-        faceDetector = FaceDetection.getClient(options);
-
-//        ImageAnalysis imageAnalysis =
-//                new ImageAnalysis.Builder()
-//                        .setBackpressureStrategy(
-//                                ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
-//                        )
+//    private ImageCapture imageCapture;
+//    private static final long HOLD_TIME = 1500; // 1.5s
+//    private long firstValidTime = 0;
+//    private boolean lastFrameValid = false;
+//
+//    @ExperimentalGetImage
+//    public void startCamera(
+//            Context context,
+//            LifecycleOwner owner,
+//            PreviewView previewView,
+//            FaceOverlayView overlayView,
+//            UserViewModel viewModel
+//    ) {
+//        ListenableFuture<ProcessCameraProvider> cameraProviderFuture =
+//                ProcessCameraProvider.getInstance(context);
+//
+//        cameraProviderFuture.addListener(() -> {
+//            try {
+//                ProcessCameraProvider cameraProvider =
+//                        cameraProviderFuture.get();
+//
+//                // Preview
+//                Preview preview = new Preview.Builder().build();
+//                preview.setSurfaceProvider(previewView.getSurfaceProvider());
+//
+//                // Capture
+//                imageCapture = new ImageCapture.Builder().build();
+//
+//                // ImageAnalysis
+//                ImageAnalysis imageAnalysis =
+//                        new ImageAnalysis.Builder()
+//                                .setBackpressureStrategy(
+//                                        ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
+//                                )
+//                                .build();
+//
+//                // Face detector
+//                FaceDetectorOptions options =
+//                        new FaceDetectorOptions.Builder()
+//                                .setPerformanceMode(
+//                                        FaceDetectorOptions.PERFORMANCE_MODE_FAST
+//                                )
+//                                .build();
+//
+//                FaceDetector faceDetector =
+//                        FaceDetection.getClient(options);
+//
+//                imageAnalysis.setAnalyzer(
+//                        ContextCompat.getMainExecutor(context),
+//                        imageProxy -> {
+//
+//                            if (imageProxy.getImage() == null) {
+//                                imageProxy.close();
+//                                return;
+//                            }
+//
+//                            InputImage image =
+//                                    InputImage.fromMediaImage(
+//                                            imageProxy.getImage(),
+//                                            imageProxy.getImageInfo()
+//                                                    .getRotationDegrees()
+//                                    );
+//
+//                            faceDetector.process(image)
+//                                    .addOnSuccessListener(faces -> {
+//                                        boolean isValid = false;
+//
+//                                        if (!faces.isEmpty()) {
+//                                            Face face = faces.get(0);
+//                                            Rect mappedFace = mapFaceRectToView(face.getBoundingBox(),
+//                                                    image.getWidth(), image.getHeight(), previewView);
+//                                            Rect frameRect = overlayView.getFrameRect();
+//
+//                                            float yaw = face.getHeadEulerAngleY();
+//                                            float pitch = face.getHeadEulerAngleX();
+//
+//                                            isValid = frameRect.contains(mappedFace.left, mappedFace.top) &&
+//                                                    frameRect.contains(mappedFace.right, mappedFace.top) &&
+//                                                    frameRect.contains(mappedFace.left, mappedFace.bottom) &&
+//                                                    frameRect.contains(mappedFace.right, mappedFace.bottom) &&
+//                                                    mappedFace.width() > frameRect.width() * 0.5f &&
+//                                                    Math.abs(yaw) < 10 && Math.abs(pitch) < 10;
+//                                        }
+//
+//                                        overlayView.setFrameValid(isValid);
+//
+//                                        long now = System.currentTimeMillis();
+//
+//                                        if (isValid) {
+//                                            if (!lastFrameValid) firstValidTime = now; // chỉ reset khi frame trước invalid
+//                                            lastFrameValid = true;
+//
+//                                            if (now - firstValidTime >= 1500) {
+//                                                viewModel.setFaceInFrame(true);
+//                                            } else {
+//                                                viewModel.setFaceInFrame(false);
+//                                            }
+//
+//                                        } else {
+//                                            lastFrameValid = false;
+//                                            firstValidTime = 0;
+//                                            viewModel.setFaceInFrame(false);
+//                                        }
+//
+//                                    })
+//                                    .addOnCompleteListener(t -> imageProxy.close());
+//
+//                        }
+//                );
+//
+//                cameraProvider.unbindAll();
+//                cameraProvider.bindToLifecycle(
+//                        owner,
+//                        CameraSelector.DEFAULT_FRONT_CAMERA,
+//                        preview,
+//                        imageCapture,
+//                        imageAnalysis
+//                );
+//
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//            }
+//        }, ContextCompat.getMainExecutor(context));
+//    }
+//
+//
+//    private Rect mapFaceRectToView(
+//            Rect faceBox,
+//            int imageWidth,
+//            int imageHeight,
+//            PreviewView previewView
+//    ) {
+//        float scaleX =
+//                (float) previewView.getWidth() / imageHeight; // xoay 90°
+//        float scaleY =
+//                (float) previewView.getHeight() / imageWidth;
+//
+//        return new Rect(
+//                (int) (faceBox.left * scaleX),
+//                (int) (faceBox.top * scaleY),
+//                (int) (faceBox.right * scaleX),
+//                (int) (faceBox.bottom * scaleY)
+//        );
+//    }
+//
+//
+//    public void captureAndUpload(
+//            Context context,
+//            String uid,
+//            Runnable onSuccess,
+//            Consumer<String> onError) {
+//        File file = new File(
+//                context.getCacheDir(),
+//                "face_" + System.currentTimeMillis() + ".jpg"
+//        );
+//
+//        ImageCapture.OutputFileOptions options =
+//                new ImageCapture.OutputFileOptions
+//                        .Builder(file).build();
+//
+//        imageCapture.takePicture(
+//                options,
+//                ContextCompat.getMainExecutor(context),
+//                new ImageCapture.OnImageSavedCallback() {
+//
+//                    @Override
+//                    public void onImageSaved(
+//                            @NonNull ImageCapture.OutputFileResults output) {
+//
+//                        Bitmap bitmap = BitmapFactory.decodeFile(file.getAbsolutePath());
+//                        detectFace(context, bitmap, uid, onSuccess, onError);
+//                    }
+//
+//
+//                    @Override
+//                    public void onError(
+//                            @NonNull ImageCaptureException exception) {
+//                        onError.accept("Capture failed");
+//                    }
+//                }
+//        );
+//    }
+//
+//    private FaceDetector faceDetector;
+//
+//    private void initFaceDetector() {
+//        if (faceDetector != null) return;
+//
+//        FaceDetectorOptions options =
+//                new FaceDetectorOptions.Builder()
+//                        .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+//                        .enableTracking()
 //                        .build();
-
-    }
-    private void detectFace(
-            Context context,
-            Bitmap bitmap,
-            String uid,
-            Runnable onSuccess,
-            Consumer<String> onError)
-    {
-        initFaceDetector();
-        InputImage image = InputImage.fromBitmap(bitmap, 0);
-
-        faceDetector.process(image)
-                .addOnSuccessListener(faces -> {
-
-                    if (faces.isEmpty()) {
-                        onError.accept("No face detected");
-                        return;
-                    }
-
-                    // Lấy khuôn mặt đầu tiên
-                    Face face = faces.get(0);
-                    Bitmap faceBitmap = cropFace(bitmap, face);
-
-//                    uploadFaceBitmap(uid, faceBitmap, onSuccess, onError);
-                    saveFaceEmbedding(context, uid, faceBitmap, onSuccess, onError);
-
-                })
-                .addOnFailureListener(e ->
-                        onError.accept("Face detection failed"));
-    }
-    private Bitmap cropFace(Bitmap bitmap, Face face) {
-        Rect box = face.getBoundingBox();
-
-        int x = Math.max(box.left, 0);
-        int y = Math.max(box.top, 0);
-        int width = Math.min(box.width(), bitmap.getWidth() - x);
-        int height = Math.min(box.height(), bitmap.getHeight() - y);
-
-        return Bitmap.createBitmap(bitmap, x, y, width, height);
-    }
-//    private void uploadFaceBitmap(
+//
+//        faceDetector = FaceDetection.getClient(options);
+//
+////        ImageAnalysis imageAnalysis =
+////                new ImageAnalysis.Builder()
+////                        .setBackpressureStrategy(
+////                                ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST
+////                        )
+////                        .build();
+//
+//    }
+//    private void detectFace(
+//            Context context,
+//            Bitmap bitmap,
+//            String uid,
+//            Runnable onSuccess,
+//            Consumer<String> onError)
+//    {
+//        initFaceDetector();
+//        InputImage image = InputImage.fromBitmap(bitmap, 0);
+//
+//        faceDetector.process(image)
+//                .addOnSuccessListener(faces -> {
+//
+//                    if (faces.isEmpty()) {
+//                        onError.accept("No face detected");
+//                        return;
+//                    }
+//
+//                    // Lấy khuôn mặt đầu tiên
+//                    Face face = faces.get(0);
+//                    Bitmap faceBitmap = cropFace(bitmap, face);
+//
+////                    uploadFaceBitmap(uid, faceBitmap, onSuccess, onError);
+//                    saveFaceEmbedding(context, uid, faceBitmap, onSuccess, onError);
+//
+//                })
+//                .addOnFailureListener(e ->
+//                        onError.accept("Face detection failed"));
+//    }
+//    private Bitmap cropFace(Bitmap bitmap, Face face) {
+//        Rect box = face.getBoundingBox();
+//
+//        int x = Math.max(box.left, 0);
+//        int y = Math.max(box.top, 0);
+//        int width = Math.min(box.width(), bitmap.getWidth() - x);
+//        int height = Math.min(box.height(), bitmap.getHeight() - y);
+//
+//        return Bitmap.createBitmap(bitmap, x, y, width, height);
+//    }
+////    private void uploadFaceBitmap(
+////            String uid,
+////            Bitmap faceBitmap,
+////            Runnable onSuccess,
+////            Consumer<String> onError
+////    ) {
+////        ByteArrayOutputStream baos = new ByteArrayOutputStream();
+////        faceBitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos);
+////        byte[] data = baos.toByteArray();
+////
+////        StorageReference ref =
+////                FirebaseStorage.getInstance()
+////                        .getReference("faces/" + uid + "_face.jpg");
+////
+////        ref.putBytes(data)
+////                .continueWithTask(task -> ref.getDownloadUrl())
+////                .addOnSuccessListener(uri ->
+////                        saveToFirestore(uid, uri.toString(), onSuccess))
+////                .addOnFailureListener(e ->
+////                        onError.accept("Upload face failed"));
+////    }
+//    private FaceEmbeddingExtractor embeddingExtractor;
+//
+//    public void saveFaceEmbedding(
+//            Context context,
 //            String uid,
 //            Bitmap faceBitmap,
 //            Runnable onSuccess,
 //            Consumer<String> onError
 //    ) {
-//        ByteArrayOutputStream baos = new ByteArrayOutputStream();
-//        faceBitmap.compress(Bitmap.CompressFormat.JPEG, 90, baos);
-//        byte[] data = baos.toByteArray();
+//        Executor executor = Executors.newSingleThreadExecutor();
+//        Handler mainHandler = new Handler(Looper.getMainLooper());
 //
-//        StorageReference ref =
-//                FirebaseStorage.getInstance()
-//                        .getReference("faces/" + uid + "_face.jpg");
+//        executor.execute(() -> {
+//            try {
+//                if (faceBitmap == null || faceBitmap.getWidth() == 0) {
+//                    mainHandler.post(() ->
+//                            onError.accept("Invalid face image"));
+//                    return;
+//                }
 //
-//        ref.putBytes(data)
-//                .continueWithTask(task -> ref.getDownloadUrl())
-//                .addOnSuccessListener(uri ->
-//                        saveToFirestore(uid, uri.toString(), onSuccess))
-//                .addOnFailureListener(e ->
-//                        onError.accept("Upload face failed"));
+//                if (embeddingExtractor == null) {
+//                    embeddingExtractor =
+//                            new FaceEmbeddingExtractor(
+//                                    context.getApplicationContext()
+//                            );
+//                }
+//
+//                float[] embedding =
+//                        embeddingExtractor.extract(faceBitmap);
+//
+//                List<Float> embeddingList = new ArrayList<>();
+//                for (float f : embedding) {
+//                    embeddingList.add(f);
+//                }
+//
+//                FirebaseFirestore.getInstance()
+//                        .collection("users")
+//                        .document(uid)
+//                        .update("faceEmbedding", embeddingList)
+//                        .addOnSuccessListener(v ->
+//                                mainHandler.post(onSuccess))
+//                        .addOnFailureListener(e ->
+//                                mainHandler.post(() ->
+//                                        onError.accept("Save embedding failed")));
+//
+//            } catch (Exception e) {
+//                e.printStackTrace();
+//                mainHandler.post(() ->
+//                        onError.accept(e.getMessage()));
+//            }
+//        });
 //    }
-    private FaceEmbeddingExtractor embeddingExtractor;
-
-    public void saveFaceEmbedding(
-            Context context,
-            String uid,
-            Bitmap faceBitmap,
-            Runnable onSuccess,
-            Consumer<String> onError
-    ) {
-        Executor executor = Executors.newSingleThreadExecutor();
-        Handler mainHandler = new Handler(Looper.getMainLooper());
-
-        executor.execute(() -> {
-            try {
-                if (faceBitmap == null || faceBitmap.getWidth() == 0) {
-                    mainHandler.post(() ->
-                            onError.accept("Invalid face image"));
-                    return;
-                }
-
-                if (embeddingExtractor == null) {
-                    embeddingExtractor =
-                            new FaceEmbeddingExtractor(
-                                    context.getApplicationContext()
-                            );
-                }
-
-                float[] embedding =
-                        embeddingExtractor.extract(faceBitmap);
-
-                List<Float> embeddingList = new ArrayList<>();
-                for (float f : embedding) {
-                    embeddingList.add(f);
-                }
-
-                FirebaseFirestore.getInstance()
-                        .collection("users")
-                        .document(uid)
-                        .update("faceEmbedding", embeddingList)
-                        .addOnSuccessListener(v ->
-                                mainHandler.post(onSuccess))
-                        .addOnFailureListener(e ->
-                                mainHandler.post(() ->
-                                        onError.accept("Save embedding failed")));
-
-            } catch (Exception e) {
-                e.printStackTrace();
-                mainHandler.post(() ->
-                        onError.accept(e.getMessage()));
-            }
-        });
-    }
-
-
-    //Verify
-    public void captureAndVerifyFace(
-            Context context,
-            String uid,
-            Runnable onSuccess,
-            Consumer<String> onError
-    ) {
-        File file = new File(
-                context.getCacheDir(),
-                "face_verify_" + System.currentTimeMillis() + ".jpg"
-        );
-
-        ImageCapture.OutputFileOptions options =
-                new ImageCapture.OutputFileOptions.Builder(file).build();
-
-        imageCapture.takePicture(
-                options,
-                ContextCompat.getMainExecutor(context),
-                new ImageCapture.OnImageSavedCallback() {
-
-                    @Override
-                    public void onImageSaved(
-                            @NonNull ImageCapture.OutputFileResults output) {
-
-                        Bitmap bitmap =
-                                BitmapFactory.decodeFile(file.getAbsolutePath());
-
-                        detectFaceForVerify(
-                                context,
-                                bitmap,
-                                uid,
-                                onSuccess,
-                                onError
-                        );
-                    }
-
-                    @Override
-                    public void onError(
-                            @NonNull ImageCaptureException exception) {
-                        onError.accept("Capture failed");
-                    }
-                }
-        );
-    }
-
-    private void detectFaceForVerify(
-            Context context,
-            Bitmap bitmap,
-            String uid,
-            Runnable onSuccess,
-            Consumer<String> onError
-    ) {
-        initFaceDetector();
-        InputImage image = InputImage.fromBitmap(bitmap, 0);
-
-        faceDetector.process(image)
-                .addOnSuccessListener(faces -> {
-
-                    if (faces.isEmpty()) {
-                        onError.accept("No face detected");
-                        return;
-                    }
-
-                    Bitmap faceBitmap =
-                            cropFace(bitmap, faces.get(0));
-
-                    verifyFaceEmbedding(
-                            context,
-                            uid,
-                            faceBitmap,
-                            onSuccess,
-                            onError
-                    );
-                })
-                .addOnFailureListener(e ->
-                        onError.accept("Face detection failed"));
-    }
-
-    private void verifyFaceEmbedding(
-            Context context,
-            String uid,
-            Bitmap faceBitmap,
-            Runnable onSuccess,
-            Consumer<String> onError
-    ) {
-        Executors.newSingleThreadExecutor().execute(() -> {
-            try {
-                if (embeddingExtractor == null) {
-                    embeddingExtractor =
-                            new FaceEmbeddingExtractor(
-                                    context.getApplicationContext()
-                            );
-                }
-
-                float[] currentEmbedding =
-                        embeddingExtractor.extract(faceBitmap);
-
-                FirebaseFirestore.getInstance()
-                        .collection("users")
-                        .document(uid)
-                        .get()
-                        .addOnSuccessListener(doc -> {
-
-                            List<Double> storedList =
-                                    (List<Double>) doc.get("faceEmbedding");
-
-                            if (storedList == null) {
-                                onError.accept("No face registered");
-                                return;
-                            }
-
-                            float[] storedEmbedding =
-                                    new float[storedList.size()];
-                            for (int i = 0; i < storedList.size(); i++) {
-                                storedEmbedding[i] =
-                                        storedList.get(i).floatValue();
-                            }
-
-                            float similarity =
-                                    cosineSimilarity(
-                                            storedEmbedding,
-                                            currentEmbedding
-                                    );
-
-                            if (similarity >= 0.75f) {
-                                onSuccess.run();
-                            } else {
-                                onError.accept("Face verification failed");
-                            }
-                        });
-
-            } catch (Exception e) {
-                onError.accept("Verify failed");
-            }
-        });
-    }
-
-    private float cosineSimilarity(float[] v1, float[] v2) {
-        float dot = 0, norm1 = 0, norm2 = 0;
-        for (int i = 0; i < v1.length; i++) {
-            dot += v1[i] * v2[i];
-            norm1 += v1[i] * v1[i];
-            norm2 += v2[i] * v2[i];
-        }
-        return (float)
-                (dot / (Math.sqrt(norm1) * Math.sqrt(norm2)));
-    }
+//
+//
+//    //Verify
+//    public void captureAndVerifyFace(
+//            Context context,
+//            String uid,
+//            Runnable onSuccess,
+//            Consumer<String> onError
+//    ) {
+//        File file = new File(
+//                context.getCacheDir(),
+//                "face_verify_" + System.currentTimeMillis() + ".jpg"
+//        );
+//
+//        ImageCapture.OutputFileOptions options =
+//                new ImageCapture.OutputFileOptions.Builder(file).build();
+//
+//        imageCapture.takePicture(
+//                options,
+//                ContextCompat.getMainExecutor(context),
+//                new ImageCapture.OnImageSavedCallback() {
+//
+//                    @Override
+//                    public void onImageSaved(
+//                            @NonNull ImageCapture.OutputFileResults output) {
+//
+//                        Bitmap bitmap =
+//                                BitmapFactory.decodeFile(file.getAbsolutePath());
+//
+//                        detectFaceForVerify(
+//                                context,
+//                                bitmap,
+//                                uid,
+//                                onSuccess,
+//                                onError
+//                        );
+//                    }
+//
+//                    @Override
+//                    public void onError(
+//                            @NonNull ImageCaptureException exception) {
+//                        onError.accept("Capture failed");
+//                    }
+//                }
+//        );
+//    }
+//
+//    private void detectFaceForVerify(
+//            Context context,
+//            Bitmap bitmap,
+//            String uid,
+//            Runnable onSuccess,
+//            Consumer<String> onError
+//    ) {
+//        initFaceDetector();
+//        InputImage image = InputImage.fromBitmap(bitmap, 0);
+//
+//        faceDetector.process(image)
+//                .addOnSuccessListener(faces -> {
+//
+//                    if (faces.isEmpty()) {
+//                        onError.accept("No face detected");
+//                        return;
+//                    }
+//
+//                    Bitmap faceBitmap =
+//                            cropFace(bitmap, faces.get(0));
+//
+//                    verifyFaceEmbedding(
+//                            context,
+//                            uid,
+//                            faceBitmap,
+//                            onSuccess,
+//                            onError
+//                    );
+//                })
+//                .addOnFailureListener(e ->
+//                        onError.accept("Face detection failed"));
+//    }
+//
+//    private void verifyFaceEmbedding(
+//            Context context,
+//            String uid,
+//            Bitmap faceBitmap,
+//            Runnable onSuccess,
+//            Consumer<String> onError
+//    ) {
+//        Executors.newSingleThreadExecutor().execute(() -> {
+//            try {
+//                if (embeddingExtractor == null) {
+//                    embeddingExtractor =
+//                            new FaceEmbeddingExtractor(
+//                                    context.getApplicationContext()
+//                            );
+//                }
+//
+//                float[] currentEmbedding =
+//                        embeddingExtractor.extract(faceBitmap);
+//
+//                FirebaseFirestore.getInstance()
+//                        .collection("users")
+//                        .document(uid)
+//                        .get()
+//                        .addOnSuccessListener(doc -> {
+//
+//                            List<Double> storedList =
+//                                    (List<Double>) doc.get("faceEmbedding");
+//
+//                            if (storedList == null) {
+//                                onError.accept("No face registered");
+//                                return;
+//                            }
+//
+//                            float[] storedEmbedding =
+//                                    new float[storedList.size()];
+//                            for (int i = 0; i < storedList.size(); i++) {
+//                                storedEmbedding[i] =
+//                                        storedList.get(i).floatValue();
+//                            }
+//
+//                            float similarity =
+//                                    cosineSimilarity(
+//                                            storedEmbedding,
+//                                            currentEmbedding
+//                                    );
+//
+//                            if (similarity >= 0.75f) {
+//                                onSuccess.run();
+//                            } else {
+//                                onError.accept("Face verification failed");
+//                            }
+//                        });
+//
+//            } catch (Exception e) {
+//                onError.accept("Verify failed");
+//            }
+//        });
+//    }
+//
+//    private float cosineSimilarity(float[] v1, float[] v2) {
+//        float dot = 0, norm1 = 0, norm2 = 0;
+//        for (int i = 0; i < v1.length; i++) {
+//            dot += v1[i] * v2[i];
+//            norm1 += v1[i] * v1[i];
+//            norm2 += v2[i] * v2[i];
+//        }
+//        return (float)
+//                (dot / (Math.sqrt(norm1) * Math.sqrt(norm2)));
+//    }
 
 }

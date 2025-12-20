@@ -1,4 +1,4 @@
-package com.example.a52300005_52300286.fragment.customers;
+package com.example.a52300005_52300286.activity;
 
 import android.app.AlertDialog;
 import android.content.Intent;
@@ -9,10 +9,12 @@ import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
-import com.example.a52300005_52300286.activity.MainActivity;
 import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.utils.SessionManager;
@@ -38,7 +40,11 @@ public class CustomerMovieConfirmActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.customer_movie_confirm);
-
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
         initViews();
         loadAccount();
         loadData();

@@ -3,7 +3,6 @@ package com.example.a52300005_52300286.viewmodel;
 import android.app.Application;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.net.Uri;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.OptIn;
@@ -16,75 +15,106 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.repository.UserRepository;
+
+import com.example.a52300005_52300286.service.FaceScanService;
 import com.example.a52300005_52300286.view.FaceOverlayView;
 
+import java.io.IOException;
 import java.util.List;
 
 public class UserViewModel extends AndroidViewModel {
 
-    private final UserRepository repository;
+    // ================= CORE =================
+    private final UserRepository userRepository;
+    private FaceScanService faceScanService;
+
+    // ================= USER =================
     private final MutableLiveData<User> userLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
     private final MutableLiveData<List<User>> usersLiveData = new MutableLiveData<>();
 
-    public LiveData<List<User>> getUsersLiveData() {
-        return usersLiveData;
-    }
+    // ================= PIN =================
+    private final MutableLiveData<Boolean> pinValid = new MutableLiveData<>();
+    private final MutableLiveData<String> pinError = new MutableLiveData<>();
+    private final MutableLiveData<String> changePinStatus = new MutableLiveData<>();
 
-    public void loadUsers() {
-        repository.getAllUsers(usersLiveData);
-    }
+    // ================= FACE =================
+    private final MutableLiveData<Boolean> faceUploadSuccess = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> faceVerifySuccess = new MutableLiveData<>();
+    private final MutableLiveData<String> faceError = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> faceInFrame = new MutableLiveData<>(false);
+    private int faceFailCount = 0;
+    private static final int MAX_FAIL = 3;
 
-    public UserViewModel(@NonNull Application application) {
+
+    public UserViewModel(@NonNull Application application) throws IOException {
         super(application);
-        repository = new UserRepository();
-    }
 
-
-    public LiveData<User> getUserLiveData() {
-        return userLiveData;
+        userRepository = new UserRepository();
     }
+    public void initFaceService() throws IOException {
 
-    public LiveData<String> getErrorLiveData() {
-        return errorLiveData;
+        if (faceScanService == null) {
+            faceScanService = new FaceScanService(getApplication());
+        }
     }
+    // ================= GETTERS =================
+
+    public LiveData<User> getUserLiveData() { return userLiveData; }
+    public LiveData<String> getErrorLiveData() { return errorLiveData; }
+    public LiveData<List<User>> getUsersLiveData() { return usersLiveData; }
+
+    public LiveData<Boolean> getPinValid() { return pinValid; }
+    public LiveData<String> getPinError() { return pinError; }
+
+    public LiveData<String> getChangePinStatus() {return changePinStatus;}
+
+    public LiveData<Boolean> getFaceUploadSuccess() { return faceUploadSuccess; }
+    public LiveData<Boolean> getFaceVerifySuccess() { return faceVerifySuccess; }
+    public LiveData<String> getFaceError() { return faceError; }
+    public LiveData<Boolean> isFaceInFrame() { return faceInFrame; }
+
+    // ================= USER =================
 
     public void login(String phone, String password) {
-        repository.login(phone, password, new UserRepository.OnLoginResultListener() {
+        userRepository.login(phone, password, new UserRepository.OnLoginResultListener() {
             @Override
             public void onSuccess(User user) {
-                userLiveData.setValue(user);
-
-                // Lưu credentials để dùng vân tay
+                userLiveData.postValue(user);
                 saveLoginCredentials(user, password);
             }
 
             @Override
             public void onFailure(String message) {
-                errorLiveData.setValue(message);
+                errorLiveData.postValue(message);
             }
         });
     }
 
-    private void saveLoginCredentials(User user, String password) {
-        SharedPreferences prefs = getApplication().getSharedPreferences("login_prefs", Context.MODE_PRIVATE);
-        SharedPreferences.Editor editor = prefs.edit();
-        editor.putString("phone", user.getPhone());
-        editor.putString("password", password); // bạn có thể mã hóa trước khi lưu
-        editor.putString("fullname", user.getFullName());
-        editor.apply();
+    public void loadUsers() {
+        userRepository.getAllUsers(usersLiveData);
     }
 
+    private void saveLoginCredentials(User user, String password) {
+        SharedPreferences prefs =
+                getApplication().getSharedPreferences("login_prefs", Context.MODE_PRIVATE);
+        prefs.edit()
+                .putString("phone", user.getPhone())
+                .putString("password", password)
+                .putString("fullname", user.getFullName())
+                .apply();
+    }
 
     public LiveData<Boolean> changePassword(String oldPass, String newPass) {
-        return repository.changePassword(oldPass, newPass);
+        return userRepository.changePassword(oldPass, newPass);
     }
+    // ================= EMAIL =================
 
     private final MutableLiveData<String> changeEmailStatus = new MutableLiveData<>();
     public LiveData<String> getChangeEmailStatus() { return changeEmailStatus; }
 
     public void changeEmail(String newEmail) {
-        repository.updateEmail(newEmail, new UserRepository.OnEmailChangeListener() {
+        userRepository.updateEmail(newEmail, new UserRepository.OnEmailChangeListener() {
             @Override
             public void onSuccess() {
                 changeEmailStatus.postValue("success");
@@ -97,11 +127,7 @@ public class UserViewModel extends AndroidViewModel {
         });
     }
 
-    private final MutableLiveData<String> changePinStatus = new MutableLiveData<>();
-
-    public LiveData<String> getChangePinStatus() {
-        return changePinStatus;
-    }
+    // ================= PIN =================
 
     public void changePin(String uid, String oldPin, String newPin, String confirmPin) {
         if (!newPin.equals(confirmPin)) {
@@ -109,39 +135,12 @@ public class UserViewModel extends AndroidViewModel {
             return;
         }
 
-        repository.checkAndUpdatePin(uid, oldPin, newPin, (success, message) -> {
+        userRepository.checkAndUpdatePin(uid, oldPin, newPin, (success, message) -> {
             changePinStatus.postValue(message);
         });
     }
-
-
-    // PIN
-    private final MutableLiveData<Boolean> pinValid = new MutableLiveData<>();
-    private final MutableLiveData<String> pinError = new MutableLiveData<>();
-
-    // FACE UPLOAD
-    private final MutableLiveData<Boolean> faceUploadSuccess = new MutableLiveData<>();
-    private final MutableLiveData<String> faceError = new MutableLiveData<>();
-
-    // FACE VERIFY
-    private final MutableLiveData<Boolean> faceVerifySuccess = new MutableLiveData<>();
-
-    /* ================= PIN ================= */
-
-    public LiveData<Boolean> getPinValid() {
-        return pinValid;
-    }
-
-    public LiveData<String> getPinError() {
-        return pinError;
-    }
-
-    public void resetPinState() {
-        pinValid.setValue(null);
-    }
-
     public void checkPin(String uid, String inputPin) {
-        repository.checkPin(uid, inputPin, (success, message) -> {
+        userRepository.checkPin(uid, inputPin, (success, message) -> {
             if (success) {
                 pinValid.postValue(true);
             } else {
@@ -150,59 +149,73 @@ public class UserViewModel extends AndroidViewModel {
         });
     }
 
-    /* ================= FACE ================= */
-
-    public LiveData<Boolean> getFaceUploadSuccess() {
-        return faceUploadSuccess;
+    public void resetPinState() {
+        pinValid.setValue(null);
     }
 
-    public LiveData<String> getFaceError() {
-            return faceError;
-        }
-    public LiveData<Boolean> getFaceVerifySuccess() {
-        return faceVerifySuccess;
-    }
-
-
+    // ================= CAMERA =================
 
     @OptIn(markerClass = ExperimentalGetImage.class)
     public void startCamera(
-                Context context,
-                LifecycleOwner owner,
-                PreviewView previewView,
-                FaceOverlayView overlayView,
-                UserViewModel viewModel
-        ) {
-            repository.startCamera(context, owner, previewView, overlayView, viewModel);
-        }
+            Context context,
+            LifecycleOwner owner,
+            PreviewView previewView,
+            FaceOverlayView overlayView,
+            UserViewModel viewModel) {
+        previewView.post(() -> {
+            faceScanService.startCamera(
+                    context,
+                    owner,
+                    previewView,
+                    overlayView,
+                    this::setFaceInFrame
+            );
+        });
+    }
 
-    public void captureFace(Context context, String userId) {
-        repository.captureAndUpload(
+    public void captureFace(Context context, String uid) {
+        faceScanService.capture(
                 context,
-                userId,
-                () -> faceUploadSuccess.postValue(true),
+                bitmap -> faceScanService.registerFace(
+                        bitmap,
+                        uid,
+                        () -> faceUploadSuccess.postValue(true),
+                        err -> faceError.postValue(err)
+                ),
+                err -> faceError.postValue(err)
+        );
+    }
+
+    public void verifyFace(Context context, String uid) {
+
+        faceScanService.capture(
+                context,
+                bitmap -> faceScanService.verifyFace(
+                        bitmap,
+                        uid,
+                        () -> {
+                            faceFailCount = 0;
+                            faceVerifySuccess.postValue(true);
+                        },
+                        error -> {
+                            faceFailCount++;
+                            faceError.postValue(error);
+
+                            if (faceFailCount >= MAX_FAIL) {
+                                faceError.postValue("Too many failed attempts");
+                                faceVerifySuccess.postValue(false);
+                            }
+                        }
+                ),
                 error -> faceError.postValue(error)
         );
     }
 
-    private final MutableLiveData<Boolean> faceInFrame =
-            new MutableLiveData<>(false);
-
-    public LiveData<Boolean> isFaceInFrame() {
-        return faceInFrame;
-    }
 
     public void setFaceInFrame(boolean value) {
         faceInFrame.postValue(value);
     }
 
-    public void verifyFace(Context context, String uid) {
-        repository.captureAndVerifyFace(
-                context,
-                uid,
-                () -> faceVerifySuccess.postValue(true),
-                error -> faceError.postValue(error)
-        );
-    }
 
 }
+

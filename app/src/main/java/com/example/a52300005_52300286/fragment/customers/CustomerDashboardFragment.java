@@ -16,6 +16,14 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.a52300005_52300286.R;
+import com.example.a52300005_52300286.activity.CustomerElectricityActivity;
+import com.example.a52300005_52300286.activity.CustomerFlightTicketActivity;
+import com.example.a52300005_52300286.activity.CustomerHotelListActivity;
+import com.example.a52300005_52300286.activity.CustomerMovieListActivity;
+import com.example.a52300005_52300286.activity.CustomerTopupDetailsActivity;
+import com.example.a52300005_52300286.activity.CustomerTransferDetailActivity;
+import com.example.a52300005_52300286.activity.CustomerUtilitiesListActivity;
+import com.example.a52300005_52300286.activity.CustomerWaterActivity;
 import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.CheckingAccount;
 import com.example.a52300005_52300286.models.MortgageAccount;

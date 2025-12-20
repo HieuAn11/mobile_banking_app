@@ -1,10 +1,7 @@
-package com.example.a52300005_52300286.fragment.customers;
-
-import static com.google.firebase.auth.PhoneAuthProvider.*;
+package com.example.a52300005_52300286.activity;
 
 import android.app.AlertDialog;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
@@ -17,7 +14,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
@@ -27,23 +23,15 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chaos.view.PinView;
 import com.example.a52300005_52300286.R;
-import com.example.a52300005_52300286.activity.FaceScanActivity;
 import com.example.a52300005_52300286.adapter.BankAdapter;
 import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.Bank;
-import com.example.a52300005_52300286.models.CheckingAccount;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.firebase.FirebaseException;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.PhoneAuthCredential;
-import com.google.firebase.auth.PhoneAuthOptions;
-import com.google.firebase.auth.PhoneAuthProvider;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 
@@ -52,7 +40,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.TimeUnit;
 
 public class CustomerTransferDetailActivity extends AppCompatActivity {
 

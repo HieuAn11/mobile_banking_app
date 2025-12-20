@@ -38,22 +38,22 @@
             android:screenOrientation="portrait"
             />
         <activity
-            android:name=".fragment.customers.TransferConfirmationActivity"
+            android:name=".activity.TransferConfirmationActivity"
             android:exported="true" />
 
-        <activity android:name=".fragment.customers.CustomerTransferDetailActivity" />
-        <activity android:name=".fragment.customers.CustomerUtilitiesListActivity" />
-        <activity android:name=".fragment.customers.CustomerTopupDetailsActivity" />
-        <activity android:name=".fragment.customers.CustomerElectricityActivity" />
-        <activity android:name=".fragment.customers.CustomerWaterActivity" />
-        <activity android:name=".fragment.customers.CustomerFlightTicketActivity" />
-        <activity android:name=".fragment.customers.CustomerBusTicketActivity" />
-        <activity android:name=".fragment.customers.CustomerTrainTicketActivity" />
-        <activity android:name=".fragment.customers.CustomerMovieListActivity" />
-        <activity android:name=".fragment.customers.CustomerMovieConfirmActivity" />
-        <activity android:name=".fragment.customers.CustomerMovieBookingActivity" />
-        <activity android:name=".fragment.customers.CustomerHotelListActivity" />
-        <activity android:name=".fragment.customers.CustomerHotelConfirmActivity" />
+        <activity android:name=".activity.CustomerTransferDetailActivity" />
+        <activity android:name=".activity.CustomerUtilitiesListActivity" />
+        <activity android:name=".activity.CustomerTopupDetailsActivity" />
+        <activity android:name=".activity.CustomerElectricityActivity" />
+        <activity android:name=".activity.CustomerWaterActivity" />
+        <activity android:name=".activity.CustomerFlightTicketActivity" />
+        <activity android:name=".activity.CustomerBusTicketActivity" />
+        <activity android:name=".activity.CustomerTrainTicketActivity" />
+        <activity android:name=".activity.CustomerMovieListActivity" />
+        <activity android:name=".activity.CustomerMovieConfirmActivity" />
+        <activity android:name=".activity.CustomerMovieBookingActivity" />
+        <activity android:name=".activity.CustomerHotelListActivity" />
+        <activity android:name=".activity.CustomerHotelConfirmActivity" />
 
 
 

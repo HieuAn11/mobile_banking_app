@@ -209,9 +209,12 @@ public class CustomerProfileFragment extends Fragment {
         });
 
 
-        userViewModel.getPinError().observe(getViewLifecycleOwner(), message -> {
-            Toast.makeText(getContext(), message, Toast.LENGTH_SHORT).show();
+        userViewModel.getFaceError().observe(getViewLifecycleOwner(), msg -> {
+            if (msg != null && !msg.trim().isEmpty()) {
+                Toast.makeText(requireContext(), msg, Toast.LENGTH_SHORT).show();
+            }
         });
+
 
         btnConfirm.setOnClickListener(v -> {
             String pin = pinView.getText().toString();

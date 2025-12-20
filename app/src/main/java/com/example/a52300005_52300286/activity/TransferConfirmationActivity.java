@@ -1,20 +1,16 @@
-package com.example.a52300005_52300286.fragment.customers;
+package com.example.a52300005_52300286.activity;
 
-import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.google.firebase.auth.PhoneAuthProvider.verifyPhoneNumber;
 
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.CountDownTimer;
-import android.text.InputType;
 import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -32,8 +28,6 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.chaos.view.PinView;
 import com.example.a52300005_52300286.R;
-import com.example.a52300005_52300286.activity.FaceScanActivity;
-import com.example.a52300005_52300286.activity.MainActivity;
 import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.utils.SmartOtpUtil;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
@@ -53,12 +47,9 @@ import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.FirebaseFirestoreException;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 public class TransferConfirmationActivity extends AppCompatActivity {

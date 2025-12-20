@@ -16,7 +16,7 @@ public class FaceEmbeddingExtractor {
 
     public FaceEmbeddingExtractor(Context context) throws IOException {
         interpreter = new Interpreter(
-                FileUtil.loadMappedFile(context, "MobileFaceNet.tflite")
+                FileUtil.loadMappedFile(context, "mobilefacenet.tflite")
         );
     }
 

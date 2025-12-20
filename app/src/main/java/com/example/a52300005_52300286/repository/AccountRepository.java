@@ -5,10 +5,14 @@ import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.CheckingAccount;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QuerySnapshot;
+import com.google.firebase.firestore.WriteBatch;
+
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class AccountRepository {
 
@@ -43,4 +47,33 @@ public class AccountRepository {
                     }
                 });
     }
+    public void updateSavingRateForAll(
+            double newRate,
+            Runnable onSuccess,
+            Consumer<String> onError
+    ) {
+        db.collection("accounts")
+                .whereEqualTo("type", "SAVING")
+                .get()
+                .addOnSuccessListener(query -> {
+
+                    WriteBatch batch = db.batch();
+
+                    for (DocumentSnapshot doc : query.getDocuments()) {
+                        batch.update(
+                                doc.getReference(),
+                                "profitableRate",
+                                newRate
+                        );
+                    }
+
+                    batch.commit()
+                            .addOnSuccessListener(v -> onSuccess.run())
+                            .addOnFailureListener(e ->
+                                    onError.accept("Update failed"));
+                })
+                .addOnFailureListener(e ->
+                        onError.accept("Load accounts failed"));
+    }
+
 }
