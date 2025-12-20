@@ -65,6 +65,7 @@ dependencies {
     implementation("com.google.guava:guava:31.1-android")
 
     implementation("com.google.mlkit:face-detection:16.1.6")
+    implementation("com.google.android.gms:play-services-maps:18.2.0")
     // TensorFlow Lite
     implementation("org.tensorflow:tensorflow-lite:2.14.0")
     implementation("org.tensorflow:tensorflow-lite-support:0.4.4")

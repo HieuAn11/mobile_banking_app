@@ -1,5 +1,7 @@
 package com.example.a52300005_52300286.fragment.customers;
 
+import android.app.AlertDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -12,6 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.example.a52300005_52300286.R;
+import com.example.a52300005_52300286.activity.SendRequestActivity;
 import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.CheckingAccount;
 import com.example.a52300005_52300286.models.MortgageAccount;
@@ -67,6 +70,13 @@ public class AccountListFragment extends Fragment {
         initViews(view);
         loadAccounts();
 
+        //add account
+        ImageView addAccountArea = view.findViewById(R.id.btnAddAccount);
+        TextView tvAddAccount = view.findViewById(R.id.tvAddAccount);
+
+        addAccountArea.setOnClickListener(v -> showAddAccountInfo());
+        tvAddAccount.setOnClickListener(v -> showAddAccountInfo());
+
         return view;
     }
 
@@ -97,6 +107,8 @@ public class AccountListFragment extends Fragment {
         cardChecking.setVisibility(View.GONE);
         cardSaving.setVisibility(View.GONE);
         cardMortgage.setVisibility(View.GONE);
+
+
     }
 
     // ---------------------------------------------------------------------
@@ -247,6 +259,28 @@ public class AccountListFragment extends Fragment {
                     .commit();
         });
     }
+
+    //add accounts
+    private void showAddAccountInfo() {
+        if (!isAdded()) return;
+
+        new AlertDialog.Builder(requireContext())
+                .setIcon(R.drawable.info)
+                .setTitle("Account Creation")
+                .setMessage(
+                        "For security and compliance reasons, customers cannot create new bank accounts directly in the app.\n\n" +
+                                "To open a new account, please submit a request to a Coral Bank officer.\n\n" +
+                                "Our staff will review your request and assist you accordingly."
+                )
+                .setPositiveButton("Send Request", (dialog, which) -> {
+                    Intent intent = new Intent(requireActivity(), SendRequestActivity.class);
+                    intent.putExtra("requestType", "ACCOUNT_CREATION"); // optional but useful
+                    startActivity(intent);
+                })
+                .setNegativeButton("Close", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
 
     // ---------------------------------------------------------------------
     // HELPERS

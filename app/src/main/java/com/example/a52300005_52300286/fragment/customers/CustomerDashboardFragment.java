@@ -164,6 +164,7 @@ public class CustomerDashboardFragment extends Fragment {
         btnShopping.setOnClickListener(v -> showShoppingInfo());
         btnWithdraw.setOnClickListener(v -> showWithdrawInfo());
 
+
         return view;
     }
 
@@ -199,11 +200,11 @@ public class CustomerDashboardFragment extends Fragment {
                         }
                     }
 
-//                    primaryAccount = choosePrimaryAccount(accounts);
-//
-//                    if (primaryAccount != null) {
-//                        tvAccountNumber.setText(primaryAccount.getAccountId());
-//                    }
+                    primaryAccount = choosePrimaryAccount(accounts);
+
+                    if (primaryAccount != null) {
+                        tvAccountNumber.setText(primaryAccount.getAccountId());
+                    }
                 });
     }
 
