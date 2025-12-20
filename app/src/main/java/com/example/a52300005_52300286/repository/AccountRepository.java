@@ -47,33 +47,51 @@ public class AccountRepository {
                     }
                 });
     }
-    public void updateSavingRateForAll(
-            double newRate,
-            Runnable onSuccess,
-            Consumer<String> onError
-    ) {
-        db.collection("accounts")
-                .whereEqualTo("type", "SAVING")
-                .get()
-                .addOnSuccessListener(query -> {
+    public void updateSavingRate(double newRate, RateCallback callback) {
+        //  Cập nhật settings
+        db.collection("settings")
+                .document("saving_rate")
+                .update("regular", newRate)
+                .addOnSuccessListener(v -> {
+                    // Sau khi update thành công, update tất cả SavingAccount
+                    db.collection("accounts")
+                            .whereEqualTo("type", "SAVING")
+                            .get()
+                            .addOnSuccessListener(querySnapshot -> {
+                                WriteBatch batch = db.batch();
 
-                    WriteBatch batch = db.batch();
+                                for (DocumentSnapshot doc : querySnapshot.getDocuments()) {
+                                    batch.update(doc.getReference(), "profitableRate", newRate);
+                                }
 
-                    for (DocumentSnapshot doc : query.getDocuments()) {
-                        batch.update(
-                                doc.getReference(),
-                                "profitableRate",
-                                newRate
-                        );
-                    }
-
-                    batch.commit()
-                            .addOnSuccessListener(v -> onSuccess.run())
-                            .addOnFailureListener(e ->
-                                    onError.accept("Update failed"));
+                                batch.commit()
+                                        .addOnSuccessListener(batchResult -> callback.onSuccess(newRate))
+                                        .addOnFailureListener(batchError -> callback.onFailure(batchError.getMessage()));
+                            })
+                            .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
                 })
-                .addOnFailureListener(e ->
-                        onError.accept("Load accounts failed"));
+                .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
     }
+
+
+    public void loadSavingRate(RateCallback callback) {
+        db.collection("settings")
+                .document("saving_rate")
+                .get()
+                .addOnSuccessListener(doc -> {
+                    if (doc.exists()) {
+                        Double rate = doc.getDouble("regular");
+                        callback.onSuccess(rate != null ? rate : 0);
+                    } else {
+                        callback.onFailure("Rate config not found");
+                    }
+                })
+                .addOnFailureListener(e -> callback.onFailure(e.getMessage()));
+    }
+    public interface RateCallback {
+        void onSuccess(double rate);
+        void onFailure(String error);
+    }
+
 
 }

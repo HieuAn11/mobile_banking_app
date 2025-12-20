@@ -19,6 +19,26 @@ public class AccountViewModel extends AndroidViewModel {
     private final MutableLiveData<User> currentUserLiveData = new MutableLiveData<>();
     private final MutableLiveData<List<Account>> accountsLiveData = new MutableLiveData<>();
     private final MutableLiveData<String> errorLiveData = new MutableLiveData<>();
+    private final MutableLiveData<Double> currentSavingRate = new MutableLiveData<>();
+    private final MutableLiveData<Boolean> updateSuccess = new MutableLiveData<>();
+    private final MutableLiveData<String> updateError = new MutableLiveData<>();
+
+    public LiveData<Double> getCurrentSavingRate() {
+        return currentSavingRate;
+    }
+
+    public LiveData<Boolean> getUpdateSuccess() {
+        return updateSuccess;
+    }
+
+    public LiveData<String> getUpdateError() {
+        return updateError;
+    }
+
+    public void clearUpdateState() {
+        updateSuccess.setValue(false);
+        updateError.setValue(null);
+    }
 
     private final AccountRepository accountRepository = new AccountRepository();
 
@@ -83,23 +103,34 @@ public class AccountViewModel extends AndroidViewModel {
         return null;
     }
 
-    private final MutableLiveData<String> error = new MutableLiveData<>();
-    private final MutableLiveData<Boolean> updateSuccess = new MutableLiveData<>();
 
+    public void loadSavingRate() {
+        accountRepository.loadSavingRate(new AccountRepository.RateCallback() {
+            @Override
+            public void onSuccess(double rate) {
+                currentSavingRate.setValue(rate);
+            }
 
-    public LiveData<String> getUpdateError() {
-        return error;
-    }
-
-    public LiveData<Boolean> getUpdateSuccess() {
-        return updateSuccess;
+            @Override
+            public void onFailure(String error) {
+                updateError.setValue(error);
+            }
+        });
     }
 
     public void updateSavingRate(double newRate) {
-        accountRepository.updateSavingRateForAll(
-                newRate,
-                () -> updateSuccess.postValue(true),
-                msg -> error.postValue(msg)
-        );
+        accountRepository.updateSavingRate(newRate, new AccountRepository.RateCallback() {
+            @Override
+            public void onSuccess(double rate) {
+                currentSavingRate.setValue(rate);
+                updateSuccess.setValue(true);
+            }
+
+            @Override
+            public void onFailure(String error) {
+                updateError.setValue(error);
+            }
+        });
     }
+
 }

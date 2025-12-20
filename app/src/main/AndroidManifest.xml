@@ -39,6 +39,7 @@
             />
         <activity
             android:name=".activity.TransferConfirmationActivity"
+            android:screenOrientation="portrait"
             android:exported="true" />
 
         <activity android:name=".activity.CustomerTransferDetailActivity" />

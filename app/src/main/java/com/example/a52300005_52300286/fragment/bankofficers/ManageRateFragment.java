@@ -23,7 +23,7 @@ public class ManageRateFragment extends Fragment {
     private EditText editRegularNew;
     private Button btnSaveRates;
 
-    private double currentRate = 3.5; // hiện tại 3.5%
+    private double currentRate; // hiện tại 3.5%
     private double newRate = 0;
     private AccountViewModel accountViewModel;
 
@@ -41,9 +41,15 @@ public class ManageRateFragment extends Fragment {
         accountViewModel =
                 new ViewModelProvider(this)
                         .get(AccountViewModel.class);
+        accountViewModel.loadSavingRate();
+        accountViewModel.getCurrentSavingRate().observe(
+                getViewLifecycleOwner(),
+                rate -> {
+                    currentRate = rate;
+                    txtRegularCurrent.setText("Current: " + currentRate + "%");
+                }
+        );
 
-        // Set current rate text
-        txtRegularCurrent.setText("Current: " + currentRate + "%");  // TextWatcher tính delta khi nhập
         editRegularNew.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
@@ -74,22 +80,32 @@ public class ManageRateFragment extends Fragment {
             }
 
         });
+
         accountViewModel.getUpdateSuccess().observe(
                 getViewLifecycleOwner(),
                 success -> {
-                    if (success) {
+                    if (Boolean.TRUE.equals(success)) {
                         Toast.makeText(
                                 getContext(),
                                 "Saving rate updated successfully",
                                 Toast.LENGTH_SHORT
                         ).show();
+
+                        accountViewModel.clearUpdateState();
                     }
-                });
+                }
+        );
 
         accountViewModel.getUpdateError().observe(
                 getViewLifecycleOwner(),
-                msg -> Toast.makeText(getContext(), msg, Toast.LENGTH_SHORT).show()
+                msg -> {
+                    if (msg != null) {
+                        Toast.makeText(getContext(), msg, Toast.LENGTH_SHORT).show();
+                        accountViewModel.clearUpdateState();
+                    }
+                }
         );
+
 
         // Handle save button
         btnSaveRates.setOnClickListener(v -> {

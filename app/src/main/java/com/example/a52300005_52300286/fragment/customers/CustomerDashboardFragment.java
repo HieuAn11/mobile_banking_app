@@ -14,6 +14,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.activity.CustomerElectricityActivity;
@@ -28,6 +29,7 @@ import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.CheckingAccount;
 import com.example.a52300005_52300286.models.MortgageAccount;
 import com.example.a52300005_52300286.models.SavingAccount;
+import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -50,6 +52,8 @@ public class CustomerDashboardFragment extends Fragment {
     // State
     private boolean isBalanceVisible = false;
     private Account primaryAccount;
+    private AccountViewModel accountViewModel;
+
 
     @Nullable
     @Override
@@ -88,6 +92,15 @@ public class CustomerDashboardFragment extends Fragment {
                 .getSharedPreferences("login_prefs", Context.MODE_PRIVATE);
         String fullName = prefs.getString("fullname", "Customer");
         tvUsername.setText(fullName);
+
+        accountViewModel = new ViewModelProvider(this).get(AccountViewModel.class);
+
+        accountViewModel.getAccounts().observe(requireActivity(), accounts -> {
+            Account checking = accountViewModel.getCheckingAccount();
+            if (checking != null) {
+                tvAccountNumber.setText(checking.getAccountId());
+            }
+        });
 
         // ===== FIREBASE =====
         auth = FirebaseAuth.getInstance();
@@ -186,11 +199,11 @@ public class CustomerDashboardFragment extends Fragment {
                         }
                     }
 
-                    primaryAccount = choosePrimaryAccount(accounts);
-
-                    if (primaryAccount != null) {
-                        tvAccountNumber.setText(primaryAccount.getAccountId());
-                    }
+//                    primaryAccount = choosePrimaryAccount(accounts);
+//
+//                    if (primaryAccount != null) {
+//                        tvAccountNumber.setText(primaryAccount.getAccountId());
+//                    }
                 });
     }
 

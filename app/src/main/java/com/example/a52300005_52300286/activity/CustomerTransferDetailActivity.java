@@ -240,10 +240,22 @@ public class CustomerTransferDetailActivity extends AppCompatActivity {
 
         // Kiểm tra dữ liệu trước khi submit
         if(amountText.isEmpty() || beneficiaryBankCode.isEmpty() || beneficiaryAccount.isEmpty() || content.isEmpty() || receipentName.isEmpty()) {
-            Toast.makeText(this, "Add enough information to continue.", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, "Please add enough information to continue.", Toast.LENGTH_SHORT).show();
             return;
         }
 
+        if(amount <= 2000){
+            new AlertDialog.Builder(CustomerTransferDetailActivity.this)
+                    .setTitle("Invalid")
+                    .setMessage("Only transactions above 2,000 can be executed.")
+                    .setPositiveButton("OK", null)
+                    .show();
+
+            layoutReceipent.setVisibility(View.GONE);
+            tvReceipentName.setText("");
+            edtBeneficiaryAccount.setText("");
+            return;
+        }
         if(balance < amount){
             new AlertDialog.Builder(CustomerTransferDetailActivity.this)
                     .setTitle("Invalid")

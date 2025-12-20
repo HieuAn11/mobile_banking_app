@@ -10,18 +10,15 @@ public class AccountService {
 
     // Khởi tạo SecureRandom một lần
     private final SecureRandom random = new SecureRandom();
-    public Account createNewAccount(String userId, String accountType) throws IllegalArgumentException {
+    public Account createNewAccount(String userId, String accountType, Double profitableRate) throws IllegalArgumentException {
 
-        // Thiết lập các thuộc tính chung
         String newAccountId = generateUniqueId();
         Date currentDate = new Date();
         String defaultStatus = "ACTIVE";
-
-        // Giá trị mặc định
-        final long DEFAULT_BALANCE = 10000000L; // 10,000,000
-        final long DEFAULT_LOAN_BALANCE = 7000000L; // 7,000,000
-        final double SAVING_RATE = 0.035; // 3.5%
-        final double MORTGAGE_RATE = 0.07; // 7.0%
+        final long DEFAULT_BALANCE = 10000000L;
+        final long DEFAULT_LOAN_BALANCE = 7000000L;
+        final double DEFAULT_SAVING_RATE = 0.035;
+        final double MORTGAGE_RATE = 0.07;
 
         switch (accountType.toUpperCase()) {
             case "CHECKING":
@@ -30,7 +27,6 @@ public class AccountService {
                 checking.setUserId(userId);
                 checking.setStatus(defaultStatus);
                 checking.setOpenDate(currentDate);
-                // Sử dụng long cho Balance
                 checking.setBalance(DEFAULT_BALANCE);
                 return checking;
 
@@ -40,10 +36,9 @@ public class AccountService {
                 saving.setUserId(userId);
                 saving.setStatus(defaultStatus);
                 saving.setOpenDate(currentDate);
-                // Sử dụng long cho Balance
                 saving.setBalance(DEFAULT_BALANCE);
-                // Sử dụng double cho ProfitableRate
-                saving.setProfitableRate(SAVING_RATE);
+                // Nếu profitableRate != null thì dùng, nếu null thì dùng default
+                saving.setProfitableRate(profitableRate != null ? profitableRate : DEFAULT_SAVING_RATE);
                 return saving;
 
             case "MORTGAGE":
@@ -52,17 +47,11 @@ public class AccountService {
                 mortgage.setUserId(userId);
                 mortgage.setStatus(defaultStatus);
                 mortgage.setOpenDate(currentDate);
-
-                // Sử dụng long cho các giá trị tiền tệ
-                mortgage.setLoanAmount(DEFAULT_LOAN_BALANCE); // Giả định LoanAmount = OutstandingBalance lúc khởi tạo
+                mortgage.setLoanAmount(DEFAULT_LOAN_BALANCE);
                 mortgage.setOutstandingBalance(DEFAULT_LOAN_BALANCE);
-
-                // Sử dụng double cho lãi suất
                 mortgage.setInterestRate(MORTGAGE_RATE);
-
                 mortgage.setTermInYears(30);
                 mortgage.setPaymentFrequency("MONTHLY");
-                // Giả sử NextPaymentAmount được tính toán và đặt giá trị ban đầu là 0
                 mortgage.setNextPaymentAmount(0L);
                 return mortgage;
 
@@ -70,6 +59,7 @@ public class AccountService {
                 throw new IllegalArgumentException("Invalid account type: " + accountType);
         }
     }
+
 
 
     private String generateUniqueId() {

@@ -1,6 +1,7 @@
 package com.example.a52300005_52300286.fragment.bankofficers;
 
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -26,6 +27,7 @@ import com.example.a52300005_52300286.models.MortgageAccount;
 import com.example.a52300005_52300286.models.SavingAccount;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.service.AccountService;
+import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
 
@@ -54,6 +56,8 @@ public class CreateAccountFragment extends Fragment {
     private OfficerAccountAdapter adapter;
 
     private static final String INTERNAL_BANK_CODE = "CoralBank";
+    private AccountViewModel accountViewModel;
+    Double profitableRate;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -64,6 +68,16 @@ public class CreateAccountFragment extends Fragment {
         // --- 1. Khởi tạo Service và Firestore ---
         accountService = new AccountService();
         db = FirebaseFirestore.getInstance();
+        accountViewModel =
+                new ViewModelProvider(this)
+                        .get(AccountViewModel.class);
+        accountViewModel.loadSavingRate();
+        accountViewModel.getCurrentSavingRate().observe(
+                getViewLifecycleOwner(),
+                rate -> {
+                    profitableRate = rate;
+                }
+        );
         // Bind views
         tvCustomerName = view.findViewById(R.id.tvCustomerName);
         tvCustomerPhone = view.findViewById(R.id.tvCustomerPhone);
@@ -203,7 +217,7 @@ public class CreateAccountFragment extends Fragment {
 
         try {
             // 1. Tạo đối tượng Account (sử dụng AccountService)
-            Account newAccount = accountService.createNewAccount(user.getUid(), accountTypeKey);
+            Account newAccount = accountService.createNewAccount(user.getUid(), accountTypeKey, profitableRate);
 
             // 2. Lưu đối tượng vào Firestore
             saveAccountToFirestore(newAccount);

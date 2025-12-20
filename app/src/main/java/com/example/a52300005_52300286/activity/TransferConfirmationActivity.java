@@ -67,8 +67,6 @@ public class TransferConfirmationActivity extends AppCompatActivity {
     private String verificationId;
     private static final String SMART_OTP_SECRET = "BANK_APP_SECRET_2025";
     private CountDownTimer otpTimer;
-    private String currentOtp;
-    private boolean otpExpired = false;
 
     private String beneficiaryBank;
     private String beneficiaryBankDetails;
@@ -77,6 +75,8 @@ public class TransferConfirmationActivity extends AppCompatActivity {
     private String amountNum;
     private String content;
     private String accNum;
+    private String userId;
+
     private long balance, amount;
     public static final String TX_TYPE_TRANSFER = "TRANSFER";
 
@@ -119,7 +119,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
         // Session
         SessionManager session = SessionManager.getInstance(this);
         user = session.getUser();
-
+        userId = user.getUid();
         // Gán lên TextView
         receipentBankDetails.setText(beneficiaryBankDetails);
         receipentBank.setText(beneficiaryBank);
@@ -191,7 +191,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
                         // THỰC HIỆN CHUYỂN TIỀN
                         if (amount >= 1000000) {
                             Intent intent = new Intent(this, FaceScanActivity.class);
-                            intent.putExtra("uid", user.getUid());
+                            intent.putExtra("uid", userId);
                             intent.putExtra("isTransaction", true);
 
                             faceVerifyLauncher.launch(intent);
@@ -200,6 +200,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
                         }
                     } else {
                         Toast.makeText(this, "OTP wrong", Toast.LENGTH_SHORT).show();
+                        finish();
                     }
                 });
     }
@@ -228,7 +229,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
         Button btnConfirm = view.findViewById(R.id.btnVerifyOtp);
         ImageView btnClose = view.findViewById(R.id.btnClose);
 
-        String secret = user.getUid() + "_BANK_2025_SECRET";
+        String secret = userId + "_BANK_2025_SECRET";
 
         updateOtp(pinOtp, tvCountdown, secret);
 
@@ -268,7 +269,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
             // THỰC HIỆN CHUYỂN TIỀN
             if (amount >= 1000000) {
                 Intent intent = new Intent(this, FaceScanActivity.class);
-                intent.putExtra("uid", user.getUid());
+                intent.putExtra("uid", userId);
                 intent.putExtra("isTransaction", true);
 
                 faceVerifyLauncher.launch(intent);
@@ -342,7 +343,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
             }
 
             if (user != null) {
-                userViewModel.checkPin(user.getUid(), pin);
+                userViewModel.checkPin(userId, pin);
             } else {
                 Toast.makeText(this, "User not loaded yet", Toast.LENGTH_SHORT).show();
             }
@@ -437,8 +438,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
     private void createTransaction() {
 
         FirebaseFirestore db = FirebaseFirestore.getInstance();
-        String uid = FirebaseAuth.getInstance().getUid();
-        if (uid == null) return;
+        if (userId == null) return;
 
         long transferAmount =
                 Long.parseLong(amountNum.replaceAll("[^0-9]", ""));
@@ -498,7 +498,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
 
             // TX OUT
             Map<String, Object> txOut = new HashMap<>();
-            txOut.put("uid", uid);
+            txOut.put("uid", userId);
             txOut.put("accountNumber", accNum);
             txOut.put("direction", "OUT");
             txOut.put("type", TX_TYPE_TRANSFER);
