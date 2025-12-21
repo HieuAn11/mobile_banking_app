@@ -74,6 +74,11 @@ public class UserViewModel extends AndroidViewModel {
     public LiveData<String> getFaceError() { return faceError; }
     public LiveData<Boolean> isFaceInFrame() { return faceInFrame; }
 
+    public void reset() {
+        userLiveData.setValue(null);
+        errorLiveData.setValue(null);
+    }
+
     // ================= USER =================
 
     public void login(String phone, String password) {

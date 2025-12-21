@@ -39,6 +39,7 @@ import com.example.a52300005_52300286.activity.SendRequestActivity;
 import com.example.a52300005_52300286.R;
 import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.utils.SessionManager;
+import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 
 import java.util.concurrent.Executor;
@@ -90,6 +91,7 @@ public class CustomerProfileFragment extends Fragment {
 
         // ViewModel
         userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+        AccountViewModel accountViewModel = new ViewModelProvider(this).get(AccountViewModel.class);
 
         // Session
         SessionManager session = SessionManager.getInstance(requireContext());
@@ -155,8 +157,13 @@ public class CustomerProfileFragment extends Fragment {
                 .setTitle("Log out")
                 .setMessage("Are you sure you want to log out?")
                 .setPositiveButton("Yes", (dialog, which) -> {
+                    SessionManager.getInstance().clearSession();
                     FirebaseAuth.getInstance().signOut();
                     prefs.edit().clear().apply();
+
+                    userViewModel.reset();
+                    accountViewModel.reset();
+
                     startActivity(new Intent(requireActivity(), LoginActivity.class));
                     requireActivity().finish();
                 })

@@ -39,6 +39,10 @@ public class AccountViewModel extends AndroidViewModel {
         updateSuccess.setValue(false);
         updateError.setValue(null);
     }
+    public void reset() {
+        currentUserLiveData.setValue(null);
+    }
+
 
     private final AccountRepository accountRepository = new AccountRepository();
 

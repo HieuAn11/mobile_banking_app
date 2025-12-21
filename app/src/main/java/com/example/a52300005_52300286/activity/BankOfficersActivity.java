@@ -19,6 +19,7 @@ import com.example.a52300005_52300286.fragment.bankofficers.ListCustomerFragment
 import com.example.a52300005_52300286.fragment.bankofficers.DashboardFragment;
 import com.example.a52300005_52300286.fragment.bankofficers.ManageRateFragment;
 import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.firebase.auth.FirebaseAuth;
@@ -67,10 +68,13 @@ public class BankOfficersActivity extends AppCompatActivity {
                         .setTitle("Log out")
                         .setMessage("Are you sure you want to log out?")
                         .setPositiveButton("Yes", (dialog, which) -> {
+                            SessionManager.getInstance().clearSession();
                             FirebaseAuth.getInstance().signOut();
 
                             SharedPreferences prefs = getSharedPreferences("login_prefs", MODE_PRIVATE);
                             prefs.edit().clear().apply();
+
+                            userViewModel.reset();
 
                             Intent intent = new Intent(BankOfficersActivity.this, LoginActivity.class);
                             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

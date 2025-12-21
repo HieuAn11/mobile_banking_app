@@ -24,14 +24,17 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Observer;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
+import com.example.a52300005_52300286.models.User;
 import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.AccountViewModel;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
+import com.google.firebase.auth.FirebaseAuth;
 
 import java.util.concurrent.Executor;
 
@@ -79,35 +82,33 @@ public class LoginActivity extends AppCompatActivity {
 
         AccountViewModel accountViewModel = new ViewModelProvider(this).get(AccountViewModel.class);
 
-        userViewModel.getUserLiveData().observe(this, user -> {
-            if (user != null) {
+        userViewModel.getUserLiveData().observe(this, new Observer<User>() {
+            boolean alreadyNavigated = false; // flag
 
-                // Lưu tạm user vào session
-                SessionManager.getInstance(this).setUser(user);
+            @Override
+            public void onChanged(User user) {
+                if (user != null && !alreadyNavigated) {
+                    alreadyNavigated = true; // chỉ cho phép 1 lần
+                    SessionManager.getInstance(LoginActivity.this).setUser(user);
+                    accountViewModel.loadAccounts(user.getUid());
 
-                // Load accounts
-                accountViewModel.loadAccounts(user.getUid());
-
-                // Quan sát account load xong
-                accountViewModel.getAccounts().observe(this, accounts -> {
-                    if (accounts != null) {
-                        // Gán luôn vào user và session
-                        user.setAccounts(accounts);
-
-                        // Chuyển màn hình
-                        Intent intent;
-                        if ("bankofficer".equals(user.getRole())) {
-                            intent = new Intent(this, BankOfficersActivity.class);
-                        } else {
-                            intent = new Intent(this, MainActivity.class);
+                    accountViewModel.getAccounts().observe(LoginActivity.this, accounts -> {
+                        if (accounts != null) {
+                            user.setAccounts(accounts);
+                            Intent intent;
+                            if ("bankofficer".equals(user.getRole())) {
+                                intent = new Intent(LoginActivity.this, BankOfficersActivity.class);
+                            } else {
+                                intent = new Intent(LoginActivity.this, MainActivity.class);
+                            }
+                            startActivity(intent);
+                            finish();
                         }
-
-                        startActivity(intent);
-                        finish();
-                    }
-                });
+                    });
+                }
             }
         });
+
 
         userViewModel.getErrorLiveData().observe(this, error -> {
             if (error != null) {
@@ -178,67 +179,8 @@ public class LoginActivity extends AppCompatActivity {
         biometricPrompt.authenticate(promptInfo);
     }
 
-//    List<UserData> sampleAccounts = Arrays.asList(
-//            new UserData(
-//                    "trleehan02@gmail.com", "user123", "Trương Lê Hiếu An",
-//                    "0828828176", "HCM", "083412345678", "customer"
-//            ),
-//            new UserData(
-//                    "tlebe@gmail.com", "user123", "Trần Lệ B",
-//                    "0909556677", "Hà Nội", "024823456789", "customer"
-//            ),
-//            new UserData(
-//                    "bankofficer@gmail.com", "admin123", "Phạm Quốc C",
-//                    "0988112233", "Đà Nẵng", "079945612345", "bankofficer"
-//            )
-//    );
-//    public void createAccountsSequentially(List<UserData> accounts) {
-//        FirebaseAuth auth = FirebaseAuth.getInstance();
-//        FirebaseFirestore db = FirebaseFirestore.getInstance();
-//
-//        createNext(0, accounts, auth, db);
-//    }
-//
-//    private void createNext(int index, List<UserData> accounts,
-//                            FirebaseAuth auth, FirebaseFirestore db) {
-//
-//        if (index >= accounts.size()) {
-//            Log.d("CREATE", "Tất cả tài khoản đã tạo xong!");
-//            return;
-//        }
-//
-//        UserData user = accounts.get(index);
-//
-//        auth.createUserWithEmailAndPassword(user.phone + "@coralbank.com", user.password)
-//                .addOnSuccessListener(result -> {
-//                    String uid = result.getUser().getUid();
-//
-//                    Map<String, Object> data = new HashMap<>();
-//                    data.put("fullName", user.fullName);
-//                    data.put("email", user.email);
-//                    data.put("phone", user.phone);
-//                    data.put("address", user.address);
-//                    data.put("CCCD", user.CCCD);
-//                    data.put("create_at", System.currentTimeMillis());
-//                    data.put("role", user.role);
-//
-//                    // Lưu Firestore
-//                    db.collection("users").document(uid)
-//                            .set(data)
-//                            .addOnSuccessListener(aVoid -> {
-//                                Log.d("CREATE", "Tạo user thành công: " + user.email);
-//
-//                                // Tạo user tiếp theo mà không cần signOut
-//                                createNext(index + 1, accounts, auth, db);
-//                            })
-//                            .addOnFailureListener(e ->
-//                                    Log.e("CREATE", "Lỗi lưu Firestore: " + e.getMessage())
-//                            );
-//
-//                })
-//                .addOnFailureListener(e ->
-//                        Log.e("CREATE", "Lỗi tạo tài khoản: " + e.getMessage())
-//                );
-//    }
+
+
+
 
 }
