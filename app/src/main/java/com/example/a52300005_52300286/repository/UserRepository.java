@@ -1,60 +1,25 @@
 package com.example.a52300005_52300286.repository;
 
-import android.content.Context;
-import android.net.Uri;
+import android.util.Log;
 
-import androidx.annotation.NonNull;
-import androidx.camera.core.CameraSelector;
-import androidx.camera.core.ExperimentalGetImage;
-import androidx.camera.core.ImageAnalysis;
-import androidx.camera.core.ImageCapture;
-import androidx.camera.core.ImageCaptureException;
-import androidx.camera.core.Preview;
-import androidx.camera.lifecycle.ProcessCameraProvider;
-import androidx.camera.view.PreviewView;
-import androidx.core.content.ContextCompat;
-import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.example.a52300005_52300286.models.User;
-import com.example.a52300005_52300286.utils.FaceEmbeddingExtractor;
-import com.example.a52300005_52300286.view.FaceOverlayView;
-import com.example.a52300005_52300286.viewmodel.UserViewModel;
+import com.example.a52300005_52300286.utils.SessionManager;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+import com.google.firebase.auth.UserInfo;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
-import com.google.firebase.storage.FirebaseStorage;
-import com.google.firebase.storage.StorageReference;
 
-import java.io.ByteArrayOutputStream;
-import java.io.File;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.Executor;
-import java.util.concurrent.Executors;
-import java.util.function.Consumer;
-import com.google.common.util.concurrent.ListenableFuture;
-
-import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
-import android.graphics.Rect;
-import android.os.Handler;
-import android.os.Looper;
-
-
-import com.google.mlkit.vision.common.InputImage;
-import com.google.mlkit.vision.face.Face;
-import com.google.mlkit.vision.face.FaceDetection;
-import com.google.mlkit.vision.face.FaceDetector;
-import com.google.mlkit.vision.face.FaceDetectorOptions;
-
 
 
 public class UserRepository {
@@ -135,16 +100,34 @@ public class UserRepository {
     public LiveData<Boolean> changePassword(String oldPassword, String newPassword) {
         MutableLiveData<Boolean> result = new MutableLiveData<>();
 
-        FirebaseUser user = auth.getCurrentUser();
-        if (user == null || user.getPhoneNumber() == null) {
+        Log.e("PROVIDER_CHECK", "START");
+
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+
+        if (user == null) {
+            Log.e("PROVIDER_CHECK", "USER = NULL");
+        } else {
+            Log.e("PROVIDER_CHECK", "UID = " + user.getUid());
+
+            for (UserInfo info : user.getProviderData()) {
+                Log.e("PROVIDER_CHECK",
+                        "provider=" + info.getProviderId()
+                                + " | email=" + info.getEmail()
+                                + " | phone=" + info.getPhoneNumber());
+            }
+        }
+        if (user == null) {
             result.setValue(false);
             return result;
         }
 
-        String authEmail = user.getPhoneNumber() + "@coralbank.com";
+        String phone = SessionManager.getInstance().getUser().getPhone();
+
+        String authEmail = phone + "@coralbank.com";
 
         AuthCredential credential =
                 EmailAuthProvider.getCredential(authEmail, oldPassword);
+
 
         // Bước 1: Re-authenticate
         user.reauthenticate(credential)
@@ -166,8 +149,7 @@ public class UserRepository {
         return result;
     }
 
-    public void updateEmail(String newEmail, OnEmailChangeListener listener) {
-        String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+    public void updateEmail(String newEmail, String uid, OnEmailChangeListener listener) {
 
         FirebaseFirestore.getInstance()
                 .collection("users")

@@ -19,6 +19,8 @@ import com.example.a52300005_52300286.models.Account;
 import com.example.a52300005_52300286.models.CheckingAccount;
 import com.example.a52300005_52300286.models.MortgageAccount;
 import com.example.a52300005_52300286.models.SavingAccount;
+import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.utils.SessionManager;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
@@ -49,6 +51,8 @@ public class AccountListFragment extends Fragment {
     private ImageView btnMortgageVisible;
     private boolean isMortgageVisible = false;
 
+    private String userId;
+    private User user;
     @Nullable
     @Override
     public View onCreateView(
@@ -61,6 +65,10 @@ public class AccountListFragment extends Fragment {
         // Firebase
         auth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
+
+        SessionManager session = SessionManager.getInstance();
+        user = session.getUser();
+        userId = user.getUid();
 
         // Back button
         view.findViewById(R.id.btnBack).setOnClickListener(v ->
@@ -117,7 +125,7 @@ public class AccountListFragment extends Fragment {
     private void loadAccounts() {
         if (auth.getCurrentUser() == null) return;
 
-        String uid = auth.getCurrentUser().getUid();
+        String uid = userId;
 
         db.collection("accounts")
                 .whereEqualTo("userId", uid)

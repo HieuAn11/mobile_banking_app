@@ -74,7 +74,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
 
     // Kiểm tra độ mạnh mật khẩu
     private boolean isStrongPassword(String password) {
-        return password.matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[@#$%^&+=!?]).{8,}$");
+        return password.matches("^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[@#$%^&+*=!?]).{8,}$");
     }
     private void changePassword(String oldPass, String newPass) {
         userViewModel.changePassword(oldPass, newPass).observe(this, success -> {
@@ -82,6 +82,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
                 Toast.makeText(this, "Password changed successfully!", Toast.LENGTH_SHORT).show();
                 finish();
             } else {
+
                 Toast.makeText(this, "Incorrect old password or system error.", Toast.LENGTH_SHORT).show();
             }
         });

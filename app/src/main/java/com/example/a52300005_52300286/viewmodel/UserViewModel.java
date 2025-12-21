@@ -118,8 +118,8 @@ public class UserViewModel extends AndroidViewModel {
     private final MutableLiveData<String> changeEmailStatus = new MutableLiveData<>();
     public LiveData<String> getChangeEmailStatus() { return changeEmailStatus; }
 
-    public void changeEmail(String newEmail) {
-        userRepository.updateEmail(newEmail, new UserRepository.OnEmailChangeListener() {
+    public void changeEmail(String newEmail, String uid) {
+        userRepository.updateEmail(newEmail, uid, new UserRepository.OnEmailChangeListener() {
             @Override
             public void onSuccess() {
                 changeEmailStatus.postValue("success");

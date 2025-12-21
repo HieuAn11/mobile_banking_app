@@ -38,6 +38,7 @@ import com.example.a52300005_52300286.models.User;
 
 
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.PhoneAuthCredential;
 import com.google.firebase.auth.PhoneAuthOptions;
 import com.google.firebase.auth.PhoneAuthProvider;
@@ -182,28 +183,47 @@ public class TransferConfirmationActivity extends AppCompatActivity {
         verifyPhoneNumber(options);
     }
     private void verifyOtp(String otpCode, long amount) {
-        PhoneAuthCredential credential = PhoneAuthProvider.getCredential(verificationId, otpCode);
-        auth.signInWithCredential(credential)
+
+        PhoneAuthCredential credential =
+                PhoneAuthProvider.getCredential(verificationId, otpCode);
+
+        FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
+
+        if (currentUser == null) {
+            Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        currentUser.linkWithCredential(credential)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
+
+                        // UID KHÔNG ĐỔI
+                        String uid = task.getResult().getUser().getUid();
+                        Log.d("AUTH", "Linked phone, UID = " + uid);
+
                         Toast.makeText(this, "Verification successful", Toast.LENGTH_SHORT).show();
 
-                        // THỰC HIỆN CHUYỂN TIỀN
-                        if (amount >= 1000000) {
+                        // ===== LOGIC CHUYỂN TIỀN =====
+                        if (amount >= 10000000) {
                             Intent intent = new Intent(this, FaceScanActivity.class);
-                            intent.putExtra("uid", userId);
+                            intent.putExtra("uid", uid);
                             intent.putExtra("isTransaction", true);
-
                             faceVerifyLauncher.launch(intent);
-                        }else{
+                        } else {
                             createTransaction();
                         }
+
                     } else {
-                        Toast.makeText(this, "OTP wrong", Toast.LENGTH_SHORT).show();
-                        finish();
+                        Exception e = task.getException();
+
+                        Toast.makeText(this,
+                                "OTP verification failed: " + e.getMessage(),
+                                Toast.LENGTH_SHORT).show();
                     }
                 });
     }
+
 
 
     private void showSmartOtpDialog(long amount) {
@@ -267,7 +287,7 @@ public class TransferConfirmationActivity extends AppCompatActivity {
             Toast.makeText(this, "Smart OTP hợp lệ", Toast.LENGTH_SHORT).show();
 
             // THỰC HIỆN CHUYỂN TIỀN
-            if (amount >= 1000000) {
+            if (amount >= 10000000) {
                 Intent intent = new Intent(this, FaceScanActivity.class);
                 intent.putExtra("uid", userId);
                 intent.putExtra("isTransaction", true);

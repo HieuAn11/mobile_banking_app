@@ -3,7 +3,6 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="16dp"
     android:id="@+id/main"
 
     android:background="@color/white">
@@ -15,12 +14,16 @@
         android:text="Select your seat"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:layout_marginBottom="12dp"/>
+        android:padding="16dp"
+        android:layout_marginBottom="12dp"
+        />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvSeats"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        />
 
     <Button
         android:id="@+id/btnContinue"
@@ -28,6 +31,7 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:backgroundTint="@color/coral"
+        android:layout_margin="16dp"
         android:textColor="@android:color/white"
         android:layout_marginTop="16dp"/>
 </LinearLayout>

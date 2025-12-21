@@ -12,6 +12,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.a52300005_52300286.R;
+import com.example.a52300005_52300286.models.User;
+import com.example.a52300005_52300286.utils.SessionManager;
 import com.example.a52300005_52300286.viewmodel.UserViewModel;
 
 public class ManageEmailActivity extends AppCompatActivity {
@@ -20,7 +22,9 @@ public class ManageEmailActivity extends AppCompatActivity {
     private Button btnChangeEmail;
     private ImageView btnBack;
     private UserViewModel viewModel;
+    String userId;
 
+    User user;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -31,6 +35,10 @@ public class ManageEmailActivity extends AppCompatActivity {
             return insets;
         });
 
+
+        SessionManager session = SessionManager.getInstance();
+        user = session.getUser();
+        userId = user.getUid();
         // Khởi tạo UI
         edtEmail = findViewById(R.id.edtEmail);
         edtConfirmEmail = findViewById(R.id.edtConfirmEmail);
@@ -61,7 +69,7 @@ public class ManageEmailActivity extends AppCompatActivity {
             return;
         }
 
-        viewModel.changeEmail(email);
+        viewModel.changeEmail(email, userId);
     }
 
     private void observeViewModel() {
