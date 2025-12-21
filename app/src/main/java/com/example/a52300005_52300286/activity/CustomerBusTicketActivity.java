@@ -82,7 +82,7 @@ public class CustomerBusTicketActivity extends AppCompatActivity {
     }
 
     private void setupHeader() {
-        tvTitle.setText("Flight Ticket");
+        tvTitle.setText("Bus Ticket");
         btnBack.setOnClickListener(v -> finish());
     }
 

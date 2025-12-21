@@ -61,6 +61,7 @@
         <activity android:name=".activity.CustomerMovieListActivity" />
         <activity android:name=".activity.CustomerMovieConfirmActivity" />
         <activity android:name=".activity.CustomerMovieBookingActivity" />
+        <activity android:name=".activity.CustomerSeatSelectionActivity" />
         <activity android:name=".activity.CustomerHotelListActivity" />
         <activity android:name=".activity.CustomerHotelConfirmActivity" />
 
